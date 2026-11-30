@@ -3,18 +3,18 @@ import { reactive, ref, computed } from 'vue';
 import type { Advanced, Base, Content, Extra, Image, Position, RichText, Shadow, Style } from '../types';
 
 export function useWatermarkConfig() {
-  const base: Base = reactive({
+  const base = reactive<Base>({
     width: 300,
     height: 300,
     rotate: 45,
   });
 
-  const content: Content = reactive({
+  const content = reactive<Content>({
     contentType: 'text',
     content: '水印内容',
   });
 
-  const position: Position = reactive({
+  const position = reactive<Position>({
     translatePlacement: 'middle',
     translateX: undefined,
     translateY: undefined,
@@ -24,18 +24,18 @@ export function useWatermarkConfig() {
     zIndex: 10000,
   });
 
-  const richText: RichText = reactive({
+  const richText = reactive<RichText>({
     richTextWidth: undefined,
     richTextHeight: undefined,
   });
 
-  const image: Image = reactive({
+  const image = reactive<Image>({
     image: '',
     imageWidth: undefined,
     imageHeight: undefined,
   });
 
-  const style: Style = reactive({
+  const style = reactive<Style>({
     globalAlpha: 0.5,
     mode: 'default',
     textType: 'fill',
@@ -60,14 +60,14 @@ export function useWatermarkConfig() {
     return filter.value.join(' ');
   });
 
-  const shadow: Shadow = reactive({
+  const shadow = reactive<Shadow>({
     shadowBlur: 10,
     shadowColor: '#000000FF',
     shadowOffsetX: 0,
     shadowOffsetY: 0,
   });
 
-  const advanced: Advanced = reactive({
+  const advanced = reactive<Advanced>({
     type: 'linear',
     params: {
       linear: {
@@ -110,7 +110,7 @@ export function useWatermarkConfig() {
     ],
   });
 
-  const extra: Extra = reactive({
+  const extra = reactive<Extra>({
     mutationObserve: true,
     monitorProtection: true,
     auxiliaryLine: false,

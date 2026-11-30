@@ -3,7 +3,7 @@ import { reactive } from 'vue';
 import type { GeneralState } from './types';
 
 export function createGeneralState() {
-  const general: GeneralState = reactive({
+  const general = reactive<GeneralState>({
     general: {
       locale: 'zh-CN',
       dynamicTitle: true,

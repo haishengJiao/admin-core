@@ -3,7 +3,7 @@ import { computed, reactive, watch } from 'vue';
 import type { LayoutState } from './types';
 
 export function createLayoutState() {
-  const layout: LayoutState = reactive({
+  const layout = reactive<LayoutState>({
     layout: 'sidebar-nav',
     content: 'wide',
     sidebar: {

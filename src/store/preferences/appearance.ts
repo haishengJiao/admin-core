@@ -3,7 +3,7 @@ import { computed, reactive } from 'vue';
 import type { AppearanceState } from './types';
 
 export function createAppearanceState() {
-  const appearance: AppearanceState = reactive({
+  const appearance = reactive<AppearanceState>({
     theme: {
       mode: 'system',
       systemPrefersDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
