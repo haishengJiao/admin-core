@@ -92,7 +92,7 @@
     "vite-plugin-svg-icons": "^2.0.1",
     "vite-plugin-vue-devtools": "^8.0.0",
     "vue-eslint-parser": "^9.4.3",
-    "vue-tsc": "^3.0.4"
+    "vue-tsc": "^3.3.13"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0",
