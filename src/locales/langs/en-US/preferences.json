@@ -70,6 +70,8 @@
       "enable": "Show Sidebar",
       "draggable": "Drag Sidebar",
       "collapsed": "Collpase Menu",
+      "expandOnHover": "Expand on Hover",
+      "expandOnHoverTip": "When the mouse hovers over the folded area: if Enabled, expand the current submenu; if Disabled, expand the entire sidebar.",
       "width": "Width"
     },
     "header": {

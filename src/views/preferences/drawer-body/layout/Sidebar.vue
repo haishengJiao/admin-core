@@ -6,6 +6,13 @@
   <SwitchItem v-model="collapsed" :disabled="!enable || disabled">
     {{ $t('preferences.layout.sidebar.collapsed') }}
   </SwitchItem>
+  <SwitchItem
+    v-model="expandOnHover"
+    :disabled="!enable || disabled || !collapsed"
+    :tip="$t('preferences.layout.sidebar.expandOnHoverTip')"
+  >
+    {{ $t('preferences.layout.sidebar.expandOnHover') }}
+  </SwitchItem>
   <InputNumberItem
     v-model="width"
     :disabled="!enable || disabled"
@@ -32,5 +39,6 @@ defineProps<Props>();
 const enable = defineModel<boolean>('enable');
 const draggable = defineModel<boolean>('draggable');
 const collapsed = defineModel<boolean>('collapsed');
+const expandOnHover = defineModel<boolean>('expandOnHover');
 const width = defineModel<number>('width');
 </script>

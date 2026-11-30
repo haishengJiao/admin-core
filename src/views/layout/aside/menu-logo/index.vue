@@ -15,11 +15,15 @@ import { useRouter } from 'vue-router';
 
 import { usePreferencesStore } from '@/store';
 
+const props = defineProps<{
+  collapsed: boolean;
+}>();
+
 const router = useRouter();
 const preferences = usePreferencesStore();
 
 const appName = computed(() => preferences.app.name);
-const collapsed = computed(() => preferences.layout.sidebar.collapsed);
+const collapsed = computed(() => props.collapsed);
 
 const handleGoHome = () => {
   router.push('/');

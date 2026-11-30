@@ -5,7 +5,7 @@
     :collapse="collapsed"
     :collapse-transition="false"
     :default-active="defaultActive"
-    popper-class="custom-popper-menu"
+    :popper-class="popperClass"
     :popper-offset="16"
     :unique-opened="accordion"
     @select="handleSelect"
@@ -29,12 +29,18 @@ import type { RouteRecordRaw } from 'vue-router';
 import { $t } from '@/locales';
 import { usePreferencesStore } from '@/store';
 
+const props = defineProps<{
+  collapsed: boolean;
+}>();
+
 const route = useRoute();
 const router = useRouter();
 const { layout } = storeToRefs(usePreferencesStore());
 
 const accordion = computed(() => layout.value.navigation.accordion);
-const collapsed = computed(() => layout.value.sidebar.collapsed);
+const collapsed = computed(() => props.collapsed);
+const isPopperHidden = computed(() => layout.value.sidebar.collapsed && !layout.value.sidebar.expandOnHover);
+const popperClass = computed(() => (isPopperHidden.value ? 'custom-popper-menu hidden' : 'custom-popper-menu'));
 
 const findActivePath = (path: string, menuList: RouteRecordRaw[] = []): string[] => {
   for (const item of menuList) {

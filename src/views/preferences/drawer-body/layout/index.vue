@@ -11,6 +11,7 @@
         v-model:collapsed="layout.sidebar.collapsed"
         v-model:draggable="layout.sidebar.draggable"
         v-model:enable="layout.sidebar.enable"
+        v-model:expand-on-hover="layout.sidebar.expandOnHover"
         v-model:width="layout.sidebar.width"
         :disabled="isFullContent"
       />

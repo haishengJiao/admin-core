@@ -70,6 +70,8 @@
       "enable": "显示侧边栏",
       "draggable": "侧边栏拖拽",
       "collapsed": "折叠菜单",
+      "expandOnHover": "鼠标悬停展开",
+      "expandOnHoverTip": "鼠标在折叠区域悬浮时，`启用`则展开当前子菜单，`禁用`则展开整个侧边栏",
       "width": "宽度"
     },
     "header": {
