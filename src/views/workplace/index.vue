@@ -44,14 +44,4 @@ import { SCROLLBAR_KEY } from '@/types';
 import Element from '@/views/theme-editor/element/index.vue';
 
 const scroll = inject(SCROLLBAR_KEY);
-
-console.log(scroll);
-
-scroll?.onEndReached(val => {
-  console.log(val);
-});
-
-scroll?.onScroll(val => {
-  console.log(val);
-});
 </script>

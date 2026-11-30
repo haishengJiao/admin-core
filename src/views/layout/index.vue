@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, useTemplateRef, nextTick, onUnmounted, ref } from 'vue';
+import { computed, useTemplateRef, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import LayoutAside from './aside/index.vue';
@@ -71,6 +71,7 @@ import { usePreferencesPosition } from '@/views/preferences/composables';
 import { FixedPreferencesButton } from '@/views/preferences/widgets';
 
 const SCROLL_SHADOW_THRESHOLD = 20;
+const SCROLL_START_HIDE_THRESHOLD = 20;
 
 const route = useRoute();
 const router = useRouter();
@@ -108,8 +109,11 @@ const headerStyle = computed((): CSSProperties => {
 });
 
 const mainStyle = computed((): CSSProperties => {
+  const needMarginTop =
+    (isHeaderFixed.value || (isHeaderScroll.value && scrollY.value <= SCROLL_START_HIDE_THRESHOLD)) &&
+    !isFullContent.value;
   return {
-    marginTop: isHeaderFixed.value && !isFullContent.value ? `calc(${headerHeight.value})` : '0px',
+    marginTop: needMarginTop ? `calc(${headerHeight.value})` : '0px',
   };
 });
 
@@ -130,7 +134,7 @@ const spinnerStyle = computed((): CSSProperties => {
     };
   }
 
-  if (isHeaderAuto.value) {
+  if (isHeaderAuto.value || isHeaderScroll.value) {
     if (headerScrollVisible.value) {
       return {
         height: `calc(100vh - ${h})`,
@@ -172,7 +176,12 @@ const removeBeforeEach = router.beforeEach(() => {
 const removeAfterEach = router.afterEach(() => {
   nextTick(() => {
     unlockScroll();
-    headerScrollVisible.value = false;
+
+    if (isHeaderScroll.value) {
+      headerScrollVisible.value = true;
+    } else {
+      headerScrollVisible.value = false;
+    }
 
     if (!transitionEnable.value) {
       mainScrollbar.value?.scrollTo(0, 0);
@@ -191,7 +200,50 @@ const handleMainMouseMove = (e: MouseEvent) => {
   }
 };
 
-const scroll = inject(SCROLLBAR_KEY);
+const SCROLL_DIRECTION_THRESHOLD = 1;
+const END_DEAD_ZONE = 2;
+let lastScrollY = 0;
+let accumulated = 0;
+const getMaxScrollY = () => {
+  const wrap = mainScrollbar.value?.wrapRef;
+  return wrap ? Math.max(0, wrap.scrollHeight - wrap.clientHeight) : 0;
+};
+watch(
+  () => scrollY.value,
+  currentY => {
+    if (!isHeaderScroll.value) {
+      lastScrollY = currentY;
+      accumulated = 0;
+      return;
+    }
+
+    if (currentY <= SCROLL_START_HIDE_THRESHOLD) {
+      headerScrollVisible.value = true;
+      lastScrollY = currentY;
+      accumulated = 0;
+      return;
+    }
+
+    const delta = currentY - lastScrollY;
+    lastScrollY = currentY;
+
+    const maxY = getMaxScrollY();
+    if (maxY > SCROLL_START_HIDE_THRESHOLD && currentY >= maxY - END_DEAD_ZONE) {
+      accumulated = 0;
+      headerScrollVisible.value = false;
+      return;
+    }
+
+    if (delta !== 0 && Math.sign(delta) !== Math.sign(accumulated)) accumulated = 0;
+    accumulated += delta;
+
+    if (accumulated > SCROLL_DIRECTION_THRESHOLD) {
+      headerScrollVisible.value = false;
+    } else if (accumulated < -SCROLL_DIRECTION_THRESHOLD) {
+      headerScrollVisible.value = true;
+    }
+  },
+);
 
 onUnmounted(() => {
   removeBeforeEach();

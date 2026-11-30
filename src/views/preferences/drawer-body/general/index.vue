@@ -22,9 +22,9 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia';
 
-import General from './General.vue';
 import Block from '../Block.vue';
 import Animation from './Animation.vue';
+import General from './General.vue';
 
 import { usePreferencesStore } from '@/store';
 
