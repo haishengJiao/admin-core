@@ -1,6 +1,6 @@
 <template>
   <el-table border class="w-full" :data="data" row-key="id" :show-header="false">
-    <!-- @vue-generic {CssVarItem} -->
+    <!-- @vue-generic {TableProps["data"][number]} -->
     <el-table-column type="expand" width="40">
       <template #default="{ row }">
         <div class="px-2">
@@ -61,11 +61,11 @@
         </div>
       </template>
     </el-table-column>
-    <!-- @vue-generic {CssVarItem} -->
+    <!-- @vue-generic {TableProps["data"][number]} -->
     <el-table-column>
       <template #default="{ row }"> {{ row.name }} | {{ row.cssVar }} | {{ row.value }}{{ row.unit }} </template>
     </el-table-column>
-    <!-- @vue-generic {CssVarItem} -->
+    <!-- @vue-generic {TableProps["data"][number]} -->
     <el-table-column :width="groupType === DataItemType.COLORS ? 60 : 80">
       <template #default="{ row }">
         <template v-if="groupType === DataItemType.COLORS">
