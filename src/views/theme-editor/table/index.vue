@@ -1,7 +1,8 @@
 <template>
   <el-table border class="w-full" :data="data" row-key="id" :show-header="false">
+    <!-- @vue-generic {CssVarItem} -->
     <el-table-column type="expand" width="40">
-      <template #default="{ row }: { row: CssVarItem }">
+      <template #default="{ row }">
         <div class="px-2">
           <div v-if="row.desc" class="text-text-regular pb-2">{{ row.desc }}</div>
           <div v-if="row.depended.length" class="flex flex-wrap gap-1 pb-2">
@@ -60,13 +61,13 @@
         </div>
       </template>
     </el-table-column>
+    <!-- @vue-generic {CssVarItem} -->
     <el-table-column>
-      <template #default="{ row }: { row: CssVarItem }">
-        {{ row.name }} | {{ row.cssVar }} | {{ row.value }}{{ row.unit }}
-      </template>
+      <template #default="{ row }"> {{ row.name }} | {{ row.cssVar }} | {{ row.value }}{{ row.unit }} </template>
     </el-table-column>
+    <!-- @vue-generic {CssVarItem} -->
     <el-table-column :width="groupType === DataItemType.COLORS ? 60 : 80">
-      <template #default="{ row }: { row: CssVarItem }">
+      <template #default="{ row }">
         <template v-if="groupType === DataItemType.COLORS">
           <div class="h-5.5" :style="{ backgroundColor: String(row.value) }"></div>
         </template>
@@ -151,7 +152,7 @@
 <script lang="ts" setup>
 import { DataItemType } from '../types';
 
-import type { TableProps, TableEmits, CssVarItem } from '../types';
+import type { TableProps, TableEmits } from '../types';
 
 const { data = [] } = defineProps<TableProps>();
 const emits = defineEmits<TableEmits>();
