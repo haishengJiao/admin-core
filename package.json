@@ -18,7 +18,8 @@
     "lint": "run-p type-check eslint style format cspell",
     "lint:check": "run-p type-check eslint:check style:check format:check cspell",
     "commit": "czg",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@ctrl/tinycolor": "^4.2.0",
