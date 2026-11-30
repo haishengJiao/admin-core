@@ -65,7 +65,7 @@ pre-commit:
 post-merge:
   commands:
     install:
-      run: npm install
+      run: pnpm install
 
 commit-msg:
   commands:
