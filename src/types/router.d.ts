@@ -43,6 +43,11 @@ declare module 'vue-router' {
     selfScroll?: boolean;
 
     /**
+     * 是否在面包屑中隐藏
+     */
+    hideInBreadcrumb?: boolean;
+
+    /**
      * 路由是否已经加载过
      */
     loaded?: boolean;

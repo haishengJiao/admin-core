@@ -27,6 +27,9 @@
         :disabled="isFullContent"
       />
     </Block>
+    <Block :title="$t('preferences.layout.breadcrumb.title')">
+      <Breadcrumb v-model:enable="layout.breadcrumb.enable" :disabled="isFullContent" />
+    </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
       <TabBar v-model:enable="layout.tabbar.enable" :disabled="isFullContent" />
     </Block>
@@ -61,6 +64,7 @@
 import { storeToRefs } from 'pinia';
 
 import Block from '../Block.vue';
+import Breadcrumb from './Breadcrumb.vue';
 import Content from './Content.vue';
 import Copyright from './Copyright.vue';
 import Footer from './Footer.vue';

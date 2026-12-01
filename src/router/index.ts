@@ -38,6 +38,7 @@ const routes: RouteRecordRaw[] = [
       {
         name: 'Demos',
         path: '/demos',
+        redirect: '/demos/features',
         meta: {
           title: $t('menu.demos'),
           icon: markRaw(h(CoreSvg, { name: 'layout-demo' })),
@@ -46,6 +47,7 @@ const routes: RouteRecordRaw[] = [
           {
             name: 'FeaturesDemos',
             path: '/demos/features',
+            redirect: '/demos/features/watermark',
             meta: {
               title: $t('menu.features'),
               icon: '#svg-layout-features',
@@ -65,6 +67,7 @@ const routes: RouteRecordRaw[] = [
           {
             name: 'BadgeDemos',
             path: '/demos/badge',
+            redirect: '/demos/badge/dot',
             meta: {
               title: $t('menu.menuBadge'),
               icon: '#svg-layout-bullseye',

@@ -93,6 +93,10 @@
       "styleRounded": "Rounded",
       "stylePlain": "Plain"
     },
+    "breadcrumb": {
+      "title": "Breadcrumb Navigation",
+      "enable": "Enable Breadcrumb Navigation"
+    },
     "tabbar": {
       "title": "Tabbar",
       "enable": "Enable Tab Bar"

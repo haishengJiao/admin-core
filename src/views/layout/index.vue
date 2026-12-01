@@ -177,11 +177,7 @@ const removeAfterEach = router.afterEach(() => {
   nextTick(() => {
     unlockScroll();
 
-    if (isHeaderScroll.value) {
-      headerScrollVisible.value = true;
-    } else {
-      headerScrollVisible.value = false;
-    }
+    headerScrollVisible.value = true;
 
     if (!transitionEnable.value) {
       mainScrollbar.value?.scrollTo(0, 0);

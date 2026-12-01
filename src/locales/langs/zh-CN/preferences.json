@@ -93,6 +93,10 @@
       "styleRounded": "圆润",
       "stylePlain": "朴素"
     },
+    "breadcrumb": {
+      "title": "面包屑导航",
+      "enable": "开启面包屑导航"
+    },
     "tabbar": {
       "title": "标签栏",
       "enable": "启用标签栏"

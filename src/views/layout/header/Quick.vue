@@ -1,18 +1,21 @@
 <template>
-  <SidebarToggle v-if="showSidebarToggle" v-model="layout.sidebar.enable" />
+  <div class="flex items-center">
+    <SidebarToggle v-if="sidebarToggle" v-model="layout.sidebar.enable" class="mr-1" />
+    <Breadcrumb v-if="breadcrumbEnable" />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
+
+import Breadcrumb from './Breadcrumb.vue';
 
 import { usePreferencesStore } from '@/store';
 import { SidebarToggle } from '@/views/preferences/widgets';
 
-interface Props {
-  showSidebarToggle?: boolean;
-}
-
-const { showSidebarToggle = false } = defineProps<Props>();
-
 const { layout } = storeToRefs(usePreferencesStore());
+
+const sidebarToggle = computed(() => layout.value.widget.sidebarToggle);
+const breadcrumbEnable = computed(() => layout.value.breadcrumb.enable);
 </script>

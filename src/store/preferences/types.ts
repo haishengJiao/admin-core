@@ -105,6 +105,10 @@ export interface LayoutState {
     /** 导航菜单风格 */
     styleType: NavigationStyleType;
   };
+  breadcrumb: {
+    /** 是否开启面包屑导航 */
+    enable: boolean;
+  };
   tabbar: {
     /** 是否启用标签栏 */
     enable: boolean;

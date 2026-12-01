@@ -22,6 +22,9 @@ export function createLayoutState() {
       accordion: true,
       styleType: 'rounded',
     },
+    breadcrumb: {
+      enable: true,
+    },
     tabbar: {
       enable: true,
     },

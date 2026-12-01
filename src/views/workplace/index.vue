@@ -21,8 +21,6 @@
     <br />
     affixTabOrder
     <br />
-    hideInBreadcrumb
-    <br />
     keepAlive
     <br />
 

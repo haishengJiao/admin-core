@@ -93,6 +93,10 @@
       "styleRounded": "圓潤",
       "stylePlain": "樸素"
     },
+    "breadcrumb": {
+      "title": "麵包屑導航",
+      "enable": "開啟麵包屑導航"
+    },
     "tabbar": {
       "title": "標籤列",
       "enable": "啟用標籤列"
