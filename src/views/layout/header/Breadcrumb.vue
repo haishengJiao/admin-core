@@ -6,7 +6,11 @@
       :to="isClickable(item, index) ? item.path : undefined"
     >
       <div class="flex items-center text-sm">
-        <MenuIcon v-if="item.meta.icon" class="mr-1 size-4 h-[1em] w-[1em] text-base" :icon="item.meta.icon" />
+        <MenuIcon
+          v-if="showIcon && item.meta.icon"
+          class="mr-1 size-4 h-[1em] w-[1em] text-base"
+          :icon="item.meta.icon"
+        />
         <span>
           {{ $t(item.meta.title!) }}
         </span>
@@ -34,6 +38,7 @@ const { layout } = storeToRefs(usePreferencesStore());
 const separatorIcon = markRaw(() => h(CoreSvg, { name: 'layout-right-arrow' }));
 
 const hideOnlyOne = computed(() => layout.value.breadcrumb.hideOnlyOne);
+const showIcon = computed(() => layout.value.breadcrumb.showIcon);
 
 const breadcrumbs = computed(() => {
   return route.matched.filter(record => record.meta.title && !record.meta.hideInBreadcrumb);

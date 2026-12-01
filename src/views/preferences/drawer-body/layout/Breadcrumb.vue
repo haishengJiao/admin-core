@@ -3,6 +3,7 @@
   <SwitchItem v-model="hideOnlyOne" :disabled="disabled">
     {{ $t('preferences.layout.breadcrumb.hideOnlyOne') }}
   </SwitchItem>
+  <SwitchItem v-model="showIcon" :disabled="disabled">{{ $t('preferences.layout.breadcrumb.showIcon') }}</SwitchItem>
 </template>
 
 <script lang="ts" setup>
@@ -16,4 +17,5 @@ defineProps<Props>();
 
 const enable = defineModel<boolean>('enable');
 const hideOnlyOne = defineModel<boolean>('hideOnlyOne');
+const showIcon = defineModel<boolean>('showIcon');
 </script>

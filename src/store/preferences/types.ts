@@ -110,6 +110,8 @@ export interface LayoutState {
     enable: boolean;
     /** 是否开启仅有一个时隐藏 */
     hideOnlyOne: boolean;
+    /** 是否显示面包屑图标 */
+    showIcon: boolean;
   };
   tabbar: {
     /** 是否启用标签栏 */
