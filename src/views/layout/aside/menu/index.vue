@@ -2,6 +2,7 @@
   <el-menu
     ref="menuRef"
     class="custom-menu"
+    :class="{ 'menu-collapse-show-title': showCollapsedTitle }"
     :collapse="collapsed"
     :collapse-transition="false"
     :default-active="defaultActive"
@@ -41,6 +42,7 @@ const accordion = computed(() => layout.value.navigation.accordion);
 const collapsed = computed(() => props.collapsed);
 const isPopperHidden = computed(() => layout.value.sidebar.collapsed && !layout.value.sidebar.expandOnHover);
 const popperClass = computed(() => (isPopperHidden.value ? 'custom-popper-menu hidden' : 'custom-popper-menu'));
+const showCollapsedTitle = computed(() => collapsed.value && layout.value.sidebar.collapsedShowTitle);
 
 const findActivePath = (path: string, menuList: RouteRecordRaw[] = []): string[] => {
   for (const item of menuList) {
@@ -194,5 +196,22 @@ watch(
 
 .custom-popper-menu.el-menu--vertical .el-menu {
   @apply px-2 py-2.5;
+}
+
+.custom-menu.el-menu--vertical.el-menu--collapse.menu-collapse-show-title {
+  --el-menu-item-height: calc(var(--spacing) * 14);
+  --el-menu-sub-item-height: calc(var(--spacing) * 14);
+
+  @apply w-full;
+
+  > .el-menu-item,
+  > .el-sub-menu > .el-sub-menu__title {
+    @apply flex-col items-center justify-center gap-0.5 px-0!;
+  }
+
+  > .el-menu-item > span,
+  > .el-sub-menu > .el-sub-menu__title > span {
+    @apply visible mt-1 block h-auto w-auto max-w-full overflow-hidden text-center text-xs leading-none text-ellipsis whitespace-nowrap;
+  }
 }
 </style>

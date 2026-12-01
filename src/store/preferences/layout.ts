@@ -11,6 +11,7 @@ export function createLayoutState() {
       draggable: true,
       collapsed: false,
       expandOnHover: true,
+      collapsedShowTitle: false,
       width: 226,
     },
     header: {

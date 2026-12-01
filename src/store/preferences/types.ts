@@ -86,6 +86,8 @@ export interface LayoutState {
     collapsed: boolean;
     /** 是否鼠标悬停展开菜单 */
     expandOnHover: boolean;
+    /** 是否折叠显示菜单名 */
+    collapsedShowTitle: boolean;
     /** 侧边栏宽度 */
     width: number;
   };
