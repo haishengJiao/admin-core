@@ -97,7 +97,8 @@
       "title": "Breadcrumb Navigation",
       "enable": "Enable Breadcrumb Navigation",
       "hideOnlyOne": "Hide When Only One",
-      "showIcon": "Show Breadcrumb Icon"
+      "showIcon": "Show Breadcrumb Icon",
+      "showHome": "Show Home Button"
     },
     "tabbar": {
       "title": "Tabbar",

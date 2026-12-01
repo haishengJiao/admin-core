@@ -1,10 +1,13 @@
 <template>
   <SwitchItem v-model="enable" :disabled="disabled">{{ $t('preferences.layout.breadcrumb.enable') }}</SwitchItem>
-  <SwitchItem v-model="hideOnlyOne" :disabled="!enable || disabled">
+  <SwitchItem v-model="hideOnlyOne" :disabled="disabled || !enable">
     {{ $t('preferences.layout.breadcrumb.hideOnlyOne') }}
   </SwitchItem>
-  <SwitchItem v-model="showIcon" :disabled="!enable || disabled">
+  <SwitchItem v-model="showIcon" :disabled="disabled || !enable">
     {{ $t('preferences.layout.breadcrumb.showIcon') }}
+  </SwitchItem>
+  <SwitchItem v-model="showHome" :disabled="disabled || !enable || !showIcon">
+    {{ $t('preferences.layout.breadcrumb.showHome') }}
   </SwitchItem>
 </template>
 
@@ -20,4 +23,5 @@ defineProps<Props>();
 const enable = defineModel<boolean>('enable');
 const hideOnlyOne = defineModel<boolean>('hideOnlyOne');
 const showIcon = defineModel<boolean>('showIcon');
+const showHome = defineModel<boolean>('showHome');
 </script>

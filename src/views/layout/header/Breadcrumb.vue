@@ -1,22 +1,31 @@
 <template>
-  <el-breadcrumb v-if="visible" class="layout-breadcrumb ml-2" :separator-icon="separatorIcon">
-    <el-breadcrumb-item
-      v-for="(item, index) in breadcrumbs"
-      :key="item.path"
-      :to="isClickable(item, index) ? item.path : undefined"
-    >
-      <div class="flex items-center text-sm">
-        <MenuIcon
-          v-if="showIcon && item.meta.icon"
-          class="mr-1 size-4 h-[1em] w-[1em] text-base"
-          :icon="item.meta.icon"
-        />
-        <span>
-          {{ $t(item.meta.title!) }}
-        </span>
-      </div>
-    </el-breadcrumb-item>
-  </el-breadcrumb>
+  <div class="ml-2 flex items-center">
+    <el-breadcrumb v-if="visible" class="layout-breadcrumb" :separator-icon="separatorIcon">
+      <el-breadcrumb-item
+        v-if="showHome && showIcon"
+        class="[&_.el-breadcrumb\_\_separator]:hidden!"
+        :to="{ path: '/' }"
+      >
+        <CoreSvg class="mr-2.5 text-xl" name="layout-home" />
+      </el-breadcrumb-item>
+      <el-breadcrumb-item
+        v-for="(item, index) in breadcrumbs"
+        :key="item.path"
+        :to="isClickable(item, index) ? item.path : undefined"
+      >
+        <div class="flex items-center text-sm">
+          <MenuIcon
+            v-if="showIcon && item.meta.icon"
+            class="mr-1 size-4 h-[1em] w-[1em] text-base"
+            :icon="item.meta.icon"
+          />
+          <span class="leading-(--text-sm--line-height)">
+            {{ $t(item.meta.title!) }}
+          </span>
+        </div>
+      </el-breadcrumb-item>
+    </el-breadcrumb>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -39,6 +48,7 @@ const separatorIcon = markRaw(() => h(CoreSvg, { name: 'layout-right-arrow' }));
 
 const hideOnlyOne = computed(() => layout.value.breadcrumb.hideOnlyOne);
 const showIcon = computed(() => layout.value.breadcrumb.showIcon);
+const showHome = computed(() => layout.value.breadcrumb.showHome);
 
 const breadcrumbs = computed(() => {
   return route.matched.filter(record => record.meta.title && !record.meta.hideInBreadcrumb);

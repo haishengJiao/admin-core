@@ -31,6 +31,7 @@
       <Breadcrumb
         v-model:enable="layout.breadcrumb.enable"
         v-model:hide-only-one="layout.breadcrumb.hideOnlyOne"
+        v-model:show-home="layout.breadcrumb.showHome"
         v-model:show-icon="layout.breadcrumb.showIcon"
         :disabled="isFullContent"
       />

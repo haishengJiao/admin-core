@@ -26,6 +26,7 @@ export function createLayoutState() {
       enable: true,
       hideOnlyOne: false,
       showIcon: true,
+      showHome: false,
     },
     tabbar: {
       enable: true,

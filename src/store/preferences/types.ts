@@ -112,6 +112,8 @@ export interface LayoutState {
     hideOnlyOne: boolean;
     /** 是否显示面包屑图标 */
     showIcon: boolean;
+    /** 是否显示首页按钮 */
+    showHome: boolean;
   };
   tabbar: {
     /** 是否启用标签栏 */
