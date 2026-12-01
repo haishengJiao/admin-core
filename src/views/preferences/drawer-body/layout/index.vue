@@ -28,7 +28,11 @@
       />
     </Block>
     <Block :title="$t('preferences.layout.breadcrumb.title')">
-      <Breadcrumb v-model:enable="layout.breadcrumb.enable" :disabled="isFullContent" />
+      <Breadcrumb
+        v-model:enable="layout.breadcrumb.enable"
+        v-model:hide-only-one="layout.breadcrumb.hideOnlyOne"
+        :disabled="isFullContent"
+      />
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
       <TabBar v-model:enable="layout.tabbar.enable" :disabled="isFullContent" />

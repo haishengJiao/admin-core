@@ -24,6 +24,7 @@ export function createLayoutState() {
     },
     breadcrumb: {
       enable: true,
+      hideOnlyOne: false,
     },
     tabbar: {
       enable: true,

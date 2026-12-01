@@ -95,7 +95,8 @@
     },
     "breadcrumb": {
       "title": "麵包屑導航",
-      "enable": "開啟麵包屑導航"
+      "enable": "開啟麵包屑導航",
+      "hideOnlyOne": "僅有一個時隱藏"
     },
     "tabbar": {
       "title": "標籤列",

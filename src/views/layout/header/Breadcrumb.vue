@@ -1,5 +1,5 @@
 <template>
-  <el-breadcrumb class="layout-breadcrumb ml-2" :separator-icon="separatorIcon">
+  <el-breadcrumb v-if="visible" class="layout-breadcrumb ml-2" :separator-icon="separatorIcon">
     <el-breadcrumb-item
       v-for="(item, index) in breadcrumbs"
       :key="item.path"
@@ -16,6 +16,7 @@
 </template>
 
 <script lang="ts" setup>
+import { storeToRefs } from 'pinia';
 import { computed, h, markRaw } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -23,15 +24,22 @@ import type { RouteRecordNormalized } from 'vue-router';
 
 import CoreSvg from '@/components/CoreSvg/index.vue';
 import { $t } from '@/locales';
+import { usePreferencesStore } from '@/store';
 import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
 
 const route = useRoute();
 
+const { layout } = storeToRefs(usePreferencesStore());
+
 const separatorIcon = markRaw(() => h(CoreSvg, { name: 'layout-right-arrow' }));
+
+const hideOnlyOne = computed(() => layout.value.breadcrumb.hideOnlyOne);
 
 const breadcrumbs = computed(() => {
   return route.matched.filter(record => record.meta.title && !record.meta.hideInBreadcrumb);
 });
+
+const visible = computed(() => !hideOnlyOne.value || breadcrumbs.value.length > 1);
 
 const isClickable = (record: RouteRecordNormalized, index: number) => {
   const isLast = index === breadcrumbs.value.length - 1;

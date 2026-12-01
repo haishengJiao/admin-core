@@ -108,6 +108,8 @@ export interface LayoutState {
   breadcrumb: {
     /** 是否开启面包屑导航 */
     enable: boolean;
+    /** 是否开启仅有一个时隐藏 */
+    hideOnlyOne: boolean;
   };
   tabbar: {
     /** 是否启用标签栏 */

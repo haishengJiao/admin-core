@@ -95,7 +95,8 @@
     },
     "breadcrumb": {
       "title": "面包屑导航",
-      "enable": "开启面包屑导航"
+      "enable": "开启面包屑导航",
+      "hideOnlyOne": "仅有一个时隐藏"
     },
     "tabbar": {
       "title": "标签栏",
