@@ -1,9 +1,11 @@
 <template>
   <SwitchItem v-model="enable" :disabled="disabled">{{ $t('preferences.layout.breadcrumb.enable') }}</SwitchItem>
-  <SwitchItem v-model="hideOnlyOne" :disabled="disabled">
+  <SwitchItem v-model="hideOnlyOne" :disabled="!enable || disabled">
     {{ $t('preferences.layout.breadcrumb.hideOnlyOne') }}
   </SwitchItem>
-  <SwitchItem v-model="showIcon" :disabled="disabled">{{ $t('preferences.layout.breadcrumb.showIcon') }}</SwitchItem>
+  <SwitchItem v-model="showIcon" :disabled="!enable || disabled">
+    {{ $t('preferences.layout.breadcrumb.showIcon') }}
+  </SwitchItem>
 </template>
 
 <script lang="ts" setup>
