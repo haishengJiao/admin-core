@@ -1,11 +1,20 @@
 <template>
+  <ToggleItem v-model="styleType" :disabled="disabled" :items="styleTypeItems">
+    {{ $t('preferences.layout.navigationMenu.styleType') }}
+  </ToggleItem>
   <SwitchItem v-model="accordion" :disabled="disabled">
     {{ $t('preferences.layout.navigationMenu.accordion') }}
   </SwitchItem>
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
 import SwitchItem from '../SwitchItem.vue';
+import ToggleItem from '../ToggleItem.vue';
+
+import type { NavigationStyleType } from '@/store';
 
 interface Props {
   disabled?: boolean;
@@ -13,5 +22,15 @@ interface Props {
 
 defineProps<Props>();
 
+const styleType = defineModel<NavigationStyleType>('styleType');
 const accordion = defineModel<boolean>('accordion');
+
+const { t } = useI18n();
+
+const styleTypeItems = computed(() => {
+  return [
+    { label: t('preferences.layout.navigationMenu.styleRounded'), value: 'rounded' },
+    { label: t('preferences.layout.navigationMenu.stylePlain'), value: 'plain' },
+  ];
+});
 </script>

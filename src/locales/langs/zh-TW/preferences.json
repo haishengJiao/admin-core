@@ -88,7 +88,10 @@
     },
     "navigationMenu": {
       "title": "導航選單",
-      "accordion": "側邊導航選單手風琴模式"
+      "accordion": "側邊導航選單手風琴模式",
+      "styleType": "導航選單風格",
+      "styleRounded": "圓潤",
+      "stylePlain": "樸素"
     },
     "tabbar": {
       "title": "標籤列",

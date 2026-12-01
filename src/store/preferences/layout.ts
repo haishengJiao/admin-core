@@ -20,6 +20,7 @@ export function createLayoutState() {
     },
     navigation: {
       accordion: true,
+      styleType: 'rounded',
     },
     tabbar: {
       enable: true,
@@ -90,11 +91,16 @@ export function createLayoutComputed(layout: LayoutState) {
     return layout.header.mode === 'scroll';
   });
 
+  const isPlainStyle = computed(() => {
+    return layout.navigation.styleType === 'plain';
+  });
+
   return {
     isFullContent,
     isCompact,
     isHeaderFixed,
     isHeaderAuto,
     isHeaderScroll,
+    isPlainStyle,
   };
 }

@@ -72,6 +72,8 @@ export type PreferencesButtonPositionType = 'auto' | 'header' | 'fixed' | 'user-
 
 export type LayoutHeaderModeType = 'fixed' | 'static' | 'auto' | 'scroll';
 
+export type NavigationStyleType = 'rounded' | 'plain';
+
 export interface LayoutState {
   /** 布局 */
   layout: LayoutType;
@@ -100,6 +102,8 @@ export interface LayoutState {
   navigation: {
     /** 是否开启侧边导航菜单手风琴模式 */
     accordion: boolean;
+    /** 导航菜单风格 */
+    styleType: NavigationStyleType;
   };
   tabbar: {
     /** 是否启用标签栏 */

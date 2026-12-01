@@ -26,6 +26,12 @@ export type SelectItemProps = {
   items?: SelectOptions[];
 };
 
+export type ToggleItemProps = {
+  tip?: string;
+  disabled?: boolean;
+  items?: SelectOptions[];
+};
+
 export type InputNumberItemProps = {
   tip?: string;
   disabled?: boolean;

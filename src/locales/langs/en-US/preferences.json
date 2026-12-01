@@ -88,7 +88,10 @@
     },
     "navigationMenu": {
       "title": "Navigation Menu",
-      "accordion": "Sidebar Accordion Menu"
+      "accordion": "Sidebar Accordion Menu",
+      "styleType": "Navigation Menu Style",
+      "styleRounded": "Rounded",
+      "stylePlain": "Plain"
     },
     "tabbar": {
       "title": "Tabbar",

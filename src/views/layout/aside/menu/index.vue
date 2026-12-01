@@ -2,7 +2,7 @@
   <el-menu
     ref="menuRef"
     class="custom-menu"
-    :class="{ 'menu-collapse-show-title': showCollapsedTitle }"
+    :class="menuRootClass"
     :collapse="collapsed"
     :collapse-transition="false"
     :default-active="defaultActive"
@@ -36,13 +36,33 @@ const props = defineProps<{
 
 const route = useRoute();
 const router = useRouter();
-const { layout } = storeToRefs(usePreferencesStore());
+const { layout, isPlainStyle } = storeToRefs(usePreferencesStore());
 
 const accordion = computed(() => layout.value.navigation.accordion);
 const collapsed = computed(() => props.collapsed);
-const isPopperHidden = computed(() => layout.value.sidebar.collapsed && !layout.value.sidebar.expandOnHover);
-const popperClass = computed(() => (isPopperHidden.value ? 'custom-popper-menu hidden' : 'custom-popper-menu'));
 const showCollapsedTitle = computed(() => collapsed.value && layout.value.sidebar.collapsedShowTitle);
+const isPopperHidden = computed(() => layout.value.sidebar.collapsed && !layout.value.sidebar.expandOnHover);
+
+const menuRootClass = computed(() => {
+  return {
+    'menu-collapse-show-title': showCollapsedTitle.value,
+    'menu-plain': isPlainStyle.value,
+  };
+});
+
+const popperClass = computed(() => {
+  const classes = ['custom-popper-menu'];
+
+  if (isPopperHidden.value) {
+    classes.push('hidden');
+  }
+
+  if (isPlainStyle.value) {
+    classes.push('menu-plain');
+  }
+
+  return classes.join(' ');
+});
 
 const findActivePath = (path: string, menuList: RouteRecordRaw[] = []): string[] => {
   for (const item of menuList) {
@@ -213,5 +233,16 @@ watch(
   > .el-sub-menu > .el-sub-menu__title > span {
     @apply visible mt-1 block h-auto w-auto max-w-full overflow-hidden text-center text-xs leading-none text-ellipsis whitespace-nowrap;
   }
+}
+
+.custom-menu.menu-plain .el-menu-item,
+.custom-menu.menu-plain .el-sub-menu__title,
+.custom-popper-menu.menu-plain .el-menu-item,
+.custom-popper-menu.menu-plain .el-sub-menu__title {
+  @apply rounded-none!;
+}
+
+.custom-popper-menu.menu-plain.el-menu--vertical .el-menu {
+  @apply px-0!;
 }
 </style>

@@ -21,7 +21,11 @@
       <Header v-model:enable="layout.header.enable" v-model:mode="layout.header.mode" :disabled="isFullContent" />
     </Block>
     <Block :title="$t('preferences.layout.navigationMenu.title')">
-      <Navigation v-model:accordion="layout.navigation.accordion" :disabled="isFullContent" />
+      <Navigation
+        v-model:accordion="layout.navigation.accordion"
+        v-model:style-type="layout.navigation.styleType"
+        :disabled="isFullContent"
+      />
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
       <TabBar v-model:enable="layout.tabbar.enable" :disabled="isFullContent" />

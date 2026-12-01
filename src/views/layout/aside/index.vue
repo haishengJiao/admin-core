@@ -14,7 +14,7 @@
           :class="{ 'border-border border-t opacity-100': !isAtTop }"
         ></div>
         <el-scrollbar ref="scrollbarRef" height="100%" @scroll="handleScroll">
-          <div class="px-2">
+          <div :class="{ 'px-2': !isPlainStyle }">
             <Menu :collapsed="menuCollapsed" />
           </div>
         </el-scrollbar>
@@ -44,7 +44,7 @@ import type { ScrollbarInstance } from 'element-plus';
 import { usePreferencesStore } from '@/store';
 import { SidebarCollapse, SidebarResizer } from '@/views/preferences/widgets';
 
-const { appearance, isLight, layout } = storeToRefs(usePreferencesStore());
+const { appearance, isLight, layout, isPlainStyle } = storeToRefs(usePreferencesStore());
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);

@@ -88,7 +88,10 @@
     },
     "navigationMenu": {
       "title": "导航菜单",
-      "accordion": "侧边导航菜单手风琴模式"
+      "accordion": "侧边导航菜单手风琴模式",
+      "styleType": "导航菜单风格",
+      "styleRounded": "圆润",
+      "stylePlain": "朴素"
     },
     "tabbar": {
       "title": "标签栏",
