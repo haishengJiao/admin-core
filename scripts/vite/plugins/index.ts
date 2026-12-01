@@ -48,6 +48,7 @@ export default (env: Record<string, string | undefined>) => {
     }),
     codeInspectorPlugin({
       bundler: 'vite',
+      editor: 'code',
     }),
     tailwindcss(),
     viteVueI18nPlugin({
