@@ -74,6 +74,8 @@ export type LayoutHeaderModeType = 'fixed' | 'static' | 'auto' | 'scroll';
 
 export type NavigationStyleType = 'rounded' | 'plain';
 
+export type BreadcrumbStyleType = 'normal' | 'background';
+
 export interface LayoutState {
   /** 布局 */
   layout: LayoutType;
@@ -114,6 +116,8 @@ export interface LayoutState {
     showIcon: boolean;
     /** 是否显示首页按钮 */
     showHome: boolean;
+    /** 面包屑风格 */
+    styleType: BreadcrumbStyleType;
   };
   tabbar: {
     /** 是否启用标签栏 */

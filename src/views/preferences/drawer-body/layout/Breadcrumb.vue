@@ -9,10 +9,19 @@
   <SwitchItem v-model="showHome" :disabled="disabled || !enable || !showIcon">
     {{ $t('preferences.layout.breadcrumb.showHome') }}
   </SwitchItem>
+  <ToggleItem v-model="styleType" :disabled="disabled || !enable" :items="styleTypeItems">
+    {{ $t('preferences.layout.breadcrumb.styleType') }}
+  </ToggleItem>
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
 import SwitchItem from '../SwitchItem.vue';
+import ToggleItem from '../ToggleItem.vue';
+
+import type { BreadcrumbStyleType } from '@/store';
 
 interface Props {
   disabled?: boolean;
@@ -20,8 +29,18 @@ interface Props {
 
 defineProps<Props>();
 
+const { t } = useI18n();
+
 const enable = defineModel<boolean>('enable');
 const hideOnlyOne = defineModel<boolean>('hideOnlyOne');
 const showIcon = defineModel<boolean>('showIcon');
 const showHome = defineModel<boolean>('showHome');
+const styleType = defineModel<BreadcrumbStyleType>('styleType');
+
+const styleTypeItems = computed(() => {
+  return [
+    { label: t('preferences.layout.breadcrumb.styleNormal'), value: 'normal' },
+    { label: t('preferences.layout.breadcrumb.styleBackground'), value: 'background' },
+  ];
+});
 </script>

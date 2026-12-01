@@ -27,6 +27,7 @@ export function createLayoutState() {
       hideOnlyOne: false,
       showIcon: true,
       showHome: false,
+      styleType: 'normal',
     },
     tabbar: {
       enable: true,
@@ -101,6 +102,10 @@ export function createLayoutComputed(layout: LayoutState) {
     return layout.navigation.styleType === 'plain';
   });
 
+  const isBackgroundStyle = computed(() => {
+    return layout.breadcrumb.styleType === 'background';
+  });
+
   return {
     isFullContent,
     isCompact,
@@ -108,5 +113,6 @@ export function createLayoutComputed(layout: LayoutState) {
     isHeaderAuto,
     isHeaderScroll,
     isPlainStyle,
+    isBackgroundStyle,
   };
 }

@@ -98,7 +98,10 @@
       "enable": "Enable Breadcrumb Navigation",
       "hideOnlyOne": "Hide When Only One",
       "showIcon": "Show Breadcrumb Icon",
-      "showHome": "Show Home Button"
+      "showHome": "Show Home Button",
+      "styleType": "Breadcrumb Style",
+      "styleNormal": "Normal",
+      "styleBackground": "Background"
     },
     "tabbar": {
       "title": "Tabbar",

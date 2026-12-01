@@ -33,6 +33,7 @@
         v-model:hide-only-one="layout.breadcrumb.hideOnlyOne"
         v-model:show-home="layout.breadcrumb.showHome"
         v-model:show-icon="layout.breadcrumb.showIcon"
+        v-model:style-type="layout.breadcrumb.styleType"
         :disabled="isFullContent"
       />
     </Block>

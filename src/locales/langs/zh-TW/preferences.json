@@ -98,7 +98,10 @@
       "enable": "開啟麵包屑導航",
       "hideOnlyOne": "僅有一個時隱藏",
       "showIcon": "顯示麵包屑圖標",
-      "showHome": "顯示首頁按鈕"
+      "showHome": "顯示首頁按鈕",
+      "styleType": "麵包屑風格",
+      "styleNormal": "常規",
+      "styleBackground": "背景"
     },
     "tabbar": {
       "title": "標籤列",

@@ -1,12 +1,17 @@
 <template>
   <div class="ml-2 flex items-center">
-    <el-breadcrumb v-if="visible" class="layout-breadcrumb" :separator-icon="separatorIcon">
+    <el-breadcrumb
+      v-if="visible"
+      class="layout-breadcrumb"
+      :class="{ 'breadcrumb-background': isBackgroundStyle }"
+      :separator-icon="separatorIcon"
+    >
       <el-breadcrumb-item
         v-if="showHome && showIcon"
         class="[&_.el-breadcrumb\_\_separator]:hidden!"
         :to="{ path: '/' }"
       >
-        <CoreSvg class="mr-2.5 text-xl" name="layout-home" />
+        <CoreSvg class="text-xl" :class="{ 'mr-2.5': !isBackgroundStyle }" name="layout-home" />
       </el-breadcrumb-item>
       <el-breadcrumb-item
         v-for="(item, index) in breadcrumbs"
@@ -42,7 +47,7 @@ import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
 
 const route = useRoute();
 
-const { layout } = storeToRefs(usePreferencesStore());
+const { layout, isBackgroundStyle } = storeToRefs(usePreferencesStore());
 
 const separatorIcon = markRaw(() => h(CoreSvg, { name: 'layout-right-arrow' }));
 
@@ -81,6 +86,79 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     .el-breadcrumb__separator {
       @apply text-text-regular;
     }
+  }
+}
+
+.layout-breadcrumb.breadcrumb-background {
+  --crumb-height: calc(var(--spacing) * 7);
+  --crumb-arrow: calc(var(--crumb-height) / 2);
+  --crumb-padding: calc(var(--spacing) * 2.75);
+  --crumb-padding-notch: calc(var(--crumb-padding) + var(--crumb-arrow));
+
+  @apply flex items-center;
+
+  .el-breadcrumb__separator {
+    @apply hidden;
+  }
+
+  .el-breadcrumb__item {
+    @apply relative mr-2.5 h-(--crumb-height) flex-none;
+
+    &:last-child {
+      @apply mr-0;
+    }
+  }
+
+  .el-breadcrumb__inner {
+    @apply bg-fill text-text-body relative flex h-full items-center pr-3.75 pl-(--crumb-padding);
+  }
+
+  .el-breadcrumb__item:not(:first-child) .el-breadcrumb__inner {
+    @apply pl-(--crumb-padding-notch);
+  }
+
+  .el-breadcrumb__item:not(:last-child) .el-breadcrumb__inner {
+    @apply pr-2;
+  }
+
+  .el-breadcrumb__inner.is-link {
+    @apply text-text-regular;
+
+    &:hover {
+      @apply bg-fill-dark text-text-regular;
+
+      &::after {
+        @apply border-x-fill-dark;
+      }
+    }
+  }
+
+  .el-breadcrumb__inner::before {
+    @apply border-l-bg absolute top-0 left-0 border-y-(length:--crumb-arrow) border-l-(length:--crumb-arrow) border-solid border-y-transparent content-[''];
+  }
+
+  .el-breadcrumb__inner::after {
+    @apply border-fill absolute top-0 -right-(--crumb-arrow) z-10 border-y-(length:--crumb-arrow) border-l-(length:--crumb-arrow) border-solid border-y-transparent content-[''];
+  }
+
+  .el-breadcrumb__item:first-child .el-breadcrumb__inner {
+    @apply rounded-l-sm;
+
+    &::before {
+      @apply content-none;
+    }
+  }
+
+  .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+    @apply rounded-r-sm;
+
+    &::after {
+      @apply content-none;
+    }
+  }
+
+  .el-breadcrumb__item:only-child .el-breadcrumb__inner {
+    @apply rounded-sm;
   }
 }
 </style>
