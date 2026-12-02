@@ -6,29 +6,37 @@
       :class="{ 'breadcrumb-background': isBackgroundStyle }"
       :separator-icon="separatorIcon"
     >
-      <el-breadcrumb-item
-        v-if="showHome && showIcon"
-        class="[&_.el-breadcrumb\_\_separator]:hidden!"
-        :to="{ path: '/' }"
-      >
-        <CoreSvg class="text-xl" :class="{ 'mr-2.5': !isBackgroundStyle }" name="layout-home" />
-      </el-breadcrumb-item>
-      <el-breadcrumb-item
-        v-for="(item, index) in breadcrumbs"
-        :key="item.path"
-        :to="isClickable(item, index) ? item.path : undefined"
-      >
-        <div class="flex items-center text-sm">
-          <MenuIcon
-            v-if="showIcon && item.meta.icon"
-            class="mr-1 size-4 h-[1em] w-[1em] text-base"
-            :icon="item.meta.icon"
-          />
-          <span class="leading-(--text-sm--line-height)">
-            {{ $t(item.meta.title!) }}
-          </span>
-        </div>
-      </el-breadcrumb-item>
+      <TransitionGroup name="breadcrumb-transition">
+        <el-breadcrumb-item
+          v-if="showHomeItem"
+          key="home"
+          class="crumb-first [&_.el-breadcrumb\_\_separator]:hidden!"
+          :class="{ 'crumb-last': breadcrumbs.length === 0 }"
+          :to="{ path: '/' }"
+        >
+          <CoreSvg class="text-xl" :class="{ 'mr-2.5': !isBackgroundStyle }" name="layout-home" />
+        </el-breadcrumb-item>
+        <el-breadcrumb-item
+          v-for="(item, index) in breadcrumbs"
+          :key="`${showHomeItem}-${item.path}`"
+          :class="{
+            'crumb-first': !showHomeItem && index === 0,
+            'crumb-last': index === breadcrumbs.length - 1,
+          }"
+          :to="isClickable(item, index) ? item.path : undefined"
+        >
+          <div class="flex items-center text-sm">
+            <MenuIcon
+              v-if="showIcon && item.meta.icon"
+              class="mr-1 size-4 h-[1em] w-[1em] text-base"
+              :icon="item.meta.icon"
+            />
+            <span class="leading-(--text-sm--line-height)">
+              {{ $t(item.meta.title!) }}
+            </span>
+          </div>
+        </el-breadcrumb-item>
+      </TransitionGroup>
     </el-breadcrumb>
   </div>
 </template>
@@ -54,6 +62,7 @@ const separatorIcon = markRaw(() => h(CoreSvg, { name: 'layout-right-arrow' }));
 const hideOnlyOne = computed(() => layout.value.breadcrumb.hideOnlyOne);
 const showIcon = computed(() => layout.value.breadcrumb.showIcon);
 const showHome = computed(() => layout.value.breadcrumb.showHome);
+const showHomeItem = computed(() => showHome.value && showIcon.value);
 
 const breadcrumbs = computed(() => {
   return route.matched.filter(record => record.meta.title && !record.meta.hideInBreadcrumb);
@@ -86,6 +95,10 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     .el-breadcrumb__separator {
       @apply text-text-regular;
     }
+
+    &.crumb-last .el-breadcrumb__separator {
+      @apply hidden;
+    }
   }
 }
 
@@ -104,7 +117,7 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
   .el-breadcrumb__item {
     @apply relative mr-2.5 h-(--crumb-height) flex-none;
 
-    &:last-child {
+    &.crumb-last {
       @apply mr-0;
     }
   }
@@ -113,11 +126,11 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     @apply bg-fill text-text-body relative flex h-full items-center pr-3.75 pl-(--crumb-padding);
   }
 
-  .el-breadcrumb__item:not(:first-child) .el-breadcrumb__inner {
+  .el-breadcrumb__item:not(.crumb-first) .el-breadcrumb__inner {
     @apply pl-(--crumb-padding-notch);
   }
 
-  .el-breadcrumb__item:not(:last-child) .el-breadcrumb__inner {
+  .el-breadcrumb__item:not(.crumb-last) .el-breadcrumb__inner {
     @apply pr-2;
   }
 
@@ -141,7 +154,7 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     @apply border-fill absolute top-0 -right-(--crumb-arrow) z-10 border-y-(length:--crumb-arrow) border-l-(length:--crumb-arrow) border-solid border-y-transparent content-[''];
   }
 
-  .el-breadcrumb__item:first-child .el-breadcrumb__inner {
+  .el-breadcrumb__item.crumb-first .el-breadcrumb__inner {
     @apply rounded-l-sm;
 
     &::before {
@@ -149,7 +162,7 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     }
   }
 
-  .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  .el-breadcrumb__item.crumb-last .el-breadcrumb__inner {
     @apply rounded-r-sm;
 
     &::after {
@@ -157,7 +170,7 @@ const isClickable = (record: RouteRecordNormalized, index: number) => {
     }
   }
 
-  .el-breadcrumb__item:only-child .el-breadcrumb__inner {
+  .el-breadcrumb__item.crumb-first.crumb-last .el-breadcrumb__inner {
     @apply rounded-sm;
   }
 }
