@@ -73,6 +73,9 @@
       "expandOnHover": "滑鼠懸停展開",
       "expandOnHoverTip": "滑鼠在折疊區域懸浮時，`啟用`則展開當前子選單，`停用`則展開整個側邊欄",
       "collapsedShowTitle": "摺疊顯示選單名稱",
+      "showButton": "顯示按鈕",
+      "collapsedButton": "折疊按鈕",
+      "fixedButton": "固定按鈕",
       "width": "寬度"
     },
     "header": {

@@ -23,11 +23,11 @@
           :class="{ 'border-border border-b opacity-100': !isAtTop && !isAtBottom }"
         ></div>
       </div>
-      <div class="flex h-10.5 items-center justify-between overflow-hidden px-3">
-        <SidebarCollapse v-model="layout.sidebar.collapsed" />
+      <div class="flex h-10.5 items-center overflow-hidden px-3">
+        <SidebarCollapse v-if="showCollapsedButton" v-model="layout.sidebar.collapsed" />
         <SidebarPin
-          v-if="!menuCollapsed"
-          class="shrink-0"
+          v-if="showFixedButton && !menuCollapsed"
+          class="ml-auto shrink-0"
           :model-value="!layout.sidebar.collapsed"
           @update:model-value="setSidebarPinned"
         />
@@ -58,6 +58,8 @@ const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);
 const collapsed = computed(() => layout.value.sidebar.collapsed);
 const expandOnHover = computed(() => layout.value.sidebar.expandOnHover);
+const showCollapsedButton = computed(() => layout.value.sidebar.collapsedButton);
+const showFixedButton = computed(() => layout.value.sidebar.fixedButton);
 
 const hovering = ref(false);
 const isHoverExpanded = computed(() => collapsed.value && !expandOnHover.value && hovering.value);

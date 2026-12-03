@@ -92,6 +92,10 @@ export interface LayoutState {
     expandOnHover: boolean;
     /** 是否折叠显示菜单名 */
     collapsedShowTitle: boolean;
+    /** 是否显示侧边栏折叠按钮 */
+    collapsedButton: boolean;
+    /** 是否显示侧边栏固定按钮 */
+    fixedButton: boolean;
     /** 侧边栏宽度 */
     width: number;
   };

@@ -12,6 +12,8 @@ export function createLayoutState() {
       collapsed: false,
       expandOnHover: true,
       collapsedShowTitle: false,
+      collapsedButton: true,
+      fixedButton: true,
       width: 226,
     },
     header: {

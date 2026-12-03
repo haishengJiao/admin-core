@@ -15,6 +15,7 @@ import SelectItem from '../SelectItem.vue';
 import SwitchItem from '../SwitchItem.vue';
 
 import type { PreferencesButtonPositionType } from '@/store';
+import type { SelectOptions } from '@/views/preferences/types';
 
 interface Props {
   isFullContent: boolean;
@@ -29,7 +30,7 @@ const languageToggle = defineModel<boolean>('languageToggle');
 const sidebarToggle = defineModel<boolean>('sidebarToggle');
 const preferencesButtonPosition = defineModel<PreferencesButtonPositionType>('preferencesButtonPosition');
 
-const positionItems = computed(() => {
+const positionItems = computed<SelectOptions[]>(() => {
   const { showHeader, isFullContent } = props;
   const disabled = isFullContent || !showHeader;
 

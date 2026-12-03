@@ -22,6 +22,7 @@ import SwitchItem from '../SwitchItem.vue';
 import ToggleItem from '../ToggleItem.vue';
 
 import type { BreadcrumbStyleType } from '@/store';
+import type { SelectOptions } from '@/views/preferences/types';
 
 interface Props {
   disabled?: boolean;
@@ -37,7 +38,7 @@ const showIcon = defineModel<boolean>('showIcon');
 const showHome = defineModel<boolean>('showHome');
 const styleType = defineModel<BreadcrumbStyleType>('styleType');
 
-const styleTypeItems = computed(() => {
+const styleTypeItems = computed<SelectOptions[]>(() => {
   return [
     { label: t('preferences.layout.breadcrumb.styleNormal'), value: 'normal' },
     { label: t('preferences.layout.breadcrumb.styleBackground'), value: 'background' },

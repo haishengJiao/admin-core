@@ -15,6 +15,7 @@ import SwitchItem from '../SwitchItem.vue';
 import ToggleItem from '../ToggleItem.vue';
 
 import type { NavigationStyleType } from '@/store';
+import type { SelectOptions } from '@/views/preferences/types';
 
 interface Props {
   disabled?: boolean;
@@ -27,7 +28,7 @@ const accordion = defineModel<boolean>('accordion');
 
 const { t } = useI18n();
 
-const styleTypeItems = computed(() => {
+const styleTypeItems = computed<SelectOptions[]>(() => {
   return [
     { label: t('preferences.layout.navigationMenu.styleRounded'), value: 'rounded' },
     { label: t('preferences.layout.navigationMenu.stylePlain'), value: 'plain' },

@@ -9,10 +9,12 @@
     <Block :title="$t('preferences.layout.sidebar.title')">
       <Sidebar
         v-model:collapsed="layout.sidebar.collapsed"
+        v-model:collapsed-button="layout.sidebar.collapsedButton"
         v-model:collapsed-show-title="layout.sidebar.collapsedShowTitle"
         v-model:draggable="layout.sidebar.draggable"
         v-model:enable="layout.sidebar.enable"
         v-model:expand-on-hover="layout.sidebar.expandOnHover"
+        v-model:fixed-button="layout.sidebar.fixedButton"
         v-model:width="layout.sidebar.width"
         :disabled="isFullContent"
       />

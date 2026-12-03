@@ -73,6 +73,9 @@
       "expandOnHover": "Expand on Hover",
       "expandOnHoverTip": "When the mouse hovers over the folded area: if Enabled, expand the current submenu; if Disabled, expand the entire sidebar.",
       "collapsedShowTitle": "Show Menu Title When Collapsed",
+      "showButton": "Show Button",
+      "collapsedButton": "Collapse Button",
+      "fixedButton": "Fixed Button",
       "width": "Width"
     },
     "header": {

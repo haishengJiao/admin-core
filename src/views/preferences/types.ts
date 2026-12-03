@@ -63,3 +63,9 @@ export type colorPrimaryItem = {
   type: ColorPrimaryType;
   name: string;
 };
+
+export type CheckboxItemProps = {
+  tip?: string;
+  disabled?: boolean;
+  items?: SelectOptions[];
+};
