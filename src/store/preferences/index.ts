@@ -29,6 +29,12 @@ export const usePreferencesStore = defineStore(
       Object.assign(layout, resetData.layout);
       Object.assign(app, resetData.app);
     }
+
+    function setSidebarPinned(pinned: boolean) {
+      layout.sidebar.collapsed = !pinned;
+      layout.sidebar.expandOnHover = pinned;
+    }
+
     const isModified = ref(false);
     watchEffect(() => {
       const current = cloneDeep(toRaw({ appearance, general, layout, app }));
@@ -52,6 +58,7 @@ export const usePreferencesStore = defineStore(
       isBackgroundStyle,
       isModified,
       $reset,
+      setSidebarPinned,
     };
   },
   {

@@ -23,8 +23,14 @@
           :class="{ 'border-border border-b opacity-100': !isAtTop && !isAtBottom }"
         ></div>
       </div>
-      <div class="flex h-10.5 items-center px-3">
+      <div class="flex h-10.5 items-center justify-between overflow-hidden px-3">
         <SidebarCollapse v-model="layout.sidebar.collapsed" />
+        <SidebarPin
+          v-if="!menuCollapsed"
+          class="shrink-0"
+          :model-value="!layout.sidebar.collapsed"
+          @update:model-value="setSidebarPinned"
+        />
       </div>
 
       <SidebarResizer v-if="sidebarDraggable && !collapsed" v-model="layout.sidebar.width" />
@@ -34,7 +40,7 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, ref, useTemplateRef, watch } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 
 import Menu from './menu/index.vue';
 import MenuLogo from './menu-logo/index.vue';
@@ -42,9 +48,11 @@ import MenuLogo from './menu-logo/index.vue';
 import type { ScrollbarInstance } from 'element-plus';
 
 import { usePreferencesStore } from '@/store';
-import { SidebarCollapse, SidebarResizer } from '@/views/preferences/widgets';
+import { SidebarCollapse, SidebarPin, SidebarResizer } from '@/views/preferences/widgets';
 
-const { appearance, isLight, layout, isPlainStyle } = storeToRefs(usePreferencesStore());
+const preferences = usePreferencesStore();
+const { setSidebarPinned } = preferences;
+const { appearance, isLight, layout, isPlainStyle } = storeToRefs(preferences);
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);
@@ -54,19 +62,22 @@ const expandOnHover = computed(() => layout.value.sidebar.expandOnHover);
 const hovering = ref(false);
 const isHoverExpanded = computed(() => collapsed.value && !expandOnHover.value && hovering.value);
 const menuCollapsed = computed(() => collapsed.value && !isHoverExpanded.value);
-const panelWidth = computed(() => (isHoverExpanded.value ? `${layout.value.sidebar.width}px` : '100%'));
+
+const collapsedWidth = 'calc(var(--spacing) * 15)';
+const panelWidth = computed(() => {
+  if (isHoverExpanded.value || !collapsed.value) {
+    return `${layout.value.sidebar.width}px`;
+  }
+  return collapsedWidth;
+});
 
 const handleMouseEnter = () => {
-  hovering.value = collapsed.value && !expandOnHover.value;
+  hovering.value = true;
 };
 
 const handleMouseLeave = () => {
   hovering.value = false;
 };
-
-watch([collapsed, expandOnHover], () => {
-  hovering.value = false;
-});
 
 const scrollbar = useTemplateRef('scrollbarRef');
 const isAtTop = ref(true);
