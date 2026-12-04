@@ -98,12 +98,16 @@ export interface LayoutState {
     fixedButton: boolean;
     /** 侧边栏宽度 */
     width: number;
+    /** 是否隐藏侧边栏 */
+    hidden: boolean;
   };
   header: {
     /** 是否显示顶栏 */
     enable: boolean;
     /** 模式  */
     mode: LayoutHeaderModeType;
+    /** 是否隐藏顶栏 */
+    hidden: boolean;
   };
   navigation: {
     /** 是否开启侧边导航菜单手风琴模式 */
@@ -126,6 +130,8 @@ export interface LayoutState {
   tabbar: {
     /** 是否启用标签栏 */
     enable: boolean;
+    /** 是否显示最大化按钮 */
+    showMaximize: boolean;
   };
   widget: {
     /** 是否开启快捷主题切换 */

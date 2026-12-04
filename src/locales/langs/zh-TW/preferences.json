@@ -108,7 +108,8 @@
     },
     "tabbar": {
       "title": "標籤列",
-      "enable": "啟用標籤列"
+      "enable": "啟用標籤列",
+      "showMaximize": "顯示最大化按鈕"
     },
     "widget": {
       "title": "小工具",

@@ -108,7 +108,8 @@
     },
     "tabbar": {
       "title": "Tabbar",
-      "enable": "Enable Tab Bar"
+      "enable": "Enable Tab Bar",
+      "showMaximize": "Show Maximize Button"
     },
     "widget": {
       "title": "Widget",

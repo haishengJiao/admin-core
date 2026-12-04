@@ -15,10 +15,12 @@ export function createLayoutState() {
       collapsedButton: true,
       fixedButton: true,
       width: 226,
+      hidden: false,
     },
     header: {
       enable: true,
       mode: 'fixed',
+      hidden: false,
     },
     navigation: {
       accordion: true,
@@ -33,6 +35,7 @@ export function createLayoutState() {
     },
     tabbar: {
       enable: true,
+      showMaximize: true,
     },
     widget: {
       themeToggle: true,

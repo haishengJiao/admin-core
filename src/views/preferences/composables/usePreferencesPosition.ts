@@ -8,7 +8,7 @@ export function usePreferencesPosition() {
 
   const currentPosition = computed(() => {
     const position = layout.value.widget.preferencesButtonPosition;
-    const headerEnabled = layout.value.header.enable;
+    const headerEnabled = layout.value.header.enable && !layout.value.header.hidden;
 
     if (isFullContent.value) {
       return 'fixed';

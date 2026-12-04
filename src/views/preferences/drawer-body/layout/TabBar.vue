@@ -1,5 +1,8 @@
 <template>
   <SwitchItem v-model="enable" :disabled="disabled">{{ $t('preferences.layout.tabbar.enable') }}</SwitchItem>
+  <SwitchItem v-model="showMaximize" :disabled="disabled || !enable">
+    {{ $t('preferences.layout.tabbar.showMaximize') }}
+  </SwitchItem>
 </template>
 
 <script lang="ts" setup>
@@ -12,4 +15,5 @@ interface Props {
 defineProps<Props>();
 
 const enable = defineModel<boolean>('enable');
+const showMaximize = defineModel<boolean>('showMaximize');
 </script>

@@ -44,7 +44,7 @@ export function useDraggableTrigger(target: DraggableTarget, option?: UseDraggab
       bottomOffset = footerHeight;
     }
 
-    if (layout.value.header.enable) {
+    if (layout.value.header.enable && !layout.value.header.hidden) {
       topOffset += headerHeight;
     }
 
@@ -70,6 +70,7 @@ export function useDraggableTrigger(target: DraggableTarget, option?: UseDraggab
       () => layout.value.layout,
       () => layout.value.footer.enable,
       () => layout.value.header.enable,
+      () => layout.value.header.hidden,
       () => layout.value.tabbar.enable,
     ],
     () => calcBoundary(),

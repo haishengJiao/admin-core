@@ -40,7 +40,11 @@
       />
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
-      <TabBar v-model:enable="layout.tabbar.enable" :disabled="isFullContent" />
+      <TabBar
+        v-model:enable="layout.tabbar.enable"
+        v-model:show-maximize="layout.tabbar.showMaximize"
+        :disabled="isFullContent"
+      />
     </Block>
     <Block :title="$t('preferences.layout.widget.title')">
       <Widget

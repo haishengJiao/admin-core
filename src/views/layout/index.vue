@@ -82,8 +82,8 @@ const { spinning } = useMainSpinner();
 const mainScrollbar = useTemplateRef('mainScrollbar');
 const { y: scrollY, handleEndReached, handleScroll, lockScroll, unlockScroll } = useLayoutScroll(mainScrollbar);
 
-const showSidebar = computed(() => layout.value.sidebar.enable);
-const showHeader = computed(() => layout.value.header.enable);
+const showSidebar = computed(() => layout.value.sidebar.enable && !layout.value.sidebar.hidden);
+const showHeader = computed(() => layout.value.header.enable && !layout.value.header.hidden);
 const showTabBar = computed(() => layout.value.tabbar.enable);
 const showFooter = computed(() => layout.value.footer.enable);
 const fixedFooter = computed(() => layout.value.footer.fixed);

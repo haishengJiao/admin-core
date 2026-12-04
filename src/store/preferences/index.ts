@@ -35,6 +35,11 @@ export const usePreferencesStore = defineStore(
       layout.sidebar.expandOnHover = pinned;
     }
 
+    function setMaximized(maximized: boolean) {
+      layout.sidebar.hidden = maximized;
+      layout.header.hidden = maximized;
+    }
+
     const isModified = ref(false);
     watchEffect(() => {
       const current = cloneDeep(toRaw({ appearance, general, layout, app }));
@@ -59,6 +64,7 @@ export const usePreferencesStore = defineStore(
       isModified,
       $reset,
       setSidebarPinned,
+      setMaximized,
     };
   },
   {
