@@ -1,3 +1,9 @@
 {
-  "backToHome": "返回首页"
+  "backToHome": "返回首页",
+  "headerTooltip": {
+    "theme": "主题",
+    "locale": "语言切换",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏"
+  }
 }

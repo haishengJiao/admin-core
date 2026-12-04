@@ -1,25 +1,27 @@
 <template>
-  <div
-    class="text-text-body/80 hover:bg-fill hover:text-text-heading relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-150 ease-in-out hover:animate-[shrink_0.3s_ease-in-out]"
-    @click="handleChangeTheme"
-  >
-    <CoreSvg
-      class="absolute rotate-0 opacity-0 [transition:rotate_1.6s_cubic-bezier(0.5,1.5,0.75,1.25),opacity_0.6s_cubic-bezier(0.25,0,0.3,1)]"
-      :class="{
-        'opacity-100!': isDark,
-        'rotate-90!': isDark,
-      }"
-      name="preferences-light-theme"
-    />
-    <CoreSvg
-      class="absolute rotate-[72] opacity-0 [transition:rotate_1.6s_cubic-bezier(0.25,0,0.2,1),opacity_0.6s_cubic-bezier(0.25,0,0.3,1)]"
-      :class="{
-        'opacity-100!': !isDark,
-        'rotate-0!': !isDark,
-      }"
-      name="preferences-dark-theme"
-    />
-  </div>
+  <el-tooltip :content="$t('common.headerTooltip.theme')" effect="light" :offset="10">
+    <div
+      class="text-text-body/80 hover:bg-fill hover:text-text-heading relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-150 ease-in-out hover:animate-[shrink_0.3s_ease-in-out]"
+      @click="handleChangeTheme"
+    >
+      <CoreSvg
+        class="absolute rotate-0 opacity-0 [transition:rotate_1.6s_cubic-bezier(0.5,1.5,0.75,1.25),opacity_0.6s_cubic-bezier(0.25,0,0.3,1)]"
+        :class="{
+          'opacity-100!': isDark,
+          'rotate-90!': isDark,
+        }"
+        name="preferences-light-theme"
+      />
+      <CoreSvg
+        class="absolute rotate-[72] opacity-0 [transition:rotate_1.6s_cubic-bezier(0.25,0,0.2,1),opacity_0.6s_cubic-bezier(0.25,0,0.3,1)]"
+        :class="{
+          'opacity-100!': !isDark,
+          'rotate-0!': !isDark,
+        }"
+        name="preferences-dark-theme"
+      />
+    </div>
+  </el-tooltip>
 </template>
 
 <script setup lang="ts">
