@@ -44,6 +44,7 @@
     </Block>
     <Block :title="$t('preferences.layout.widget.title')">
       <Widget
+        v-model:fullscreen-toggle="layout.widget.fullscreenToggle"
         v-model:language-toggle="layout.widget.languageToggle"
         v-model:preferences-button-position="layout.widget.preferencesButtonPosition"
         v-model:sidebar-toggle="layout.widget.sidebarToggle"

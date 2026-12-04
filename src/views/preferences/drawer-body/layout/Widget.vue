@@ -2,6 +2,7 @@
   <SwitchItem v-model="themeToggle">{{ $t('preferences.layout.widget.themeToggle') }}</SwitchItem>
   <SwitchItem v-model="languageToggle">{{ $t('preferences.layout.widget.languageToggle') }}</SwitchItem>
   <SwitchItem v-model="sidebarToggle">{{ $t('preferences.layout.widget.sidebarToggle') }}</SwitchItem>
+  <SwitchItem v-model="fullscreenToggle">{{ $t('preferences.layout.widget.fullscreenToggle') }}</SwitchItem>
   <SelectItem v-model="preferencesButtonPosition" :items="positionItems">
     {{ $t('preferences.layout.widget.position.title') }}
   </SelectItem>
@@ -28,6 +29,7 @@ const { t } = useI18n();
 const themeToggle = defineModel<boolean>('themeToggle');
 const languageToggle = defineModel<boolean>('languageToggle');
 const sidebarToggle = defineModel<boolean>('sidebarToggle');
+const fullscreenToggle = defineModel<boolean>('fullscreenToggle');
 const preferencesButtonPosition = defineModel<PreferencesButtonPositionType>('preferencesButtonPosition');
 
 const positionItems = computed<SelectOptions[]>(() => {

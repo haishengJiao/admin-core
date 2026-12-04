@@ -134,6 +134,8 @@ export interface LayoutState {
     languageToggle: boolean;
     /** 是否开启快捷侧边栏切换 */
     sidebarToggle: boolean;
+    /** 是否开启快捷全屏切换 */
+    fullscreenToggle: boolean;
     /** 偏好设置按钮位置 */
     preferencesButtonPosition: PreferencesButtonPositionType;
   };

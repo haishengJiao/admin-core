@@ -115,6 +115,7 @@
       "themeToggle": "Enable Theme Toggle",
       "languageToggle": "Enable Language Toggle",
       "sidebarToggle": "Enable Sidebar Toggle",
+      "fullscreenToggle": "Enable Fullscreen Toggle",
       "position": {
         "title": "Preferences Postion",
         "auto": "Auto",

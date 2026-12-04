@@ -38,6 +38,7 @@ export function createLayoutState() {
       themeToggle: true,
       languageToggle: true,
       sidebarToggle: true,
+      fullscreenToggle: true,
       preferencesButtonPosition: 'auto',
     },
     footer: {

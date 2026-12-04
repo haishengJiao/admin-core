@@ -6,7 +6,11 @@
     <Quick />
     <div class="flex-1"></div>
     <div class="flex items-center gap-1">
-      <Tools :show-language-toggle="languageToggle" :show-theme-toggle="themeToggle" />
+      <Tools
+        :show-fullscreen-toggle="fullscreenToggle"
+        :show-language-toggle="languageToggle"
+        :show-theme-toggle="themeToggle"
+      />
       <User class="mr-2 ml-1" />
     </div>
   </header>
@@ -27,4 +31,5 @@ const { appearance, isLight, layout } = storeToRefs(usePreferencesStore());
 const darkHeader = computed(() => appearance.value.theme.darkHeader);
 const themeToggle = computed(() => layout.value.widget.themeToggle);
 const languageToggle = computed(() => layout.value.widget.languageToggle);
+const fullscreenToggle = computed(() => layout.value.widget.fullscreenToggle);
 </script>

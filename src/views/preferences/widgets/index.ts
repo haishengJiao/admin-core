@@ -5,3 +5,4 @@ export { default as SidebarCollapse } from './SidebarCollapse.vue';
 export { default as SidebarPin } from './SidebarPin.vue';
 export { default as SidebarResizer } from './SidebarResizer.vue';
 export { default as FixedPreferencesButton } from './FixedPreferencesButton.vue';
+export { default as FullScreen } from './FullScreen.vue';
