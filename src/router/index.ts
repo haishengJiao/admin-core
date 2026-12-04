@@ -123,7 +123,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/inline/TypeScript',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'TypeScript',
+                      title: $t('menu.typescript'),
                       icon: 'https://www.typescriptlang.org/favicon-32x32.png',
                       iframeSrc: 'https://www.typescriptlang.org/docs/',
                     },
@@ -133,7 +133,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/inline/VueI18n',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Vue I18n',
+                      title: $t('menu.vueI18n'),
                       icon: 'https://vue-i18n.intlify.dev/vue-i18n-logo.svg',
                       iframeSrc: 'https://vue-i18n.intlify.dev/guide/introduction.html',
                       openInNewWindow: true,
@@ -154,7 +154,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/vue',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Vue',
+                      title: $t('menu.vue'),
                       icon: 'https://cn.vuejs.org/logo.svg',
                       link: 'https://cn.vuejs.org/',
                     },
@@ -164,7 +164,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/tailwindcss',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Tailwind CSS',
+                      title: $t('menu.tailwindcss'),
                       icon: 'https://tailwindcss.com/favicons/favicon.ico?v=4',
                       link: 'https://tailwindcss.com/',
                     },
@@ -174,7 +174,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/ElementPlus',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Element Plus',
+                      title: $t('menu.elementPlus'),
                       icon: 'https://element-plus.org/images/element-plus-logo-small.svg',
                       link: 'https://element-plus.org/zh-CN/',
                     },
@@ -184,7 +184,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/VueUse',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'VueUse',
+                      title: $t('menu.vueUse'),
                       icon: 'https://vueuse.org/favicon.svg',
                       link: 'https://vueuse.org/',
                     },
@@ -194,7 +194,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/Pinia',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Pinia',
+                      title: $t('menu.pinia'),
                       icon: 'https://pinia.vuejs.org/logo.svg',
                       link: 'https://pinia.vuejs.org/zh/',
                     },
@@ -204,7 +204,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/VueRouter',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'Vue Router',
+                      title: $t('menu.vueRouter'),
                       icon: 'https://router.vuejs.org/logo.svg',
                       link: 'https://router.vuejs.org/zh/',
                     },
@@ -214,7 +214,7 @@ const routes: RouteRecordRaw[] = [
                     path: '/demos/outside/link/vite',
                     component: () => import('@/views/layout/iframe/index.vue'),
                     meta: {
-                      title: 'vite',
+                      title: $t('menu.vite'),
                       icon: 'https://v7.vite.dev/logo-without-border.svg',
                       link: 'https://v7.vite.dev/',
                     },
@@ -238,7 +238,7 @@ const routes: RouteRecordRaw[] = [
             path: '/examples/button',
             component: () => import('@/views/examples/button/index.vue'),
             meta: {
-              title: '按钮',
+              title: $t('menu.button'),
             },
           },
           {
@@ -246,7 +246,7 @@ const routes: RouteRecordRaw[] = [
             path: '/examples/input',
             component: () => import('@/views/examples/input/index.vue'),
             meta: {
-              title: '输入框',
+              title: $t('menu.input'),
             },
           },
         ],

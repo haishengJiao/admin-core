@@ -1,5 +1,5 @@
 <template>
-  <el-tooltip :content="$t('common.headerTooltip.locale')" :disabled="popoverVisible" effect="light" :offset="10">
+  <el-tooltip :content="$t('common.header.tooltip.locale')" :disabled="popoverVisible" effect="light" :offset="10">
     <div>
       <el-popover
         ref="popoverRef"
@@ -13,7 +13,7 @@
           <div
             class="text-text-body/80 hover:bg-fill hover:text-text-heading flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-150 ease-in-out hover:animate-[shrink_0.3s_ease-in-out]"
           >
-            <CoreSvg name="preferences-locales-switcher" />
+            <CoreSvg name="header-locales-switcher" />
           </div>
         </template>
 

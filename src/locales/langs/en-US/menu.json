@@ -11,5 +11,16 @@
   "external": "External Page",
   "inline": "Inline",
   "outlink": "Outlink",
-  "examples": "Examples"
+  "examples": "Examples",
+  "typescript": "TypeScript",
+  "vueI18n": "Vue I18n",
+  "vue": "Vue",
+  "tailwindcss": "Tailwind CSS",
+  "elementPlus": "Element Plus",
+  "vueUse": "VueUse",
+  "pinia": "Pinia",
+  "vueRouter": "Vue Router",
+  "vite": "Vite",
+  "button": "Button",
+  "input": "Input"
 }

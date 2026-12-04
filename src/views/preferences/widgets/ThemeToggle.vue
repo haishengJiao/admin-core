@@ -1,5 +1,5 @@
 <template>
-  <el-tooltip :content="$t('common.headerTooltip.theme')" effect="light" :offset="10">
+  <el-tooltip :content="$t('common.header.tooltip.theme')" effect="light" :offset="10">
     <div
       class="text-text-body/80 hover:bg-fill hover:text-text-heading relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-all duration-150 ease-in-out hover:animate-[shrink_0.3s_ease-in-out]"
       @click="handleChangeTheme"

@@ -8,7 +8,7 @@
       </div>
       <el-button type="primary" @click="goHome">
         <template #icon><i-ep-back /></template>
-        {{ $t('common.backToHome') }}
+        {{ $t('ui.fallback.backToHome') }}
       </el-button>
     </div>
   </div>

@@ -11,5 +11,16 @@
   "external": "外部页面",
   "inline": "内嵌",
   "outlink": "外链",
-  "examples": "示例"
+  "examples": "示例",
+  "typescript": "TypeScript",
+  "vueI18n": "Vue I18n",
+  "vue": "Vue",
+  "tailwindcss": "Tailwind CSS",
+  "elementPlus": "Element Plus",
+  "vueUse": "VueUse",
+  "pinia": "Pinia",
+  "vueRouter": "Vue Router",
+  "vite": "Vite",
+  "button": "按钮",
+  "input": "输入框"
 }

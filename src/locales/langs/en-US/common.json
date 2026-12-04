@@ -1,9 +1,10 @@
 {
-  "backToHome": "Back To Home",
-  "headerTooltip": {
-    "theme": "Theme",
-    "locale": "Switch Language",
-    "fullscreen": "Full Screen",
-    "exitFullscreen": "Exit Full Screen"
+  "header": {
+    "tooltip": {
+      "theme": "Theme",
+      "locale": "Switch Language",
+      "fullscreen": "Full Screen",
+      "exitFullscreen": "Exit Full Screen"
+    }
   }
 }
