@@ -32,7 +32,7 @@
               :icon="item.meta.icon"
             />
             <span class="leading-(--text-sm--line-height)">
-              {{ $t(item.meta.title!) }}
+              {{ translateTitle(item.meta.title) }}
             </span>
           </div>
         </el-breadcrumb-item>
@@ -49,7 +49,7 @@ import { useRoute } from 'vue-router';
 import type { RouteRecordNormalized } from 'vue-router';
 
 import CoreSvg from '@/components/CoreSvg/index.vue';
-import { $t } from '@/locales';
+import { translateTitle } from '@/locales';
 import { usePreferencesStore } from '@/store';
 import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
 

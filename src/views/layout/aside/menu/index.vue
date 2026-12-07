@@ -27,7 +27,7 @@ import SubMenu from './SubMenu.vue';
 import type { MenuInstance, MenuItemRegistered } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
-import { $t } from '@/locales';
+import { translateTitle } from '@/locales';
 import { usePreferencesStore } from '@/store';
 
 const props = defineProps<{
@@ -84,8 +84,7 @@ function translateRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
     const newRoute = { ...route };
     const { meta, children } = newRoute;
     if (meta?.title) {
-      const title = meta.title ? $t(meta.title) : '';
-      newRoute.meta = { ...meta, title };
+      newRoute.meta = { ...meta, title: translateTitle(meta.title) };
     }
     if (children?.length) {
       newRoute.children = translateRoutes(children);

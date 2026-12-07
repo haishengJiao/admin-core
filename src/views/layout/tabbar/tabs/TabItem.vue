@@ -6,7 +6,7 @@
     @click="emit('select', tab)"
   >
     <MenuIcon v-if="tab.icon" class="mr-2 size-4 group-hover:animate-[shrink_0.3s_ease-in-out]" :icon="tab.icon" />
-    <span class="text-sm">{{ $te(tab.title) ? $t(tab.title) : tab.title }}</span>
+    <span class="text-sm">{{ translateTitle(tab.title) }}</span>
     <CoreSvg
       v-if="tab.affix"
       class="text-text-body hover:text-primary ml-2 cursor-pointer stroke-current text-xs transition-colors"
@@ -25,6 +25,7 @@
 <script setup lang="ts">
 import type { TabItem } from '@/store';
 
+import { translateTitle } from '@/locales';
 import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
 
 defineOptions({
