@@ -48,6 +48,27 @@ declare module 'vue-router' {
     hideInBreadcrumb?: boolean;
 
     /**
+     * 是否在标签栏中隐藏
+     */
+    hideInTab?: boolean;
+
+    /**
+     * 是否固定在标签栏
+     */
+    affixTab?: boolean;
+
+    /**
+     * 在标签栏固定的顺序，采用升序排序
+     */
+    affixTabOrder?: number;
+
+    /**
+     * 是否将路由的完整路径作为tab key
+     * @default true
+     */
+    fullPathKey?: boolean;
+
+    /**
      * 路由是否已经加载过
      */
     loaded?: boolean;

@@ -15,12 +15,6 @@
     <br />
     fullPathKey
     <br />
-    hideInTab
-    <br />
-    affixTab
-    <br />
-    affixTabOrder
-    <br />
     keepAlive
     <br />
 

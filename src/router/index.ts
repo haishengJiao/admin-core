@@ -22,6 +22,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           title: $t('menu.workspace'),
           icon: 'icon-workbench',
+          affixTab: true,
         },
       },
       {
@@ -257,11 +258,17 @@ const routes: RouteRecordRaw[] = [
     name: 'Login',
     path: '/login',
     component: () => import('@/views/login/index.vue'),
+    meta: {
+      hideInTab: true,
+    },
   },
   {
     name: 'NotFound',
     path: '/:pathMatch(.*)*',
     component: () => import('@/views/layout/404/index.vue'),
+    meta: {
+      hideInTab: true,
+    },
   },
 ];
 

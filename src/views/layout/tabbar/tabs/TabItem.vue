@@ -1,0 +1,45 @@
+<template>
+  <div
+    class="group border-border hover:bg-fill text-text-heading flex h-full cursor-pointer items-center overflow-hidden rounded-md border pr-1.5 pl-3.5 transition-all duration-300"
+    :class="active ? 'text-primary! bg-primary/15' : ''"
+    :data-key="tab.key"
+    @click="emit('select', tab)"
+  >
+    <MenuIcon v-if="tab.icon" class="mr-2 size-4 group-hover:animate-[shrink_0.3s_ease-in-out]" :icon="tab.icon" />
+    <span class="text-sm">{{ $te(tab.title) ? $t(tab.title) : tab.title }}</span>
+    <CoreSvg
+      v-if="tab.affix"
+      class="text-text-body hover:text-primary ml-2 cursor-pointer stroke-current text-xs transition-colors"
+      name="preferences-pin"
+      @click.stop="emit('toggleAffix', tab)"
+    />
+    <CoreSvg
+      v-else-if="closable"
+      class="text-text-body hover:text-danger ml-2 text-xs transition-colors"
+      name="preferences-cross-mark"
+      @click.stop="emit('close', tab)"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { TabItem } from '@/store';
+
+import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
+
+defineOptions({
+  name: 'TabItem',
+});
+
+defineProps<{
+  tab: TabItem;
+  active: boolean;
+  closable: boolean;
+}>();
+
+const emit = defineEmits<{
+  select: [tab: TabItem];
+  close: [tab: TabItem];
+  toggleAffix: [tab: TabItem];
+}>();
+</script>
