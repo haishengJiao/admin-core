@@ -17,6 +17,8 @@ export const useTabbarStore = defineStore('tabbar', () => {
 
   let affixReady = false;
 
+  const affixCount = () => tabs.value.filter(item => item.affix).length;
+
   const createTab = (source: TabSource): null | TabItem => {
     const { meta, name, path } = source;
 
@@ -79,8 +81,7 @@ export const useTabbarStore = defineStore('tabbar', () => {
       return;
     }
 
-    const affixCount = tabs.value.filter(item => item.affix).length;
-    tabs.value.splice(affixCount, 0, tab);
+    tabs.value.splice(affixCount(), 0, tab);
   }
 
   function addTab(route: RouteLocationNormalizedLoaded) {
@@ -123,6 +124,33 @@ export const useTabbarStore = defineStore('tabbar', () => {
     tabs.value.splice(index, 1);
   }
 
+  function removeTabs(keys: string[]) {
+    if (!keys.length) {
+      return;
+    }
+
+    const keySet = new Set(keys);
+
+    tabs.value = tabs.value.filter(item => {
+      return item.affix || !keySet.has(item.key);
+    });
+  }
+
+  function closeOthers(anchorKey: string) {
+    tabs.value = tabs.value.filter(item => {
+      return item.affix || item.key === anchorKey;
+    });
+  }
+
+  function closeAll() {
+    const affixTabs = tabs.value.filter(item => item.affix);
+    const rest = affixTabs.length ? affixTabs : tabs.value.slice(0, 1);
+
+    tabs.value = rest;
+
+    return rest[0];
+  }
+
   function toggleAffix(key: string) {
     const index = tabs.value.findIndex(item => item.key === key);
 
@@ -140,8 +168,7 @@ export const useTabbarStore = defineStore('tabbar', () => {
       return;
     }
 
-    const affixCount = tabs.value.filter(item => item.affix).length;
-    tabs.value.splice(affixCount, 0, tab);
+    tabs.value.splice(affixCount(), 0, tab);
   }
 
   function resolveKey(route: Pick<RouteLocationNormalizedLoaded, 'fullPath' | 'meta' | 'path'>) {
@@ -154,5 +181,5 @@ export const useTabbarStore = defineStore('tabbar', () => {
     return tabs.value.find(item => item.affix && item.path === route.path)?.key ?? key;
   }
 
-  return { tabs, initAffixTabs, addTab, removeTab, toggleAffix, resolveKey };
+  return { tabs, initAffixTabs, addTab, removeTab, removeTabs, closeOthers, closeAll, toggleAffix, resolveKey };
 });

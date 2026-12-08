@@ -6,5 +6,19 @@
       "fullscreen": "全螢幕",
       "exitFullscreen": "退出全螢幕"
     }
+  },
+  "tabbar": {
+    "contextMenu": {
+      "close": "關閉",
+      "affix": "固定",
+      "unfix": "取消固定",
+      "maximize": "最大化",
+      "restore": "還原",
+      "openInNewWindow": "在新視窗開啟",
+      "closeLeft": "關閉左側標籤頁",
+      "closeRight": "關閉右側標籤頁",
+      "closeOthers": "關閉其他標籤",
+      "closeAll": "關閉全部標籤"
+    }
   }
 }

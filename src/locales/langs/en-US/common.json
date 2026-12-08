@@ -6,5 +6,19 @@
       "fullscreen": "Full Screen",
       "exitFullscreen": "Exit Full Screen"
     }
+  },
+  "tabbar": {
+    "contextMenu": {
+      "close": "Close",
+      "affix": "Pin",
+      "unfix": "Unpin",
+      "maximize": "Maximize",
+      "restore": "Restore",
+      "openInNewWindow": "Open in new window",
+      "closeLeft": "Close Left Tabs",
+      "closeRight": "Close Right Tabs",
+      "closeOthers": "Close other tabs",
+      "closeAll": "Close all tabs"
+    }
   }
 }

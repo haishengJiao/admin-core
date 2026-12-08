@@ -6,5 +6,19 @@
       "fullscreen": "全屏",
       "exitFullscreen": "退出全屏"
     }
+  },
+  "tabbar": {
+    "contextMenu": {
+      "close": "关闭",
+      "affix": "固定",
+      "unfix": "取消固定",
+      "maximize": "最大化",
+      "restore": "还原",
+      "openInNewWindow": "在新窗口打开",
+      "closeLeft": "关闭左侧标签页",
+      "closeRight": "关闭右侧标签页",
+      "closeOthers": "关闭其他标签",
+      "closeAll": "关闭全部标签"
+    }
   }
 }
