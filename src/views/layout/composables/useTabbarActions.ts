@@ -23,21 +23,17 @@ export function useTabbarActions() {
 
   const isActive = (tab: TabItem) => tab.key === activeKey.value;
 
-  const indexOf = (tab: TabItem) => tabs.value.findIndex(item => item.key === tab.key);
-
-  const normalTabs = computed(() => tabs.value.filter(item => !item.affix));
-
   const can = {
     close: (tab: TabItem) => !tab.affix && tabs.value.length > 1,
     closeLeft: (tab: TabItem) => {
-      const index = indexOf(tab);
+      const index = tabbar.indexOf(tab.key);
       return isActive(tab) && index > 0 && tabs.value.slice(0, index).some(item => !item.affix);
     },
     closeRight: (tab: TabItem) => {
-      const index = indexOf(tab);
+      const index = tabbar.indexOf(tab.key);
       return isActive(tab) && index !== -1 && index < tabs.value.length - 1;
     },
-    closeOthers: (tab: TabItem) => tabs.value.length > 1 && isActive(tab) && normalTabs.value.length > 1,
+    closeOthers: (tab: TabItem) => tabs.value.length > 1 && isActive(tab) && tabbar.currentTabs.length > 1,
     closeAll: () => tabs.value.length > 1,
   };
 
@@ -54,7 +50,7 @@ export function useTabbarActions() {
       return;
     }
 
-    const index = indexOf(tab);
+    const index = tabbar.indexOf(tab.key);
     const wasActive = isActive(tab);
 
     tabbar.removeTab(tab.key);
@@ -63,7 +59,7 @@ export function useTabbarActions() {
       return;
     }
 
-    const next = tabs.value[index] ?? tabs.value[index - 1];
+    const next = tabs.value[index] ?? tabs.value[index - 1] ?? tabs.value[0];
 
     if (next) {
       router.push(next.fullPath);
@@ -76,7 +72,7 @@ export function useTabbarActions() {
 
   const openInNewWindow = (tab: TabItem) => {
     const href = router.resolve(tab.fullPath || tab.path).href;
-    window.open(new URL(href, location.href).href, '_blank');
+    window.open(new URL(href, location.href).href, '_blank', 'noopener,noreferrer');
   };
 
   const maximize = (tab: TabItem) => {
@@ -93,7 +89,7 @@ export function useTabbarActions() {
   };
 
   const closeSide = (tab: TabItem, side: 'left' | 'right') => {
-    const index = indexOf(tab);
+    const index = tabbar.indexOf(tab.key);
 
     if (index === -1) {
       return;

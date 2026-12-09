@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import type { TabItem, TabSource } from './types';
 import type { RouteLocationNormalizedLoaded, RouteRecordNormalized } from 'vue-router';
@@ -17,7 +17,27 @@ export const useTabbarStore = defineStore('tabbar', () => {
 
   let affixReady = false;
 
-  const affixCount = () => tabs.value.filter(item => item.affix).length;
+  const currentTabs = computed(() => tabs.value.filter(item => !item.affix));
+
+  const indexOf = (key: string) => tabs.value.findIndex(item => item.key === key);
+
+  const affixCount = () => tabs.value.length - currentTabs.value.length;
+
+  function resolveKey(route: Pick<RouteLocationNormalizedLoaded, 'fullPath' | 'meta' | 'path'>) {
+    const key = getTabKey(route);
+
+    if (tabs.value.some(item => item.key === key)) {
+      return key;
+    }
+
+    return tabs.value.find(item => item.affix && item.path === route.path)?.key ?? key;
+  }
+
+  function resolveTab(route: Pick<RouteLocationNormalizedLoaded, 'fullPath' | 'meta' | 'path'>) {
+    const index = indexOf(resolveKey(route));
+
+    return index === -1 ? tabs.value[0] : tabs.value[index];
+  }
 
   const createTab = (source: TabSource): null | TabItem => {
     const { meta, name, path } = source;
@@ -171,15 +191,18 @@ export const useTabbarStore = defineStore('tabbar', () => {
     tabs.value.splice(affixCount(), 0, tab);
   }
 
-  function resolveKey(route: Pick<RouteLocationNormalizedLoaded, 'fullPath' | 'meta' | 'path'>) {
-    const key = getTabKey(route);
-
-    if (tabs.value.some(item => item.key === key)) {
-      return key;
-    }
-
-    return tabs.value.find(item => item.affix && item.path === route.path)?.key ?? key;
-  }
-
-  return { tabs, initAffixTabs, addTab, removeTab, removeTabs, closeOthers, closeAll, toggleAffix, resolveKey };
+  return {
+    tabs,
+    currentTabs,
+    indexOf,
+    initAffixTabs,
+    addTab,
+    removeTab,
+    removeTabs,
+    closeOthers,
+    closeAll,
+    toggleAffix,
+    resolveKey,
+    resolveTab,
+  };
 });

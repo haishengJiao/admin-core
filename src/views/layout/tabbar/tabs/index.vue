@@ -44,25 +44,21 @@
 </template>
 
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
 import { useTemplateRef } from 'vue';
-import { useRouter } from 'vue-router';
 
 import ContextMenu from './ContextMenu.vue';
 import TabItem from './TabItem.vue';
 
-import { useTabbarStore } from '@/store';
+import type { TabItem as TabItemType } from '@/store';
+
 import { useTabbarActions, useTabbarScroll } from '@/views/layout/composables';
 
-const router = useRouter();
-
-const tabbar = useTabbarStore();
-const { tabs } = storeToRefs(tabbar);
+defineProps<{
+  tabs: TabItemType[];
+}>();
 
 const scrollbarRef = useTemplateRef('scrollbarRef');
 const contentRef = useTemplateRef('contentRef');
-
-tabbar.initAffixTabs(router.getRoutes());
 
 const { activeKey, can, select, close, toggleAffix } = useTabbarActions();
 

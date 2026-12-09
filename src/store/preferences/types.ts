@@ -130,6 +130,8 @@ export interface LayoutState {
   tabbar: {
     /** 是否启用标签栏 */
     enable: boolean;
+    /** 是否显示更多按钮 */
+    showMore: boolean;
     /** 是否显示最大化按钮 */
     showMaximize: boolean;
   };

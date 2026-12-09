@@ -43,6 +43,7 @@
       <TabBar
         v-model:enable="layout.tabbar.enable"
         v-model:show-maximize="layout.tabbar.showMaximize"
+        v-model:show-more="layout.tabbar.showMore"
         :disabled="isFullContent"
       />
     </Block>

@@ -109,6 +109,7 @@
     "tabbar": {
       "title": "标签栏",
       "enable": "启用标签栏",
+      "showMore": "显示更多按钮",
       "showMaximize": "显示最大化按钮"
     },
     "widget": {
