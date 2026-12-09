@@ -25,13 +25,13 @@ const router = useRouter();
 const tabbar = useTabbarStore();
 const { tabs } = storeToRefs(tabbar);
 
-tabbar.initAffixTabs(router.getRoutes());
-
-const activeTab = computed(() => tabbar.resolveTab(route));
-
 const preferences = usePreferencesStore();
 const { setMaximized } = preferences;
 const { layout } = storeToRefs(preferences);
+
+tabbar.initTabs(router, layout.value.tabbar.persist);
+
+const activeTab = computed(() => tabbar.resolveTab(route));
 
 const showMore = computed(() => layout.value.tabbar.showMore);
 const showMaximize = computed(() => layout.value.tabbar.showMaximize);

@@ -109,6 +109,7 @@
     "tabbar": {
       "title": "標籤列",
       "enable": "啟用標籤列",
+      "persist": "持久化標籤頁",
       "showMore": "顯示更多按鈕",
       "showMaximize": "顯示最大化按鈕"
     },

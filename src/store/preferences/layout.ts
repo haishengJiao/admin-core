@@ -35,6 +35,7 @@ export function createLayoutState() {
     },
     tabbar: {
       enable: true,
+      persist: true,
       showMore: true,
       showMaximize: true,
     },
