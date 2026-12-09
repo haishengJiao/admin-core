@@ -7,7 +7,10 @@
       <span class="text-sm">
         <slot></slot>
       </span>
-      <el-tooltip v-if="tip" :content="tip" effect="light" :offset="10">
+      <el-tooltip v-if="tip" effect="light" :offset="10">
+        <template #content>
+          <span class="whitespace-pre-line">{{ tip }}</span>
+        </template>
         <CoreSvg class="ml-1 size-3! cursor-help" name="preferences-question" />
       </el-tooltip>
     </div>
