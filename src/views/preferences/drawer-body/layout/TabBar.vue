@@ -3,6 +3,13 @@
   <SwitchItem v-model="persist" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.persist') }}
   </SwitchItem>
+  <SwitchItem
+    v-model="visitHistory"
+    :disabled="disabled || !enable"
+    :tip="$t('preferences.layout.tabbar.visitHistoryTip')"
+  >
+    {{ $t('preferences.layout.tabbar.visitHistory') }}
+  </SwitchItem>
   <SwitchItem v-model="showMore" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.showMore') }}
   </SwitchItem>
@@ -22,6 +29,7 @@ defineProps<Props>();
 
 const enable = defineModel<boolean>('enable');
 const persist = defineModel<boolean>('persist');
+const visitHistory = defineModel<boolean>('visitHistory');
 const showMore = defineModel<boolean>('showMore');
 const showMaximize = defineModel<boolean>('showMaximize');
 </script>

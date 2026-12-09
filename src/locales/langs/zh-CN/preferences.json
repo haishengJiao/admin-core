@@ -110,6 +110,8 @@
       "title": "标签栏",
       "enable": "启用标签栏",
       "persist": "持久化标签页",
+      "visitHistory": "访问历史记录",
+      "visitHistoryTip": "开启后，标签栏会记录标签访问历史\n关闭当前标签，会自动选中上一个打开的标签",
       "showMore": "显示更多按钮",
       "showMaximize": "显示最大化按钮"
     },

@@ -110,6 +110,8 @@
       "title": "Tabbar",
       "enable": "Enable Tab Bar",
       "persist": "Persist Tabs",
+      "visitHistory": "Visit History",
+      "visitHistoryTip": "When enabled, the tab bar records tab visit history.\nClosing the current tab will automatically select the previously opened tab.",
       "showMore": "Show More Button",
       "showMaximize": "Show Maximize Button"
     },

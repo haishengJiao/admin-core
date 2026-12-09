@@ -4,7 +4,10 @@ import { computed, ref } from 'vue';
 import type { TabItem, TabSource } from './types';
 import type { RouteLocationNormalizedLoaded, RouteRecordNormalized, Router } from 'vue-router';
 
+import { usePreferencesStore } from '@/store/preferences';
 import { STORAGE_KEYS } from '@/utils';
+
+const HISTORY_LIMIT = 50;
 
 function getTabKey(source: Pick<TabSource, 'fullPath' | 'meta' | 'path'>) {
   if (source.meta.fullPathKey === false) {
@@ -21,7 +24,13 @@ export const useTabbarStore = defineStore(
 
     const unpinnedKeys = ref<string[]>([]);
 
+    const history = ref<string[]>([]);
+
     let initialized = false;
+
+    const preferences = usePreferencesStore();
+
+    const isVisitHistory = () => preferences.layout.tabbar.visitHistory;
 
     const currentTabs = computed(() => tabs.value.filter(item => !item.affix));
 
@@ -43,6 +52,48 @@ export const useTabbarStore = defineStore(
       const index = indexOf(resolveKey(route));
 
       return index === -1 ? tabs.value[0] : tabs.value[index];
+    }
+
+    function popHistory() {
+      while (history.value.length) {
+        const key = history.value.pop();
+
+        if (key !== undefined && indexOf(key) !== -1) {
+          return key;
+        }
+      }
+
+      return undefined;
+    }
+
+    function pushHistory(key: string) {
+      if (!isVisitHistory()) {
+        return;
+      }
+
+      const rest = history.value.filter(item => item !== key);
+
+      history.value = [...rest, key].slice(-HISTORY_LIMIT);
+    }
+
+    function removeHistory(keys: string[]) {
+      if (!keys.length || !isVisitHistory()) {
+        return;
+      }
+
+      const keySet = new Set(keys);
+
+      history.value = history.value.filter(item => !keySet.has(item));
+    }
+
+    function retainHistory(keys: string[]) {
+      if (!isVisitHistory()) {
+        return;
+      }
+
+      const keySet = new Set(keys);
+
+      history.value = history.value.filter(item => keySet.has(item));
     }
 
     const createTab = (source: TabSource): null | TabItem => {
@@ -119,15 +170,13 @@ export const useTabbarStore = defineStore(
           affixOrder: existed.affixOrder,
           fullPath: existed.affix ? existed.fullPath : tab.fullPath,
         });
-        return;
-      }
-
-      if (tab.affix) {
+      } else if (tab.affix) {
         insertAffixTab(tab);
-        return;
+      } else {
+        tabs.value.push(tab);
       }
 
-      tabs.value.push(tab);
+      pushHistory(tab.key);
     }
 
     function removeTab(key: string) {
@@ -142,6 +191,7 @@ export const useTabbarStore = defineStore(
       }
 
       tabs.value.splice(index, 1);
+      removeHistory([key]);
     }
 
     function removeTabs(keys: string[]) {
@@ -151,15 +201,18 @@ export const useTabbarStore = defineStore(
 
       const keySet = new Set(keys);
 
-      tabs.value = tabs.value.filter(item => {
-        return item.affix || !keySet.has(item.key);
-      });
+      const removed = tabs.value.filter(item => !item.affix && keySet.has(item.key)).map(item => item.key);
+
+      tabs.value = tabs.value.filter(item => item.affix || !keySet.has(item.key));
+      removeHistory(removed);
     }
 
     function closeOthers(anchorKey: string) {
       tabs.value = tabs.value.filter(item => {
         return item.affix || item.key === anchorKey;
       });
+
+      retainHistory(tabs.value.map(item => item.key));
     }
 
     function closeAll() {
@@ -167,6 +220,7 @@ export const useTabbarStore = defineStore(
       const rest = affixTabs.length ? affixTabs : tabs.value.slice(0, 1);
 
       tabs.value = rest;
+      retainHistory(rest.map(item => item.key));
 
       return rest[0];
     }
@@ -212,6 +266,7 @@ export const useTabbarStore = defineStore(
       const route = router.currentRoute.value;
 
       tabs.value = tabs.value.filter(tab => !tab.name || router.hasRoute(tab.name));
+      retainHistory(tabs.value.map(tab => tab.key));
 
       tabs.value.forEach(tab => {
         tab.icon ??= router.resolve(tab.fullPath).meta.icon;
@@ -232,8 +287,11 @@ export const useTabbarStore = defineStore(
     return {
       tabs,
       unpinnedKeys,
+      history,
       currentTabs,
       indexOf,
+      isVisitHistory,
+      popHistory,
       initTabs,
       addTab,
       removeTab,
@@ -248,7 +306,7 @@ export const useTabbarStore = defineStore(
   {
     persist: {
       key: STORAGE_KEYS.TABBAR,
-      pick: ['tabs', 'unpinnedKeys'],
+      pick: ['tabs', 'unpinnedKeys', 'history'],
       storage: sessionStorage,
       serializer: {
         serialize: state => {

@@ -128,10 +128,12 @@ export interface LayoutState {
     styleType: BreadcrumbStyleType;
   };
   tabbar: {
-    /** 是否启用标签栏 */
+    /** 是否开启标签栏 */
     enable: boolean;
-    /** 是否启用持久化标签页 */
+    /** 是否开启持久化标签页 */
     persist: boolean;
+    /** 是否开启访问历史记录 */
+    visitHistory: boolean;
     /** 是否显示更多按钮 */
     showMore: boolean;
     /** 是否显示最大化按钮 */

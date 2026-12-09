@@ -59,7 +59,11 @@ export function useTabbarActions() {
       return;
     }
 
-    const next = tabs.value[index] ?? tabs.value[index - 1] ?? tabs.value[0];
+    const historyKey = tabbar.isVisitHistory() ? tabbar.popHistory() : undefined;
+    const historyIndex = historyKey ? tabbar.indexOf(historyKey) : -1;
+    const historyTab = historyIndex === -1 ? undefined : tabs.value[historyIndex];
+
+    const next = historyTab ?? tabs.value[index] ?? tabs.value[index - 1] ?? tabs.value[0];
 
     if (next) {
       router.push(next.fullPath);
