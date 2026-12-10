@@ -10,11 +10,10 @@
 <script lang="ts" setup>
 import { watch } from 'vue';
 
+import { SUPPORT_LANGUAGES } from '../../constants';
 import InputItem from '../InputItem.vue';
 import SelectItem from '../SelectItem.vue';
 import SwitchItem from '../SwitchItem.vue';
-
-import { SUPPORT_LANGUAGES } from '@/constants';
 
 const locale = defineModel<string>('locale');
 const dynamicTitle = defineModel<boolean>('dynamicTitle');

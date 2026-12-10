@@ -13,8 +13,8 @@
   <InputNumberItem
     v-model="maxCount"
     :disabled="disabled || !enable"
-    :max="30"
-    :min="0"
+    :max="TABBAR_MAX_COUNT_MAX"
+    :min="TABBAR_MAX_COUNT_MIN"
     :precision="0"
     :step="5"
     step-strictly
@@ -31,6 +31,7 @@
 </template>
 
 <script lang="ts" setup>
+import { TABBAR_MAX_COUNT_MAX, TABBAR_MAX_COUNT_MIN } from '../../constants';
 import InputNumberItem from '../InputNumberItem.vue';
 import SwitchItem from '../SwitchItem.vue';
 

@@ -3,6 +3,8 @@ import { debounce } from 'lodash-es';
 import { storeToRefs } from 'pinia';
 import { nextTick, onMounted, ref, toValue, watch, onUnmounted } from 'vue';
 
+import { RESIZE_DEBOUNCE_DELAY, TRIGGER_HEIGHT_FALLBACK, TRIGGER_INITIAL_Y_RATIO } from '../constants';
+
 import type { UseDraggableOptions } from '@vueuse/core';
 
 import { usePreferencesStore } from '@/store';
@@ -32,7 +34,7 @@ export function useDraggableTrigger(target: DraggableTarget, option?: UseDraggab
   const calcBoundary = async () => {
     await nextTick();
     const el = toValue(target);
-    const elHeight = el?.getBoundingClientRect().height || 40;
+    const elHeight = el?.getBoundingClientRect().height || TRIGGER_HEIGHT_FALLBACK;
     const headerHeight = getRootVarPx('--header-height');
     const tabBarHeight = getRootVarPx('--tabbar-height');
     const footerHeight = getRootVarPx('--footer-height');
@@ -77,7 +79,7 @@ export function useDraggableTrigger(target: DraggableTarget, option?: UseDraggab
     { flush: 'post' },
   );
 
-  const handleResize = debounce(() => calcBoundary(), 200);
+  const handleResize = debounce(() => calcBoundary(), RESIZE_DEBOUNCE_DELAY);
 
   onMounted(() => {
     calcBoundary();
@@ -93,7 +95,7 @@ export function useDraggableTrigger(target: DraggableTarget, option?: UseDraggab
     axis: 'y',
     preventDefault: false,
     stopPropagation: false,
-    initialValue: { x: 0, y: window.innerHeight * 0.5 },
+    initialValue: { x: 0, y: window.innerHeight * TRIGGER_INITIAL_Y_RATIO },
     ...option,
 
     onStart() {

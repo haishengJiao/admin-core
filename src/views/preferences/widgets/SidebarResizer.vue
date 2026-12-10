@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue';
 
-import { SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from '@/constants';
+import { SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from '../constants';
 
 const modelValue = defineModel<number>({ required: true });
 

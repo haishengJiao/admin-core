@@ -1,6 +1,12 @@
 <template>
   <div class="flex flex-col gap-2">
-    <el-input-number class="w-[80%]!" :max="20" :min="14" :model-value="modelValue" @change="handleChange">
+    <el-input-number
+      class="w-[80%]!"
+      :max="FONT_SIZE_MAX"
+      :min="FONT_SIZE_MIN"
+      :model-value="modelValue"
+      @change="handleChange"
+    >
       <template #suffix>
         <span class="text-text-regular text-xs">px</span>
       </template>
@@ -12,6 +18,8 @@
 </template>
 
 <script lang="ts" setup>
+import { FONT_SIZE_MAX, FONT_SIZE_MIN } from '../../constants';
+
 const emits = defineEmits(['update:modelValue']);
 const modelValue = defineModel<number>({
   default: 16,

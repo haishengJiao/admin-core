@@ -39,13 +39,12 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from '../../constants';
 import CheckboxItem from '../CheckboxItem.vue';
 import InputNumberItem from '../InputNumberItem.vue';
 import SwitchItem from '../SwitchItem.vue';
 
 import type { SelectOptions } from '@/views/preferences/types';
-
-import { SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH } from '@/constants';
 
 interface Props {
   disabled?: boolean;

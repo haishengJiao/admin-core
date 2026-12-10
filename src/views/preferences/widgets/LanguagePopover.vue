@@ -40,9 +40,9 @@
 <script lang="ts" setup>
 import { useTemplateRef, ref } from 'vue';
 
-import type { Locale } from '@/locales';
+import { SUPPORT_LANGUAGES } from '../constants';
 
-import { SUPPORT_LANGUAGES } from '@/constants';
+import type { Locale } from '@/locales';
 
 const modelValue = defineModel<string>();
 

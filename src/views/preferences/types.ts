@@ -1,3 +1,4 @@
+import type { Locale } from '@/locales';
 import type { ThemeMode, ColorPrimaryType } from '@/store/preferences/types';
 
 export type DrawerHeaderEmits = {
@@ -8,10 +9,16 @@ export type BlockProps = {
   title: string;
 };
 
-export type SwitchItemProps = {
+export interface BaseItemProps {
   tip?: string;
   disabled?: boolean;
-};
+}
+
+export interface LanguageOption {
+  value: Locale;
+  label: string;
+  disabled?: boolean;
+}
 
 export type SelectOptions = {
   value: string;
@@ -19,34 +26,24 @@ export type SelectOptions = {
   disabled?: boolean;
 };
 
-export type SelectItemProps = {
-  tip?: string;
-  disabled?: boolean;
+export interface SelectItemProps extends BaseItemProps {
   placeholder?: string;
   items?: SelectOptions[];
-};
+}
 
-export type ToggleItemProps = {
-  tip?: string;
-  disabled?: boolean;
+export type SwitchItemProps = BaseItemProps;
+
+export interface ToggleItemProps extends BaseItemProps {
   items?: SelectOptions[];
-};
+}
 
-export type InputNumberItemProps = {
-  tip?: string;
-  disabled?: boolean;
-};
+export type InputNumberItemProps = BaseItemProps;
 
-export type InputItemProps = {
-  tip?: string;
-  disabled?: boolean;
-};
+export type InputItemProps = BaseItemProps;
 
-export type ColorPickerItemProps = {
-  tip?: string;
-  disabled?: boolean;
+export interface ColorPickerItemProps extends BaseItemProps {
   predefine?: string[];
-};
+}
 
 export type ThemeListItem = {
   label: string;
@@ -64,8 +61,6 @@ export type colorPrimaryItem = {
   name: string;
 };
 
-export type CheckboxItemProps = {
-  tip?: string;
-  disabled?: boolean;
+export interface CheckboxItemProps extends BaseItemProps {
   items?: SelectOptions[];
-};
+}
