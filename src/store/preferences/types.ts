@@ -134,6 +134,8 @@ export interface LayoutState {
     persist: boolean;
     /** 是否开启访问历史记录 */
     visitHistory: boolean;
+    /** 最大标签数 */
+    maxCount: number;
     /** 是否显示更多按钮 */
     showMore: boolean;
     /** 是否显示最大化按钮 */

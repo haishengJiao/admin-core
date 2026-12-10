@@ -24,15 +24,11 @@
 import type { InputNumberItemProps } from '@/views/preferences/types';
 
 const { tip = '', disabled = false } = defineProps<InputNumberItemProps>();
-const emits = defineEmits(['update:modelValue']);
 
 const modelValue = defineModel<number>();
 
 const handleChange = (currentValue: number | undefined, oldValue: number | undefined) => {
-  if (!currentValue) {
-    modelValue.value = oldValue || 226;
-  }
-  emits('update:modelValue', currentValue || oldValue || 226);
+  modelValue.value = currentValue ?? oldValue ?? 0;
 };
 
 defineExpose({} as InstanceType<typeof ElInputNumber>);

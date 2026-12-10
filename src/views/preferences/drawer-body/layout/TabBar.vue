@@ -10,6 +10,18 @@
   >
     {{ $t('preferences.layout.tabbar.visitHistory') }}
   </SwitchItem>
+  <InputNumberItem
+    v-model="maxCount"
+    :disabled="disabled || !enable"
+    :max="30"
+    :min="0"
+    :precision="0"
+    :step="5"
+    step-strictly
+    :tip="$t('preferences.layout.tabbar.maxCountTip')"
+  >
+    {{ $t('preferences.layout.tabbar.maxCount') }}
+  </InputNumberItem>
   <SwitchItem v-model="showMore" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.showMore') }}
   </SwitchItem>
@@ -19,6 +31,7 @@
 </template>
 
 <script lang="ts" setup>
+import InputNumberItem from '../InputNumberItem.vue';
 import SwitchItem from '../SwitchItem.vue';
 
 interface Props {
@@ -30,6 +43,7 @@ defineProps<Props>();
 const enable = defineModel<boolean>('enable');
 const persist = defineModel<boolean>('persist');
 const visitHistory = defineModel<boolean>('visitHistory');
+const maxCount = defineModel<number>('maxCount');
 const showMore = defineModel<boolean>('showMore');
 const showMaximize = defineModel<boolean>('showMaximize');
 </script>

@@ -112,6 +112,8 @@
       "persist": "Persist Tabs",
       "visitHistory": "Visit History",
       "visitHistoryTip": "When enabled, the tab bar records tab visit history.\nClosing the current tab will automatically select the previously opened tab.",
+      "maxCount": "Max Tab Count",
+      "maxCountTip": "If the limit is exceeded when opening a new tab,\nthe oldest tab will be closed automatically.\nSet to 0 for no limit.",
       "showMore": "Show More Button",
       "showMaximize": "Show Maximize Button"
     },

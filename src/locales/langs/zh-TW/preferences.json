@@ -112,6 +112,8 @@
       "persist": "持久化標籤頁",
       "visitHistory": "瀏覽歷史記錄",
       "visitHistoryTip": "開啟後，標籤欄會記錄標籤瀏覽歷史\n關閉目前標籤時，會自動選取上一個開啟的標籤",
+      "maxCount": "最大標籤數",
+      "maxCountTip": "每次開啟新標籤時若超出最大標籤數，\n將自動關閉最早開啟的標籤\n設為 0 代表不限制",
       "showMore": "顯示更多按鈕",
       "showMaximize": "顯示最大化按鈕"
     },

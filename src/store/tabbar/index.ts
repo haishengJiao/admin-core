@@ -32,6 +32,8 @@ export const useTabbarStore = defineStore(
 
     const isVisitHistory = () => preferences.layout.tabbar.visitHistory;
 
+    const maxCount = () => preferences.layout.tabbar.maxCount;
+
     const currentTabs = computed(() => tabs.value.filter(item => !item.affix));
 
     const indexOf = (key: string) => tabs.value.findIndex(item => item.key === key);
@@ -170,10 +172,22 @@ export const useTabbarStore = defineStore(
           affixOrder: existed.affixOrder,
           fullPath: existed.affix ? existed.fullPath : tab.fullPath,
         });
-      } else if (tab.affix) {
-        insertAffixTab(tab);
       } else {
-        tabs.value.push(tab);
+        const limit = maxCount();
+
+        if (limit > 0 && tabs.value.length >= limit) {
+          const index = tabs.value.findIndex(item => !item.affix);
+
+          if (index !== -1) {
+            tabs.value.splice(index, 1);
+          }
+        }
+
+        if (tab.affix) {
+          insertAffixTab(tab);
+        } else {
+          tabs.value.push(tab);
+        }
       }
 
       pushHistory(tab.key);
