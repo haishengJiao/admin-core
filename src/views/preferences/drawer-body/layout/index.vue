@@ -41,6 +41,7 @@
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
       <TabBar
+        v-model:draggable="layout.tabbar.draggable"
         v-model:enable="layout.tabbar.enable"
         v-model:max-count="layout.tabbar.maxCount"
         v-model:persist="layout.tabbar.persist"

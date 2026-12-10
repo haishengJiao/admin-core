@@ -1,6 +1,6 @@
 <template>
   <div
-    class="group border-border hover:bg-fill text-text-heading flex h-full cursor-pointer items-center overflow-hidden rounded-md border pr-1.5 pl-3.5 transition-all duration-300"
+    class="group border-border hover:bg-fill text-text-heading flex h-full items-center overflow-hidden rounded-md border pr-1.5 pl-3.5 transition-all duration-300"
     :class="active ? 'text-primary! bg-primary/15!' : ''"
     :data-key="tab.key"
     @click="emit('select', tab)"
@@ -9,7 +9,7 @@
     <span class="text-sm">{{ translateTitle(tab.title) }}</span>
     <CoreSvg
       v-if="tab.affix"
-      class="text-text-body hover:text-primary ml-2 cursor-pointer stroke-current text-xs transition-colors"
+      class="text-text-body hover:text-primary ml-2 stroke-current text-xs transition-colors"
       name="preferences-pin"
       @click.stop="emit('toggleAffix', tab)"
     />

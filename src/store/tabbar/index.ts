@@ -270,6 +270,10 @@ export const useTabbarStore = defineStore(
       tabs.value.splice(affixCount(), 0, tab);
     }
 
+    function reorderTabs(next: TabItem[]) {
+      tabs.value = next;
+    }
+
     function initTabs(router: Router, persist: boolean) {
       if (initialized) {
         return;
@@ -313,6 +317,7 @@ export const useTabbarStore = defineStore(
       closeOthers,
       closeAll,
       toggleAffix,
+      reorderTabs,
       resolveKey,
       resolveTab,
     };

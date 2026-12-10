@@ -16,8 +16,12 @@
       view-class="h-full"
       @scroll="handleScroll"
     >
-      <div ref="contentRef" class="flex h-full w-max flex-nowrap items-center gap-2 px-2 py-0.75">
-        <TransitionGroup name="slide-left">
+      <div
+        ref="contentRef"
+        class="flex h-full w-max flex-nowrap items-center gap-2 px-2 py-0.75"
+        :class="isSorting ? 'cursor-grabbing' : 'cursor-pointer'"
+      >
+        <TransitionGroup :name="isSorting ? 'no-transition' : 'slide-left'">
           <ContextMenu v-for="tab in tabs" :key="tab.key" :tab="tab">
             <TabItem
               :active="tab.key === activeKey"
@@ -51,7 +55,7 @@ import TabItem from './TabItem.vue';
 
 import type { TabItem as TabItemType } from '@/store';
 
-import { useTabbarActions, useTabbarScroll } from '@/views/layout/composables';
+import { useTabbarActions, useTabbarScroll, useTabbarSort } from '@/views/layout/composables';
 
 interface Props {
   tabs: TabItemType[];
@@ -69,6 +73,8 @@ const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll } = useTa
   contentRef,
   activeKey,
 });
+
+const { isSorting } = useTabbarSort({ contentRef });
 </script>
 
 <style scoped>

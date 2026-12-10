@@ -1,5 +1,10 @@
 <template>
-  <div v-click-outside="close" class="flex h-full">
+  <div
+    v-click-outside="close"
+    class="flex h-full"
+    :data-affix="props.tab.affix ? 'true' : 'false'"
+    :data-tab-key="props.tab.key"
+  >
     <el-popover
       ref="popoverRef"
       :offset="4"

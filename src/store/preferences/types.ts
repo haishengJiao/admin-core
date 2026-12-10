@@ -136,6 +136,8 @@ export interface LayoutState {
     visitHistory: boolean;
     /** 最大标签数 */
     maxCount: number;
+    /** 是否启动拖拽排序 */
+    draggable: boolean;
     /** 是否显示更多按钮 */
     showMore: boolean;
     /** 是否显示最大化按钮 */
