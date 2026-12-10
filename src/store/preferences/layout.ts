@@ -40,6 +40,7 @@ export function createLayoutState() {
       maxCount: 0,
       draggable: true,
       middleClickClose: false,
+      showIcon: true,
       showMore: true,
       showMaximize: true,
     },

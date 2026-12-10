@@ -140,6 +140,8 @@ export interface LayoutState {
     draggable: boolean;
     /** 是否开启点击鼠标中键关闭标签页 */
     middleClickClose: boolean;
+    /** 是否显示标签栏图标 */
+    showIcon: boolean;
     /** 是否显示更多按钮 */
     showMore: boolean;
     /** 是否显示最大化按钮 */

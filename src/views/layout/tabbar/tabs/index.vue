@@ -26,6 +26,7 @@
             <TabItem
               :active="tab.key === activeKey"
               :closable="can.close(tab)"
+              :show-icon="showIcon"
               :tab="tab"
               @close="close"
               @middle-click="closeByMiddleClick"
@@ -49,13 +50,15 @@
 </template>
 
 <script setup lang="ts">
-import { useTemplateRef } from 'vue';
+import { storeToRefs } from 'pinia';
+import { computed, useTemplateRef } from 'vue';
 
 import ContextMenu from './ContextMenu.vue';
 import TabItem from './TabItem.vue';
 
 import type { TabItem as TabItemType } from '@/store';
 
+import { usePreferencesStore } from '@/store';
 import { useTabbarActions, useTabbarScroll, useTabbarSort } from '@/views/layout/composables';
 
 interface Props {
@@ -68,6 +71,10 @@ const scrollbarRef = useTemplateRef('scrollbarRef');
 const contentRef = useTemplateRef('contentRef');
 
 const { activeKey, can, select, close, closeByMiddleClick, toggleAffix } = useTabbarActions();
+
+const { layout } = storeToRefs(usePreferencesStore());
+
+const showIcon = computed(() => layout.value.tabbar.showIcon);
 
 const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll } = useTabbarScroll({
   scrollbarRef,

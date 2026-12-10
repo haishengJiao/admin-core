@@ -46,6 +46,7 @@
         v-model:max-count="layout.tabbar.maxCount"
         v-model:middle-click-close="layout.tabbar.middleClickClose"
         v-model:persist="layout.tabbar.persist"
+        v-model:show-icon="layout.tabbar.showIcon"
         v-model:show-maximize="layout.tabbar.showMaximize"
         v-model:show-more="layout.tabbar.showMore"
         v-model:visit-history="layout.tabbar.visitHistory"

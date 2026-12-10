@@ -28,6 +28,9 @@
   <SwitchItem v-model="middleClickClose" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.middleClickClose') }}
   </SwitchItem>
+  <SwitchItem v-model="showIcon" :disabled="disabled || !enable">
+    {{ $t('preferences.layout.tabbar.showIcon') }}
+  </SwitchItem>
   <SwitchItem v-model="showMore" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.showMore') }}
   </SwitchItem>
@@ -53,6 +56,7 @@ const visitHistory = defineModel<boolean>('visitHistory');
 const maxCount = defineModel<number>('maxCount');
 const draggable = defineModel<boolean>('draggable');
 const middleClickClose = defineModel<boolean>('middleClickClose');
+const showIcon = defineModel<boolean>('showIcon');
 const showMore = defineModel<boolean>('showMore');
 const showMaximize = defineModel<boolean>('showMaximize');
 </script>

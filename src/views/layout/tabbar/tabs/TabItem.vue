@@ -6,7 +6,11 @@
     @click="emit('select', tab)"
     @mousedown.middle="onMiddleDown"
   >
-    <MenuIcon v-if="tab.icon" class="mr-2 size-4 group-hover:animate-[shrink_0.3s_ease-in-out]" :icon="tab.icon" />
+    <MenuIcon
+      v-if="showIcon && tab.icon"
+      class="mr-2 size-4 group-hover:animate-[shrink_0.3s_ease-in-out]"
+      :icon="tab.icon"
+    />
     <span class="text-sm">{{ translateTitle(tab.title) }}</span>
     <CoreSvg
       v-if="tab.affix"
@@ -33,6 +37,8 @@ interface Props {
   tab: TabItem;
   active: boolean;
   closable: boolean;
+  /** 是否显示标签图标 */
+  showIcon: boolean;
 }
 
 defineOptions({
