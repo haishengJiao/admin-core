@@ -15,6 +15,7 @@
       :class="maskClass"
       view-class="h-full"
       @scroll="handleScroll"
+      @wheel="onWheel"
     >
       <div
         ref="contentRef"
@@ -75,14 +76,23 @@ const { activeKey, can, select, close, closeByMiddleClick, toggleAffix } = useTa
 const { layout } = storeToRefs(usePreferencesStore());
 
 const showIcon = computed(() => layout.value.tabbar.showIcon);
+const wheelable = computed(() => layout.value.tabbar.wheelable);
 
-const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll } = useTabbarScroll({
+const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, handleWheel } = useTabbarScroll({
   scrollbarRef,
   contentRef,
   activeKey,
 });
 
 const { isSorting } = useTabbarSort({ contentRef });
+
+const onWheel = (event: WheelEvent) => {
+  if (wheelable.value) {
+    handleWheel(event);
+    event.stopPropagation();
+    event.preventDefault();
+  }
+};
 </script>
 
 <style scoped>

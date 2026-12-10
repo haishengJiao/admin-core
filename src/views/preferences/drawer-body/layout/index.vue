@@ -50,6 +50,7 @@
         v-model:show-maximize="layout.tabbar.showMaximize"
         v-model:show-more="layout.tabbar.showMore"
         v-model:visit-history="layout.tabbar.visitHistory"
+        v-model:wheelable="layout.tabbar.wheelable"
         :disabled="isFullContent"
       />
     </Block>

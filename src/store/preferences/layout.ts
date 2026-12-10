@@ -39,6 +39,7 @@ export function createLayoutState() {
       visitHistory: true,
       maxCount: 0,
       draggable: true,
+      wheelable: true,
       middleClickClose: false,
       showIcon: true,
       showMore: true,

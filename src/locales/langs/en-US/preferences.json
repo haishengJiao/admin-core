@@ -115,6 +115,8 @@
       "maxCount": "Max Tab Count",
       "maxCountTip": "If the limit is exceeded when opening a new tab,\nthe oldest tab will be closed automatically.\nSet to 0 for no limit.",
       "draggable": "Enable Drag Sorting",
+      "wheelable": "Enable Vertical Wheel Response",
+      "wheelableTip": "When enabled, the tab bar area responds to vertical wheel scroll events.\nWhen disabled, only system horizontal scrolling works (hold Shift while scrolling).",
       "middleClickClose": "Close Tab with Middle Mouse Click",
       "showIcon": "Show Tab Bar Icon",
       "showMore": "Show More Button",

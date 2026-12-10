@@ -25,6 +25,9 @@
   <SwitchItem v-model="draggable" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.draggable') }}
   </SwitchItem>
+  <SwitchItem v-model="wheelable" :disabled="disabled || !enable" :tip="$t('preferences.layout.tabbar.wheelableTip')">
+    {{ $t('preferences.layout.tabbar.wheelable') }}
+  </SwitchItem>
   <SwitchItem v-model="middleClickClose" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.middleClickClose') }}
   </SwitchItem>
@@ -55,6 +58,7 @@ const persist = defineModel<boolean>('persist');
 const visitHistory = defineModel<boolean>('visitHistory');
 const maxCount = defineModel<number>('maxCount');
 const draggable = defineModel<boolean>('draggable');
+const wheelable = defineModel<boolean>('wheelable');
 const middleClickClose = defineModel<boolean>('middleClickClose');
 const showIcon = defineModel<boolean>('showIcon');
 const showMore = defineModel<boolean>('showMore');

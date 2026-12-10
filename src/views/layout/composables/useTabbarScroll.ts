@@ -7,6 +7,7 @@ const SCROLL_GAP = 8;
 const SCROLL_OVERLAP = 150;
 const SCROLL_DEBOUNCE = 100;
 const EDGE_TOLERANCE = 1;
+const WHEEL_LINE_HEIGHT = 16;
 
 interface UseTabbarScrollOptions {
   scrollbarRef: Ref<null | ScrollbarInstance | undefined>;
@@ -58,6 +59,44 @@ export function useTabbarScroll(options: UseTabbarScrollOptions) {
     }
     return 'is-mask-both';
   });
+
+  const toPixelDelta = (event: WheelEvent, wrap: HTMLElement) => {
+    if (event.deltaMode === 1) {
+      return event.deltaY * WHEEL_LINE_HEIGHT;
+    }
+    if (event.deltaMode === 2) {
+      return event.deltaY * wrap.clientWidth;
+    }
+    return event.deltaY;
+  };
+
+  const handleWheel = (event: WheelEvent) => {
+    const wrap = getWrap();
+    if (!wrap) {
+      return;
+    }
+    const max = wrap.scrollWidth - wrap.clientWidth;
+
+    if (max <= EDGE_TOLERANCE) {
+      return;
+    }
+
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      return;
+    }
+
+    const delta = toPixelDelta(event, wrap);
+
+    if (!delta) {
+      return;
+    }
+
+    if ((delta < 0 && wrap.scrollLeft <= EDGE_TOLERANCE) || (delta > 0 && wrap.scrollLeft >= max - EDGE_TOLERANCE)) {
+      return;
+    }
+
+    wrap.scrollLeft += delta;
+  };
 
   const scrollPage = (direction: 1 | -1) => {
     const wrap = getWrap();
@@ -141,5 +180,5 @@ export function useTabbarScroll(options: UseTabbarScrollOptions) {
     resizeObserver?.disconnect();
   });
 
-  return { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, scrollActiveIntoView };
+  return { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, handleWheel, scrollActiveIntoView };
 }

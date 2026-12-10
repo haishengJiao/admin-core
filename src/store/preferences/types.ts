@@ -138,6 +138,8 @@ export interface LayoutState {
     maxCount: number;
     /** 是否启动拖拽排序 */
     draggable: boolean;
+    /** 是否启用纵向滚轮响应 */
+    wheelable: boolean;
     /** 是否开启点击鼠标中键关闭标签页 */
     middleClickClose: boolean;
     /** 是否显示标签栏图标 */

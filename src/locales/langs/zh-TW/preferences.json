@@ -115,6 +115,8 @@
       "maxCount": "最大標籤數",
       "maxCountTip": "每次開啟新標籤時若超出最大標籤數，\n將自動關閉最早開啟的標籤\n設為 0 代表不限制",
       "draggable": "開啟拖曳排序",
+      "wheelable": "開啟縱向滾輪響應",
+      "wheelableTip": "開啟後，標籤欄區域可回應滾輪的縱向滾動事件。\n關閉時，僅能回應系統橫向滾動（需按住 Shift 再滾動滾輪）",
       "middleClickClose": "按滑鼠中鍵關閉標籤頁",
       "showIcon": "顯示標籤欄圖示",
       "showMore": "顯示更多按鈕",
