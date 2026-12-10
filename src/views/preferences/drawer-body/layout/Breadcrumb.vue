@@ -10,7 +10,7 @@
     {{ $t('preferences.layout.breadcrumb.showHome') }}
   </SwitchItem>
   <ToggleItem v-model="styleType" :disabled="disabled || !enable" :items="styleTypeItems">
-    {{ $t('preferences.layout.breadcrumb.styleType') }}
+    {{ $t('preferences.layout.breadcrumb.styleType.title') }}
   </ToggleItem>
 </template>
 
@@ -29,7 +29,6 @@ interface Props {
 }
 
 defineProps<Props>();
-
 const { t } = useI18n();
 
 const enable = defineModel<boolean>('enable');
@@ -40,8 +39,8 @@ const styleType = defineModel<BreadcrumbStyleType>('styleType');
 
 const styleTypeItems = computed<SelectOptions[]>(() => {
   return [
-    { label: t('preferences.layout.breadcrumb.styleNormal'), value: 'normal' },
-    { label: t('preferences.layout.breadcrumb.styleBackground'), value: 'background' },
+    { label: t('preferences.layout.breadcrumb.styleType.normal'), value: 'normal' },
+    { label: t('preferences.layout.breadcrumb.styleType.background'), value: 'background' },
   ];
 });
 </script>

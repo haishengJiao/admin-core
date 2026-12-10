@@ -92,9 +92,11 @@
     "navigationMenu": {
       "title": "Navigation Menu",
       "accordion": "Sidebar Accordion Menu",
-      "styleType": "Navigation Menu Style",
-      "styleRounded": "Rounded",
-      "stylePlain": "Plain"
+      "styleType": {
+        "title": "Navigation Menu Style",
+        "rounded": "Rounded",
+        "plain": "Plain"
+      }
     },
     "breadcrumb": {
       "title": "Breadcrumb Navigation",
@@ -102,9 +104,11 @@
       "hideOnlyOne": "Hide When Only One",
       "showIcon": "Show Breadcrumb Icon",
       "showHome": "Show Home Button",
-      "styleType": "Breadcrumb Style",
-      "styleNormal": "Normal",
-      "styleBackground": "Background"
+      "styleType": {
+        "title": "Breadcrumb Style",
+        "normal": "Normal",
+        "background": "Background"
+      }
     },
     "tabbar": {
       "title": "Tabbar",

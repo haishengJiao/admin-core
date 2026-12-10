@@ -92,9 +92,11 @@
     "navigationMenu": {
       "title": "导航菜单",
       "accordion": "侧边导航菜单手风琴模式",
-      "styleType": "导航菜单风格",
-      "styleRounded": "圆润",
-      "stylePlain": "朴素"
+      "styleType": {
+        "title": "导航菜单风格",
+        "rounded": "圆润",
+        "plain": "朴素"
+      }
     },
     "breadcrumb": {
       "title": "面包屑导航",
@@ -102,9 +104,11 @@
       "hideOnlyOne": "仅有一个时隐藏",
       "showIcon": "显示面包屑图标",
       "showHome": "显示首页按钮",
-      "styleType": "面包屑风格",
-      "styleNormal": "常规",
-      "styleBackground": "背景"
+      "styleType": {
+        "title": "面包屑风格",
+        "normal": "常规",
+        "background": "背景"
+      }
     },
     "tabbar": {
       "title": "标签栏",

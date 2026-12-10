@@ -92,9 +92,11 @@
     "navigationMenu": {
       "title": "導航選單",
       "accordion": "側邊導航選單手風琴模式",
-      "styleType": "導航選單風格",
-      "styleRounded": "圓潤",
-      "stylePlain": "樸素"
+      "styleType": {
+        "title": "導航選單風格",
+        "rounded": "圓潤",
+        "plain": "樸素"
+      }
     },
     "breadcrumb": {
       "title": "麵包屑導航",
@@ -102,9 +104,11 @@
       "hideOnlyOne": "僅有一個時隱藏",
       "showIcon": "顯示麵包屑圖標",
       "showHome": "顯示首頁按鈕",
-      "styleType": "麵包屑風格",
-      "styleNormal": "常規",
-      "styleBackground": "背景"
+      "styleType": {
+        "title": "麵包屑風格",
+        "normal": "常規",
+        "background": "背景"
+      }
     },
     "tabbar": {
       "title": "標籤列",
