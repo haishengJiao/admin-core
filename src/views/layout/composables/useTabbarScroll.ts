@@ -135,6 +135,26 @@ export function useTabbarScroll(options: UseTabbarScrollOptions) {
     updateScrollState();
   };
 
+  const refreshLayout = async () => {
+    const atRight = atEnd.value;
+
+    await nextTick();
+
+    const wrap = getWrap();
+
+    if (!wrap) {
+      return;
+    }
+
+    if (atRight) {
+      wrap.scrollLeft = wrap.scrollWidth;
+      updateScrollState();
+      return;
+    }
+
+    await scrollActiveIntoView();
+  };
+
   watch(activeKey, () => scrollActiveIntoView(), { immediate: true });
 
   let contentObserver: MutationObserver | undefined;
@@ -180,5 +200,15 @@ export function useTabbarScroll(options: UseTabbarScrollOptions) {
     resizeObserver?.disconnect();
   });
 
-  return { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, handleWheel, scrollActiveIntoView };
+  return {
+    canScroll,
+    atStart,
+    atEnd,
+    maskClass,
+    scrollPage,
+    handleScroll,
+    handleWheel,
+    scrollActiveIntoView,
+    refreshLayout,
+  };
 }

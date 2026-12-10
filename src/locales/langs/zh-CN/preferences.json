@@ -120,7 +120,14 @@
       "middleClickClose": "点击鼠标中键关闭标签页",
       "showIcon": "显示标签栏图标",
       "showMore": "显示更多按钮",
-      "showMaximize": "显示最大化按钮"
+      "showMaximize": "显示最大化按钮",
+      "styleType": {
+        "title": "标签页风格",
+        "chrome": "谷歌",
+        "plain": "朴素",
+        "card": "卡片",
+        "brisk": "轻快"
+      }
     },
     "widget": {
       "title": "小部件",

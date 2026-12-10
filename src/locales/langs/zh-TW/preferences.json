@@ -120,7 +120,14 @@
       "middleClickClose": "按滑鼠中鍵關閉標籤頁",
       "showIcon": "顯示標籤欄圖示",
       "showMore": "顯示更多按鈕",
-      "showMaximize": "顯示最大化按鈕"
+      "showMaximize": "顯示最大化按鈕",
+      "styleType": {
+        "title": "標籤頁風格",
+        "chrome": "Chrome",
+        "plain": "樸素",
+        "card": "卡片",
+        "brisk": "輕快"
+      }
     },
     "widget": {
       "title": "小工具",

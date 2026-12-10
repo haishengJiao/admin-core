@@ -76,6 +76,8 @@ export type NavigationStyleType = 'rounded' | 'plain';
 
 export type BreadcrumbStyleType = 'normal' | 'background';
 
+export type TabsStyleType = 'chrome' | 'plain' | 'card' | 'brisk';
+
 export interface LayoutState {
   /** 布局 */
   layout: LayoutType;
@@ -148,6 +150,8 @@ export interface LayoutState {
     showMore: boolean;
     /** 是否显示最大化按钮 */
     showMaximize: boolean;
+    /** 标签页风格 */
+    styleType: TabsStyleType;
   };
   widget: {
     /** 是否开启快捷主题切换 */

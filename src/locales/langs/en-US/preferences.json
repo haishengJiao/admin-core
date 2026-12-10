@@ -120,7 +120,14 @@
       "middleClickClose": "Close Tab with Middle Mouse Click",
       "showIcon": "Show Tab Bar Icon",
       "showMore": "Show More Button",
-      "showMaximize": "Show Maximize Button"
+      "showMaximize": "Show Maximize Button",
+      "styleType": {
+        "title": "Tab Style",
+        "chrome": "Chrome",
+        "plain": "Plain",
+        "card": "Card",
+        "brisk": "Brisk"
+      }
     },
     "widget": {
       "title": "Widget",

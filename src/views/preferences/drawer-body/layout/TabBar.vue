@@ -40,18 +40,29 @@
   <SwitchItem v-model="showMaximize" :disabled="disabled || !enable">
     {{ $t('preferences.layout.tabbar.showMaximize') }}
   </SwitchItem>
+  <SelectItem v-model="styleType" :disabled="disabled || !enable" :items="styleTypeItems">
+    {{ $t('preferences.layout.tabbar.styleType.title') }}
+  </SelectItem>
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
 import { TABBAR_MAX_COUNT_MAX, TABBAR_MAX_COUNT_MIN } from '../../constants';
 import InputNumberItem from '../InputNumberItem.vue';
+import SelectItem from '../SelectItem.vue';
 import SwitchItem from '../SwitchItem.vue';
+
+import type { SelectOptions } from '../../types.ts';
+import type { TabsStyleType } from '@/store';
 
 interface Props {
   disabled?: boolean;
 }
 
 defineProps<Props>();
+const { t } = useI18n();
 
 const enable = defineModel<boolean>('enable');
 const persist = defineModel<boolean>('persist');
@@ -63,4 +74,14 @@ const middleClickClose = defineModel<boolean>('middleClickClose');
 const showIcon = defineModel<boolean>('showIcon');
 const showMore = defineModel<boolean>('showMore');
 const showMaximize = defineModel<boolean>('showMaximize');
+const styleType = defineModel<TabsStyleType>('styleType');
+
+const styleTypeItems = computed<SelectOptions[]>(() => {
+  return [
+    { label: t('preferences.layout.tabbar.styleType.chrome'), value: 'chrome' },
+    { label: t('preferences.layout.tabbar.styleType.plain'), value: 'plain' },
+    { label: t('preferences.layout.tabbar.styleType.card'), value: 'card' },
+    { label: t('preferences.layout.tabbar.styleType.brisk'), value: 'brisk' },
+  ];
+});
 </script>

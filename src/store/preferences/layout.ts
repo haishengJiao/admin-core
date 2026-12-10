@@ -44,6 +44,7 @@ export function createLayoutState() {
       showIcon: true,
       showMore: true,
       showMaximize: true,
+      styleType: 'chrome',
     },
     widget: {
       themeToggle: true,

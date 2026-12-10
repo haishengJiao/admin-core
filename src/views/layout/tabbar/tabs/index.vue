@@ -17,17 +17,15 @@
       @scroll="handleScroll"
       @wheel="onWheel"
     >
-      <div
-        ref="contentRef"
-        class="flex h-full w-max flex-nowrap items-center gap-2 px-2 py-0.75"
-        :class="isSorting ? 'cursor-grabbing' : 'cursor-pointer'"
-      >
+      <div ref="contentRef" class="flex h-full w-max flex-nowrap items-center" :class="contentClass">
         <TransitionGroup :name="isSorting ? 'no-transition' : 'slide-left'">
-          <ContextMenu v-for="tab in tabs" :key="tab.key" :tab="tab">
+          <ContextMenu v-for="(tab, index) in tabs" :key="tab.key" :tab="tab">
             <TabItem
               :active="tab.key === activeKey"
               :closable="can.close(tab)"
+              :first="index === 0"
               :show-icon="showIcon"
+              :style-type="styleType"
               :tab="tab"
               @close="close"
               @middle-click="closeByMiddleClick"
@@ -52,7 +50,7 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, useTemplateRef } from 'vue';
+import { computed, useTemplateRef, watch } from 'vue';
 
 import ContextMenu from './ContextMenu.vue';
 import TabItem from './TabItem.vue';
@@ -76,15 +74,33 @@ const { activeKey, can, select, close, closeByMiddleClick, toggleAffix } = useTa
 const { layout } = storeToRefs(usePreferencesStore());
 
 const showIcon = computed(() => layout.value.tabbar.showIcon);
+const styleType = computed(() => layout.value.tabbar.styleType);
+
+const contentClass = computed(() => {
+  const cursor = isSorting.value ? 'cursor-grabbing' : 'cursor-pointer';
+
+  if (styleType.value === 'plain' || styleType.value === 'brisk') {
+    return cursor;
+  }
+
+  if (styleType.value === 'chrome') {
+    return `${cursor} gap-0.5 pt-0.75 pb-0.5 px-2`;
+  }
+
+  return `${cursor} gap-2 px-2 py-0.75`;
+});
+
 const wheelable = computed(() => layout.value.tabbar.wheelable);
 
-const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, handleWheel } = useTabbarScroll({
+const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll, handleWheel, refreshLayout } = useTabbarScroll({
   scrollbarRef,
   contentRef,
   activeKey,
 });
 
 const { isSorting } = useTabbarSort({ contentRef });
+
+watch([styleType, showIcon], () => refreshLayout());
 
 const onWheel = (event: WheelEvent) => {
   if (wheelable.value) {
@@ -106,5 +122,15 @@ const onWheel = (event: WheelEvent) => {
 
 .is-mask-both {
   mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
+
+:deep(.tab-item-active .tab-separator),
+:deep([data-tab-key]:has(.tab-item-active) + [data-tab-key] .tab-separator) {
+  opacity: 0;
+}
+
+:deep(.group:hover .tab-separator),
+:deep([data-tab-key]:hover + [data-tab-key] .tab-separator) {
+  opacity: 0;
 }
 </style>
