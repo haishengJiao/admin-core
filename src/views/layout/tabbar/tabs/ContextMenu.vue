@@ -37,19 +37,18 @@ import type { ContextMenuItem } from '@/views/layout/composables';
 
 import { useTabbarContextMenu } from '@/views/layout/composables';
 
+interface Props {
+  tab: TabItem;
+  trigger?: 'click' | 'contextmenu';
+}
+
 defineOptions({
   name: 'TabContextMenu',
 });
 
-const props = withDefaults(
-  defineProps<{
-    tab: TabItem;
-    trigger?: 'click' | 'contextmenu';
-  }>(),
-  {
-    trigger: 'contextmenu',
-  },
-);
+const props = withDefaults(defineProps<Props>(), {
+  trigger: 'contextmenu',
+});
 
 const { menuItems } = useTabbarContextMenu(toRef(props, 'tab'));
 

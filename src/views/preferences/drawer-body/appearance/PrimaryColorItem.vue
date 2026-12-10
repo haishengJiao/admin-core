@@ -32,7 +32,11 @@ import { useTemplateRef } from 'vue';
 import type { ColorPrimaryType } from '@/store/preferences/types';
 import type { colorPrimaryItem } from '@/views/preferences/types';
 
-defineProps<{ item: colorPrimaryItem }>();
+interface Props {
+  item: colorPrimaryItem;
+}
+
+defineProps<Props>();
 const modelValue = defineModel<string>();
 const type = defineModel<ColorPrimaryType>('type');
 

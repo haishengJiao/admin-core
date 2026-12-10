@@ -28,15 +28,17 @@ import type { TabItem } from '@/store';
 import { translateTitle } from '@/locales';
 import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
 
+interface Props {
+  tab: TabItem;
+  active: boolean;
+  closable: boolean;
+}
+
 defineOptions({
   name: 'TabItem',
 });
 
-defineProps<{
-  tab: TabItem;
-  active: boolean;
-  closable: boolean;
-}>();
+defineProps<Props>();
 
 const emit = defineEmits<{
   select: [tab: TabItem];

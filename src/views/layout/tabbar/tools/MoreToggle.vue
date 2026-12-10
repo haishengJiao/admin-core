@@ -13,5 +13,9 @@ import ContextMenu from '../tabs/ContextMenu.vue';
 
 import type { TabItem } from '@/store';
 
-defineProps<{ tab: TabItem }>();
+interface Props {
+  tab: TabItem;
+}
+
+defineProps<Props>();
 </script>

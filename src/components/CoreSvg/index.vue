@@ -12,11 +12,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-type Props = {
+interface Props {
   name: string;
   color?: string;
   size?: string;
-};
+}
 
 defineOptions({
   name: 'CoreSvg',

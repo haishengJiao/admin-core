@@ -26,10 +26,10 @@ import type { Component } from 'vue';
 
 import { SCROLLBAR_KEY } from '@/types';
 
-type Props = {
+interface Props {
   loader: () => Promise<{ default: Component }>;
   options?: UseIntersectionObserverOptions;
-};
+}
 
 const props = defineProps<Props>();
 

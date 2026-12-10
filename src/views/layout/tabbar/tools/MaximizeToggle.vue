@@ -8,9 +8,11 @@
 </template>
 
 <script lang="ts" setup>
-defineProps<{
+interface Props {
   maximized: boolean;
-}>();
+}
+
+defineProps<Props>();
 
 const emit = defineEmits<{
   toggle: [];

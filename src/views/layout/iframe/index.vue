@@ -16,9 +16,9 @@ import { ref, useTemplateRef } from 'vue';
 
 import type { RouteMeta } from 'vue-router';
 
-type Props = {
+interface Props {
   src: Exclude<RouteMeta['iframeSrc'], undefined>;
-};
+}
 
 const { src } = defineProps<Props>();
 

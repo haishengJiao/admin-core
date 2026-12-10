@@ -10,10 +10,10 @@ import MenuIcon from './MenuIcon.vue';
 
 import type { RouteMeta, RouteRecordRaw } from 'vue-router';
 
-type Props = {
+interface Props {
   menu: RouteRecordRaw;
   icon: RouteMeta['icon'];
-};
+}
 
 defineProps<Props>();
 </script>

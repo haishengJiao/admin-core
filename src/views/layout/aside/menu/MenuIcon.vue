@@ -13,9 +13,9 @@ import type { RouteMeta } from 'vue-router';
 
 import { isHttpUrl } from '@/utils';
 
-type Props = {
+interface Props {
   icon: RouteMeta['icon'];
-};
+}
 
 const { icon = '' } = defineProps<Props>();
 const attrs = useAttrs();

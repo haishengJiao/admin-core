@@ -53,9 +53,11 @@ import type { TabItem as TabItemType } from '@/store';
 
 import { useTabbarActions, useTabbarScroll } from '@/views/layout/composables';
 
-defineProps<{
+interface Props {
   tabs: TabItemType[];
-}>();
+}
+
+defineProps<Props>();
 
 const scrollbarRef = useTemplateRef('scrollbarRef');
 const contentRef = useTemplateRef('contentRef');

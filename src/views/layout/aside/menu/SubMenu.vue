@@ -19,10 +19,10 @@ import MenuItem from './MenuItem.vue';
 
 import type { RouteRecordRaw } from 'vue-router';
 
-type Props = {
+interface Props {
   menu: RouteRecordRaw;
   activePath: string[];
-};
+}
 
 defineOptions({ name: 'SubMenu' });
 const props = defineProps<Props>();

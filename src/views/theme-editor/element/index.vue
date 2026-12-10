@@ -61,9 +61,9 @@
 <script lang="ts" setup>
 import type { UseIntersectionObserverOptions } from '@vueuse/core';
 
-type Props = {
+interface Props {
   lazyOptions?: UseIntersectionObserverOptions;
-};
+}
 
 const { lazyOptions = { rootMargin: '100px 0px' } } = defineProps<Props>();
 </script>

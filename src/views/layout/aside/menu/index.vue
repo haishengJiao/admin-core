@@ -30,9 +30,11 @@ import type { RouteRecordRaw } from 'vue-router';
 import { translateTitle } from '@/locales';
 import { usePreferencesStore } from '@/store';
 
-const props = defineProps<{
+interface Props {
   collapsed: boolean;
-}>();
+}
+
+const props = defineProps<Props>();
 
 const route = useRoute();
 const router = useRouter();

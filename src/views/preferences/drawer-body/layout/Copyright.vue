@@ -17,7 +17,11 @@ import { computed } from 'vue';
 import InputItem from '../InputItem.vue';
 import SwitchItem from '../SwitchItem.vue';
 
-const props = defineProps<{ disabled: boolean }>();
+interface Props {
+  disabled: boolean;
+}
+
+const props = defineProps<Props>();
 
 const enable = defineModel<boolean>('enable');
 const companyName = defineModel<string>('companyName');

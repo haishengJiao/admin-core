@@ -15,9 +15,11 @@ import { useRouter } from 'vue-router';
 
 import { usePreferencesStore } from '@/store';
 
-const props = defineProps<{
+interface Props {
   collapsed: boolean;
-}>();
+}
+
+const props = defineProps<Props>();
 
 const router = useRouter();
 const preferences = usePreferencesStore();
