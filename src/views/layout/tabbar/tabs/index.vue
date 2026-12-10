@@ -28,6 +28,7 @@
               :closable="can.close(tab)"
               :tab="tab"
               @close="close"
+              @middle-click="closeByMiddleClick"
               @select="select"
               @toggle-affix="toggleAffix"
             />
@@ -66,7 +67,7 @@ defineProps<Props>();
 const scrollbarRef = useTemplateRef('scrollbarRef');
 const contentRef = useTemplateRef('contentRef');
 
-const { activeKey, can, select, close, toggleAffix } = useTabbarActions();
+const { activeKey, can, select, close, closeByMiddleClick, toggleAffix } = useTabbarActions();
 
 const { canScroll, atStart, atEnd, maskClass, scrollPage, handleScroll } = useTabbarScroll({
   scrollbarRef,

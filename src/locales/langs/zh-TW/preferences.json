@@ -115,6 +115,7 @@
       "maxCount": "最大標籤數",
       "maxCountTip": "每次開啟新標籤時若超出最大標籤數，\n將自動關閉最早開啟的標籤\n設為 0 代表不限制",
       "draggable": "開啟拖曳排序",
+      "middleClickClose": "按滑鼠中鍵關閉標籤頁",
       "showMore": "顯示更多按鈕",
       "showMaximize": "顯示最大化按鈕"
     },

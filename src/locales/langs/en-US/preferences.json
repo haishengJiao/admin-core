@@ -115,6 +115,7 @@
       "maxCount": "Max Tab Count",
       "maxCountTip": "If the limit is exceeded when opening a new tab,\nthe oldest tab will be closed automatically.\nSet to 0 for no limit.",
       "draggable": "Enable Drag Sorting",
+      "middleClickClose": "Close Tab with Middle Mouse Click",
       "showMore": "Show More Button",
       "showMaximize": "Show Maximize Button"
     },

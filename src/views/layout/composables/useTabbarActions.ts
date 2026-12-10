@@ -70,6 +70,17 @@ export function useTabbarActions() {
     }
   };
 
+  const closeByMiddleClick = (tab: TabItem, event: MouseEvent) => {
+    if (!layout.value.tabbar.middleClickClose || !can.close(tab)) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    close(tab);
+  };
+
   const toggleAffix = (tab: TabItem) => {
     tabbar.toggleAffix(tab.key);
   };
@@ -146,6 +157,7 @@ export function useTabbarActions() {
     can,
     select,
     close,
+    closeByMiddleClick,
     toggleAffix,
     openInNewWindow,
     maximize,

@@ -4,6 +4,7 @@
     :class="active ? 'text-primary! bg-primary/15!' : ''"
     :data-key="tab.key"
     @click="emit('select', tab)"
+    @mousedown.middle="onMiddleDown"
   >
     <MenuIcon v-if="tab.icon" class="mr-2 size-4 group-hover:animate-[shrink_0.3s_ease-in-out]" :icon="tab.icon" />
     <span class="text-sm">{{ translateTitle(tab.title) }}</span>
@@ -38,11 +39,16 @@ defineOptions({
   name: 'TabItem',
 });
 
-defineProps<Props>();
+const props = defineProps<Props>();
 
 const emit = defineEmits<{
   select: [tab: TabItem];
   close: [tab: TabItem];
+  middleClick: [tab: TabItem, event: MouseEvent];
   toggleAffix: [tab: TabItem];
 }>();
+
+const onMiddleDown = (event: MouseEvent) => {
+  emit('middleClick', props.tab, event);
+};
 </script>
