@@ -5,7 +5,9 @@
         v-model="appearance.theme.mode"
         v-model:dark-header="appearance.theme.darkHeader"
         v-model:dark-sidebar="appearance.theme.darkSidebar"
+        v-model:dark-sidebar-sub="appearance.theme.darkSidebarSub"
         :disabled="isFullContent"
+        :is-sidebar-mixed-nav="isSidebarMixedNav"
       />
     </Block>
     <Block :title="$t('preferences.appearance.primaryColor.title')">
@@ -45,5 +47,5 @@ import ThemePanel from './ThemePanel.vue';
 
 import { usePreferencesStore } from '@/store';
 
-const { appearance, isFullContent } = storeToRefs(usePreferencesStore());
+const { appearance, isFullContent, isSidebarMixedNav } = storeToRefs(usePreferencesStore());
 </script>

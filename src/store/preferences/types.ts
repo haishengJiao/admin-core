@@ -26,6 +26,8 @@ export interface AppearanceState {
     darkHeader: boolean;
     /** 是否开启半深色菜单（只在theme='light'时生效） */
     darkSidebar: boolean;
+    /** 是否开启深色侧边栏子栏 */
+    darkSidebarSub: boolean;
   };
   primaryColor: {
     /** 主色 */

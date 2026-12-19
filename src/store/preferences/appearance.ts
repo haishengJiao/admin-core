@@ -1,4 +1,4 @@
-import { computed, reactive } from 'vue';
+import { computed, reactive, watch } from 'vue';
 
 import type { AppearanceState } from './types';
 
@@ -9,6 +9,7 @@ export function createAppearanceState() {
       systemPrefersDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
       darkHeader: false,
       darkSidebar: false,
+      darkSidebarSub: false,
     },
     primaryColor: {
       color: '#006ae4',
@@ -28,6 +29,13 @@ export function createAppearanceState() {
       weakMode: false,
     },
   });
+
+  watch(
+    () => appearance.theme.darkSidebar,
+    enabled => {
+      if (!enabled) appearance.theme.darkSidebarSub = false;
+    },
+  );
 
   return appearance;
 }

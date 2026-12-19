@@ -15,6 +15,7 @@
   --color-bg-overlay: var(--bg-overlay);
   --color-header: var(--bg);
   --color-sidebar: var(--bg);
+  --color-bg-inset: var(--bg-inset);
   --color-text-heading: var(--text-heading);
   --color-text-body: var(--text-body);
   --color-text-regular: var(--text-regular);

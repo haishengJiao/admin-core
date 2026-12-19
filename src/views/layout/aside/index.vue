@@ -6,7 +6,7 @@
   >
     <div
       v-if="isSidebarMixedNav"
-      class="bg-sidebar border-border h-full shrink-0 border-r"
+      class="bg-bg-inset border-border h-full shrink-0 border-r"
       :class="{ dark: isDarkSidebar }"
       :style="{ width: `${mixedWidth}px` }"
     >
@@ -65,11 +65,13 @@ const { appearance, isLight, isSidebarMixedNav, layout, isPlainStyle } = storeTo
 const { menus, activePath, activeSubMenus, mixedRootPath } = useMenu();
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
+const darkSidebarSub = computed(() => appearance.value.theme.darkSidebarSub);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);
 const collapsed = computed(() => layout.value.sidebar.collapsed);
 const expandOnHover = computed(() => layout.value.sidebar.expandOnHover);
 const mixedWidth = computed(() => layout.value.sidebar.mixedWidth);
 const isDarkSidebar = computed(() => darkSidebar.value && isLight.value);
+const isDarkSidebarSub = computed(() => darkSidebarSub.value && isLight.value);
 
 const hovering = ref(false);
 const isHoverExpanded = computed(() => collapsed.value && !expandOnHover.value && hovering.value);
@@ -118,8 +120,10 @@ const isPanelHidden = computed(
     (isSidebarMixedNav.value && collapsed.value && !isHoverExpanded.value && !expandOnHover.value),
 );
 
+const isPanelDark = computed(() => (isSidebarMixedNav.value ? isDarkSidebarSub.value : isDarkSidebar.value));
+
 const panelClass = computed(() => ({
-  dark: isDarkSidebar.value,
+  dark: isPanelDark.value,
   'border-border border-r': !isPanelHidden.value,
   'overflow-hidden': collapsed.value || isEmptyPanel.value,
 }));

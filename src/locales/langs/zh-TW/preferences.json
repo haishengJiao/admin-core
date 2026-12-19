@@ -11,6 +11,8 @@
     "dark": "深色",
     "followSystem": "跟隨系統",
     "darkSidebar": "深色側邊欄",
+    "darkSidebarSub": "深色側邊欄子欄",
+    "darkSidebarSubTip": "主題為淺色、開啟深色側邊欄且佈局使用雙列選單模式時，才可開啟",
     "darkSidebarTip": "當主題為淺色，佈局不為水平選單或不為內容全屏時可開啟",
     "darkHeader": "深色頂欄",
     "darkHeaderTip": "當主題為淺色，佈局不為內容全屏時可開啟",

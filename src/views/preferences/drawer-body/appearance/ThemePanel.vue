@@ -21,6 +21,14 @@
     {{ $t('preferences.appearance.darkSidebar') }}
   </SwitchItem>
   <SwitchItem
+    v-model="darkSidebarSub"
+    class="mt-4"
+    :disabled="modelValue === 'dark' || !darkSidebar || disabled || !isSidebarMixedNav"
+    :tip="$t('preferences.appearance.darkSidebarSubTip')"
+  >
+    {{ $t('preferences.appearance.darkSidebarSub') }}
+  </SwitchItem>
+  <SwitchItem
     v-model="darkHeader"
     :disabled="modelValue === 'dark' || disabled"
     :tip="$t('preferences.appearance.darkHeaderTip')"
@@ -41,12 +49,14 @@ import type { ComputedRef } from 'vue';
 
 interface Props {
   disabled?: boolean;
+  isSidebarMixedNav?: boolean;
 }
 
 defineProps<Props>();
 
 const modelValue = defineModel<ThemeMode>({ default: 'system' });
 const darkSidebar = defineModel<boolean>('darkSidebar', { default: false });
+const darkSidebarSub = defineModel<boolean>('darkSidebarSub', { default: false });
 const darkHeader = defineModel<boolean>('darkHeader', { default: false });
 
 const { t } = useI18n();

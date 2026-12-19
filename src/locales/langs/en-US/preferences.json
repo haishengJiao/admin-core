@@ -11,6 +11,8 @@
     "dark": "Dark",
     "followSystem": "Follow System",
     "darkSidebar": "Semi Dark Sidebar",
+    "darkSidebarSub": "Dark Sidebar Sub-column",
+    "darkSidebarSubTip": "Available when the theme is light, dark sidebar is enabled and the layout uses the two-column menu mode",
     "darkSidebarTip": "It can be enabled when the theme is light, and the layout is neither 'Horizontal' nor 'Full Content'.",
     "darkHeader": "Semi Dark Header",
     "darkHeaderTip": "Available when theme is light and layout is not fullscreen content",
