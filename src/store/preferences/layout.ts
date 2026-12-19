@@ -15,6 +15,8 @@ export function createLayoutState() {
       collapsedButton: true,
       fixedButton: true,
       width: 226,
+      mixedWidth: 80,
+      extraCollapsedWidth: 60,
       hidden: false,
     },
     header: {
@@ -97,6 +99,14 @@ export function createLayoutComputed(layout: LayoutState) {
     return layout.layout === 'full-content';
   });
 
+  const isSidebarNav = computed(() => {
+    return layout.layout === 'sidebar-nav';
+  });
+
+  const isSidebarMixedNav = computed(() => {
+    return layout.layout === 'sidebar-mixed-nav';
+  });
+
   const isCompact = computed(() => {
     return layout.content === 'compact';
   });
@@ -123,6 +133,8 @@ export function createLayoutComputed(layout: LayoutState) {
 
   return {
     isFullContent,
+    isSidebarNav,
+    isSidebarMixedNav,
     isCompact,
     isHeaderFixed,
     isHeaderAuto,

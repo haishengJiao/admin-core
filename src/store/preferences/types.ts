@@ -100,6 +100,10 @@ export interface LayoutState {
     fixedButton: boolean;
     /** 侧边栏宽度 */
     width: number;
+    /** 混合侧边栏宽度 */
+    mixedWidth: number;
+    /** 侧边栏扩展区域折叠宽度 */
+    extraCollapsedWidth: number;
     /** 是否隐藏侧边栏 */
     hidden: boolean;
   };

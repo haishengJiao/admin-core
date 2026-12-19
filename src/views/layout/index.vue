@@ -58,6 +58,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 import LayoutAside from './aside/index.vue';
 import { useLayoutScroll } from './composables/useLayoutScroll.ts';
+import { useMenu } from './composables/useMenu.ts';
 import LayoutFooter from './footer/index.vue';
 import LayoutHeader from './header/index.vue';
 import LayoutMain from './main/index.vue';
@@ -75,10 +76,11 @@ const SCROLL_START_HIDE_THRESHOLD = 20;
 
 const route = useRoute();
 const router = useRouter();
-const { layout, isFullContent, isCompact, general, isHeaderFixed, isHeaderAuto, isHeaderScroll } =
+const { layout, isFullContent, isCompact, isSidebarMixedNav, general, isHeaderFixed, isHeaderAuto, isHeaderScroll } =
   storeToRefs(usePreferencesStore());
 const { fixed } = usePreferencesPosition();
 const { spinning } = useMainSpinner();
+const { activeSubMenus } = useMenu();
 const mainScrollbar = useTemplateRef('mainScrollbar');
 const { y: scrollY, handleEndReached, handleScroll, lockScroll, unlockScroll } = useLayoutScroll(mainScrollbar);
 
@@ -162,9 +164,17 @@ const isFixedHeight = computed(() => {
 });
 
 const sidebarWidth = computed(() => {
-  const { width, collapsed } = layout.value.sidebar;
+  const { width, collapsed, mixedWidth, extraCollapsedWidth, expandOnHover } = layout.value.sidebar;
+
+  if (isSidebarMixedNav.value) {
+    if (!activeSubMenus.value.length) return `${mixedWidth}px`;
+
+    const mixedNavWidth = collapsed ? (expandOnHover ? extraCollapsedWidth : 0) : width;
+    return `${mixedWidth + mixedNavWidth}px`;
+  }
+
   if (collapsed) {
-    return 'calc(var(--spacing) * 15)';
+    return `${extraCollapsedWidth}px`;
   }
   return `${width}px`;
 });

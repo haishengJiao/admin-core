@@ -14,8 +14,8 @@ import Breadcrumb from './Breadcrumb.vue';
 import { usePreferencesStore } from '@/store';
 import { SidebarToggle } from '@/views/preferences/widgets';
 
-const { layout } = storeToRefs(usePreferencesStore());
+const { layout, isSidebarNav } = storeToRefs(usePreferencesStore());
 
-const sidebarToggle = computed(() => layout.value.widget.sidebarToggle);
+const sidebarToggle = computed(() => layout.value.widget.sidebarToggle && isSidebarNav.value);
 const breadcrumbEnable = computed(() => layout.value.breadcrumb.enable);
 </script>

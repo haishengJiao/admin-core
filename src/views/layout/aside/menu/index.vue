@@ -5,13 +5,13 @@
     :class="menuRootClass"
     :collapse="collapsed"
     :collapse-transition="false"
-    :default-active="defaultActive"
+    :default-active="route.path"
     :popper-class="popperClass"
     :popper-offset="16"
     :unique-opened="accordion"
     @select="handleSelect"
   >
-    <template v-for="item in routes" :key="item.path">
+    <template v-for="item in menus" :key="item.path">
       <SubMenu :active-path="activePath" :menu="item" />
     </template>
   </el-menu>
@@ -19,19 +19,20 @@
 
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia';
-import { computed, ref, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import SubMenu from './SubMenu.vue';
 
-import type { MenuInstance, MenuItemRegistered } from 'element-plus';
+import type { MenuInstance } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
-import { translateTitle } from '@/locales';
 import { usePreferencesStore } from '@/store';
 
 interface Props {
   collapsed: boolean;
+  menus: RouteRecordRaw[];
+  activePath: string[];
 }
 
 const props = defineProps<Props>();
@@ -66,46 +67,40 @@ const popperClass = computed(() => {
   return classes.join(' ');
 });
 
-const findActivePath = (path: string, menuList: RouteRecordRaw[] = []): string[] => {
-  for (const item of menuList) {
-    if (item.path === path) {
-      return [item.path];
-    }
-    if (item.children?.length) {
-      const childPath = findActivePath(path, item.children);
-      if (childPath.length) {
-        return [item.path, ...childPath];
-      }
-    }
-  }
-  return [];
-};
+const allRoutes = ref(router.getRoutes());
+const active = ref(route.path);
+const menuRef = useTemplateRef<MenuInstance>('menuRef');
 
-function translateRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
-  return routes.map(route => {
-    const newRoute = { ...route };
-    const { meta, children } = newRoute;
-    if (meta?.title) {
-      newRoute.meta = { ...meta, title: translateTitle(meta.title) };
-    }
-    if (children?.length) {
-      newRoute.children = translateRoutes(children);
-    }
-    return newRoute;
-  });
-}
+const subMenuIndexes = computed(() => {
+  const indexes = new Set<string>();
 
-const generateMenus = computed(() => {
-  const menus = router.getRoutes().find(item => item.path === '/')?.children ?? [];
-  return translateRoutes(menus);
+  const walk = (list: RouteRecordRaw[]) => {
+    list.forEach(item => {
+      if (!item.children?.length) return;
+
+      indexes.add(item.path);
+      walk(item.children);
+    });
+  };
+
+  walk(props.menus);
+
+  return indexes;
 });
 
-const routes = generateMenus;
-const allRoutes = ref(router.getRoutes());
-const defaultActive = ref(route.path);
-const active = ref(route.path);
-const activePath = ref<MenuItemRegistered['indexPath']>(findActivePath(route.path, routes.value));
-const menuRef = useTemplateRef<MenuInstance>('menuRef');
+const expandActiveAncestors = () => {
+  if (collapsed.value) return;
+
+  props.activePath.slice(0, -1).forEach(path => {
+    if (subMenuIndexes.value.has(path)) {
+      menuRef.value?.open(path);
+    }
+  });
+};
+
+onMounted(() => {
+  nextTick(expandActiveAncestors);
+});
 
 const handleSelect: MenuInstance['onSelect'] = index => {
   if (active.value === index) return;
@@ -124,14 +119,11 @@ const handleSelect: MenuInstance['onSelect'] = index => {
 };
 
 watch(
-  () => route,
-  newVal => {
-    menuRef.value?.updateActiveIndex(newVal.path);
-    active.value = newVal.path;
-    activePath.value = findActivePath(route.path, routes.value);
-  },
-  {
-    deep: true,
+  () => route.path,
+  path => {
+    menuRef.value?.updateActiveIndex(path);
+    active.value = path;
+    nextTick(expandActiveAncestors);
   },
 );
 </script>

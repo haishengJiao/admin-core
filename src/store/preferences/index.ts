@@ -18,8 +18,17 @@ export const usePreferencesStore = defineStore(
     const app = createAppState();
 
     const { effectiveTheme, isDark, isLight } = createAppearanceComputed(appearance);
-    const { isFullContent, isCompact, isHeaderFixed, isHeaderAuto, isHeaderScroll, isPlainStyle, isBackgroundStyle } =
-      createLayoutComputed(layout);
+    const {
+      isFullContent,
+      isSidebarNav,
+      isSidebarMixedNav,
+      isCompact,
+      isHeaderFixed,
+      isHeaderAuto,
+      isHeaderScroll,
+      isPlainStyle,
+      isBackgroundStyle,
+    } = createLayoutComputed(layout);
 
     const originSnapshot = cloneDeep(toRaw({ appearance, general, layout, app }));
     function $reset() {
@@ -55,6 +64,8 @@ export const usePreferencesStore = defineStore(
       isDark,
       isLight,
       isFullContent,
+      isSidebarNav,
+      isSidebarMixedNav,
       isCompact,
       isHeaderFixed,
       isHeaderAuto,

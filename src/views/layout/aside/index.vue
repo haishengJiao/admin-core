@@ -1,96 +1,147 @@
 <template>
-  <aside class="relative h-full shrink-0">
+  <aside
+    class="text-text-body relative h-full shrink-0 transition-[width] duration-300 ease-in-out"
+    @mouseenter="handleMouseEnter"
+    @mouseleave="handleMouseLeave"
+  >
     <div
-      class="bg-sidebar border-border text-text-body absolute inset-y-0 left-0 z-30 flex flex-col border-r transition-[width,box-shadow] duration-300 ease-in-out"
-      :class="{ dark: darkSidebar && isLight }"
-      :style="{ width: panelWidth }"
-      @mouseenter="handleMouseEnter"
-      @mouseleave="handleMouseLeave"
+      v-if="isSidebarMixedNav"
+      class="bg-sidebar border-border h-full shrink-0 border-r"
+      :class="{ dark: isDarkSidebar }"
+      :style="{ width: `${mixedWidth}px` }"
     >
-      <MenuLogo :collapsed="menuCollapsed" />
-      <div class="relative flex-1 overflow-hidden py-2">
-        <div
-          class="from-bg pointer-events-none absolute top-0 z-10 h-12 w-full bg-linear-to-b to-transparent opacity-0 transition-opacity duration-300 ease-in-out will-change-[opacity]"
-          :class="{ 'border-border border-t opacity-100': !isAtTop }"
-        ></div>
-        <el-scrollbar ref="scrollbarRef" height="100%" @scroll="handleScroll">
-          <div :class="{ 'px-2': !isPlainStyle }">
-            <Menu :collapsed="menuCollapsed" />
-          </div>
-        </el-scrollbar>
-        <div
-          class="from-bg pointer-events-none absolute bottom-0 z-10 h-12 w-full bg-linear-to-t to-transparent opacity-0 transition-opacity duration-300 ease-in-out will-change-[opacity]"
-          :class="{ 'border-border border-b opacity-100': !isAtTop && !isAtBottom }"
-        ></div>
+      <div class="flex h-full flex-col">
+        <MenuLogo class="justify-center" variant="logo" />
+        <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
+          <MixedNav
+            :active-root-path="mixedRootPath"
+            :is-plain-style="isPlainStyle"
+            :menus="menus"
+            @select="handleMixedSelect"
+          />
+        </SidebarScrollArea>
+        <div class="h-10.5"></div>
       </div>
-      <div class="flex h-10.5 items-center overflow-hidden px-3">
-        <SidebarCollapse v-if="showCollapsedButton" v-model="layout.sidebar.collapsed" />
-        <SidebarPin
-          v-if="showFixedButton && !menuCollapsed"
-          class="ml-auto shrink-0"
-          :model-value="!layout.sidebar.collapsed"
-          @update:model-value="setSidebarPinned"
-        />
-      </div>
+    </div>
 
-      <SidebarResizer v-if="sidebarDraggable && !collapsed" v-model="layout.sidebar.width" />
+    <div
+      class="bg-sidebar absolute inset-y-0 z-30 flex flex-col transition-[width,box-shadow] duration-300 ease-in-out"
+      :class="panelClass"
+      :style="panelStyle"
+    >
+      <MenuLogo :variant="logoVariant" />
+      <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
+        <Menu :active-path="activePath" :collapsed="menuCollapsed" :menus="panelMenus" />
+      </SidebarScrollArea>
+      <SidebarTools
+        v-model:collapsed="layout.sidebar.collapsed"
+        :menu-collapsed="menuCollapsed"
+        :show-collapsed-button="showCollapsedButton"
+        :show-fixed-button="showFixedButton"
+        @pin="setSidebarPinned"
+      />
+      <SidebarResizer v-if="sidebarDraggable && !collapsed && !isEmptyPanel" v-model="layout.sidebar.width" />
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, ref, useTemplateRef } from 'vue';
+import { computed, ref } from 'vue';
 
 import Menu from './menu/index.vue';
 import MenuLogo from './menu-logo/index.vue';
-
-import type { ScrollbarInstance } from 'element-plus';
+import MixedNav from './mixed-nav/index.vue';
+import SidebarScrollArea from './SidebarScrollArea.vue';
+import SidebarTools from './SidebarTools.vue';
 
 import { usePreferencesStore } from '@/store';
-import { SidebarCollapse, SidebarPin, SidebarResizer } from '@/views/preferences/widgets';
+import { setMixedRootPath, useMenu } from '@/views/layout/composables';
+import { SidebarResizer } from '@/views/preferences/widgets';
 
 const preferences = usePreferencesStore();
 const { setSidebarPinned } = preferences;
-const { appearance, isLight, layout, isPlainStyle } = storeToRefs(preferences);
+const { appearance, isLight, isSidebarMixedNav, layout, isPlainStyle } = storeToRefs(preferences);
+const { menus, activePath, activeSubMenus, mixedRootPath } = useMenu();
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);
 const collapsed = computed(() => layout.value.sidebar.collapsed);
 const expandOnHover = computed(() => layout.value.sidebar.expandOnHover);
-const showCollapsedButton = computed(() => layout.value.sidebar.collapsedButton);
-const showFixedButton = computed(() => layout.value.sidebar.fixedButton);
+const mixedWidth = computed(() => layout.value.sidebar.mixedWidth);
+const isDarkSidebar = computed(() => darkSidebar.value && isLight.value);
 
 const hovering = ref(false);
 const isHoverExpanded = computed(() => collapsed.value && !expandOnHover.value && hovering.value);
-const menuCollapsed = computed(() => collapsed.value && !isHoverExpanded.value);
 
-const collapsedWidth = 'calc(var(--spacing) * 15)';
-const panelWidth = computed(() => {
-  if (isHoverExpanded.value || !collapsed.value) {
-    return `${layout.value.sidebar.width}px`;
-  }
-  return collapsedWidth;
+const menuCollapsed = computed(() => {
+  if (isSidebarMixedNav.value) return collapsed.value && expandOnHover.value;
+
+  return collapsed.value && !isHoverExpanded.value;
 });
 
+const logoVariant = computed(() => {
+  if (isSidebarMixedNav.value) return 'text';
+  return menuCollapsed.value ? 'logo' : undefined;
+});
+
+const showCollapsedButton = computed(() => layout.value.sidebar.collapsedButton);
+const showFixedButton = computed(() => layout.value.sidebar.fixedButton);
+
+const panelMenus = computed(() => {
+  if (!isSidebarMixedNav.value) return menus.value;
+
+  return activeSubMenus.value;
+});
+
+const isEmptyPanel = computed(() => isSidebarMixedNav.value && panelMenus.value.length === 0);
+
+const panelWidth = computed(() => {
+  const { width, extraCollapsedWidth } = layout.value.sidebar;
+
+  if (isPanelHidden.value) return '0px';
+
+  if (isSidebarMixedNav.value) {
+    if (!collapsed.value || isHoverExpanded.value) return `${width}px`;
+    return `${extraCollapsedWidth}px`;
+  }
+
+  if (isHoverExpanded.value || !collapsed.value) {
+    return `${width}px`;
+  }
+  return `${extraCollapsedWidth}px`;
+});
+
+const isPanelHidden = computed(
+  () =>
+    isEmptyPanel.value ||
+    (isSidebarMixedNav.value && collapsed.value && !isHoverExpanded.value && !expandOnHover.value),
+);
+
+const panelClass = computed(() => ({
+  dark: isDarkSidebar.value,
+  'border-border border-r': !isPanelHidden.value,
+  'overflow-hidden': collapsed.value || isEmptyPanel.value,
+}));
+
+const panelStyle = computed(() => ({
+  left: isSidebarMixedNav.value ? `${mixedWidth.value}px` : '0px',
+  width: panelWidth.value,
+}));
+
+const handleMixedSelect = (path: string) => {
+  setMixedRootPath(path);
+};
+
 const handleMouseEnter = () => {
+  if (hovering.value) return;
+
   hovering.value = true;
 };
 
 const handleMouseLeave = () => {
+  if (!hovering.value) return;
+
   hovering.value = false;
-};
-
-const scrollbar = useTemplateRef('scrollbarRef');
-const isAtTop = ref(true);
-const isAtBottom = ref(true);
-const handleScroll: ScrollbarInstance['onScroll'] = scroll => {
-  isAtTop.value = scroll.scrollTop <= 0;
-
-  const wrapRef = scrollbar.value?.wrapRef;
-  if (wrapRef) {
-    const { scrollHeight, clientHeight } = wrapRef;
-    isAtBottom.value = scroll.scrollTop + clientHeight >= scrollHeight - 1;
-  }
 };
 </script>
