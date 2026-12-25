@@ -27,7 +27,7 @@
     <div
       class="bg-sidebar absolute inset-y-0 z-30 flex flex-col transition-[width,left,box-shadow,background-color,border-color,color] duration-300 ease-in-out"
       :class="panelClass"
-      :style="panelStyle"
+      :style="{ left: panelLeft, width: panelWidth }"
     >
       <MenuLogo v-if="!isHeaderSidebarNav" :variant="logoVariant" />
       <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
@@ -56,7 +56,7 @@ import SidebarScrollArea from './SidebarScrollArea.vue';
 import SidebarTools from './SidebarTools.vue';
 
 import { usePreferencesStore } from '@/store';
-import { setMixedRootPath, useMenu } from '@/views/layout/composables';
+import { setMixedRootPath, useMenu, useSidebarWidth } from '@/views/layout/composables';
 import { SidebarResizer } from '@/views/preferences/widgets';
 
 const preferences = usePreferencesStore();
@@ -69,12 +69,14 @@ const darkSidebarSub = computed(() => appearance.value.theme.darkSidebarSub);
 const sidebarDraggable = computed(() => layout.value.sidebar.draggable);
 const collapsed = computed(() => layout.value.sidebar.collapsed);
 const expandOnHover = computed(() => layout.value.sidebar.expandOnHover);
-const mixedWidth = computed(() => layout.value.sidebar.mixedWidth);
 const isDarkSidebar = computed(() => darkSidebar.value && isLight.value);
 const isDarkSidebarSub = computed(() => darkSidebarSub.value && isLight.value);
 
 const hovering = ref(false);
-const isHoverExpanded = computed(() => collapsed.value && !expandOnHover.value && hovering.value);
+const { mixedWidth, panelWidth, panelLeft, isHoverExpanded, isPanelHidden, isEmptyPanel } = useSidebarWidth({
+  hovering,
+  activeSubMenus,
+});
 
 const menuCollapsed = computed(() => {
   if (isSidebarMixedNav.value) return collapsed.value && expandOnHover.value;
@@ -96,41 +98,12 @@ const panelMenus = computed(() => {
   return activeSubMenus.value;
 });
 
-const isEmptyPanel = computed(() => isSidebarMixedNav.value && panelMenus.value.length === 0);
-
-const panelWidth = computed(() => {
-  const { width, extraCollapsedWidth } = layout.value.sidebar;
-
-  if (isPanelHidden.value) return '0px';
-
-  if (isSidebarMixedNav.value) {
-    if (!collapsed.value || isHoverExpanded.value) return `${width}px`;
-    return `${extraCollapsedWidth}px`;
-  }
-
-  if (isHoverExpanded.value || !collapsed.value) {
-    return `${width}px`;
-  }
-  return `${extraCollapsedWidth}px`;
-});
-
-const isPanelHidden = computed(
-  () =>
-    isEmptyPanel.value ||
-    (isSidebarMixedNav.value && collapsed.value && !isHoverExpanded.value && !expandOnHover.value),
-);
-
 const isPanelDark = computed(() => (isSidebarMixedNav.value ? isDarkSidebarSub.value : isDarkSidebar.value));
 
 const panelClass = computed(() => ({
   dark: isPanelDark.value,
   'border-border border-r': !isPanelHidden.value,
   'overflow-hidden': collapsed.value || isEmptyPanel.value,
-}));
-
-const panelStyle = computed(() => ({
-  left: isSidebarMixedNav.value ? `${mixedWidth.value}px` : '0px',
-  width: panelWidth.value,
 }));
 
 const handleMixedSelect = (path: string) => {
