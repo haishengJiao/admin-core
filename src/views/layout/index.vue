@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full w-full">
+  <div class="flex h-full w-full" :class="{ 'pt-(--header-height)': isGlobalHeader }">
     <Transition name="sidebar-fade">
       <LayoutAside v-if="showSidebar" v-show="!isFullContent" :style="{ width: sidebarWidth }" />
     </Transition>
@@ -16,14 +16,14 @@
         <div class="flex h-full flex-col">
           <div
             ref="headerWrapRef"
-            class="z-2 w-full transition-all duration-300"
+            class="z-2 w-full transition-[top] duration-300"
             :class="{
-              'shadow-[0_16px_24px_var(--bg)]': scrollY > SCROLL_SHADOW_THRESHOLD,
+              'shadow-[0_16px_24px_var(--bg)]': headerShadowTarget === 'wrap',
             }"
             :style="headerStyle"
           >
             <Transition name="header-fade">
-              <LayoutHeader v-if="showHeader" />
+              <LayoutHeader v-if="showHeader" :class="headerClass" />
             </Transition>
             <Transition name="tabbar-fade">
               <LayoutTabBar v-if="showTabBar" />
@@ -76,8 +76,17 @@ const SCROLL_START_HIDE_THRESHOLD = 20;
 
 const route = useRoute();
 const router = useRouter();
-const { layout, isFullContent, isCompact, isSidebarMixedNav, general, isHeaderFixed, isHeaderAuto, isHeaderScroll } =
-  storeToRefs(usePreferencesStore());
+const {
+  layout,
+  isFullContent,
+  isCompact,
+  isHeaderSidebarNav,
+  isSidebarMixedNav,
+  isHeaderFixed,
+  isHeaderAuto,
+  isHeaderScroll,
+  general,
+} = storeToRefs(usePreferencesStore());
 const { fixed } = usePreferencesPosition();
 const { spinning } = useMainSpinner();
 const { activeSubMenus } = useMenu();
@@ -85,29 +94,50 @@ const mainScrollbar = useTemplateRef('mainScrollbar');
 const { y: scrollY, handleEndReached, handleScroll, lockScroll, unlockScroll } = useLayoutScroll(mainScrollbar);
 
 const showSidebar = computed(() => layout.value.sidebar.enable && !layout.value.sidebar.hidden);
-const showHeader = computed(() => layout.value.header.enable && !layout.value.header.hidden);
 const showTabBar = computed(() => layout.value.tabbar.enable);
 const showFooter = computed(() => layout.value.footer.enable);
 const fixedFooter = computed(() => layout.value.footer.fixed);
 const enableLoading = computed(() => general.value.animation.loading);
-const isHeaderOverlay = computed(() => isHeaderFixed.value || isHeaderAuto.value || isHeaderScroll.value);
+const transitionEnable = computed(() => general.value.animation.enable);
+const showHeader = computed(() => layout.value.header.enable && !layout.value.header.hidden);
+const isGlobalHeader = computed(() => isHeaderSidebarNav.value && showHeader.value);
+
+const isHeaderOverlay = computed(() => layout.value.header.mode !== 'static');
+
+const headerClass = computed(() => ({
+  'fixed inset-x-0 top-0 z-40': isGlobalHeader.value,
+  'shadow-[0_16px_24px_var(--bg)]': headerShadowTarget.value === 'header',
+}));
 
 const headerWrapRef = useTemplateRef('headerWrapRef');
 const headerScrollVisible = ref(true);
+const isHeaderHidden = computed(() => (isHeaderAuto.value || isHeaderScroll.value) && !headerScrollVisible.value);
 
 const headerHeight = computed(() => {
   const parts: string[] = [];
-  if (showHeader.value) parts.push('var(--header-height)');
+  if (showHeader.value && !isHeaderSidebarNav.value) parts.push('var(--header-height)');
 
   if (showTabBar.value) parts.push('var(--tabbar-height)');
 
-  return parts.length ? parts.join(' + ') : '0px';
+  if (!parts.length) return '0px';
+
+  return parts.length === 1 ? parts[0] : `calc(${parts.join(' + ')})`;
 });
 const headerStyle = computed((): CSSProperties => {
   return {
     position: isHeaderOverlay.value || isFullContent.value ? 'absolute' : 'static',
-    top: !headerScrollVisible.value || isFullContent.value ? `calc(-1 * (${headerHeight.value}))` : '0px',
+    top: isHeaderHidden.value || isFullContent.value ? `calc(-1 * (${headerHeight.value}))` : '0px',
+    transitionDuration: isHeaderSwitching.value ? '0ms' : '',
   };
+});
+
+const headerShadowTarget = computed<'header' | 'none' | 'wrap'>(() => {
+  if (isFullContent.value || scrollY.value <= SCROLL_SHADOW_THRESHOLD) return 'none';
+
+  const hasShadow = isGlobalHeader.value && !isHeaderOverlay.value ? true : isHeaderOverlay.value;
+  if (!hasShadow) return 'none';
+
+  return isGlobalHeader.value && (!showTabBar.value || !isHeaderOverlay.value) ? 'header' : 'wrap';
 });
 
 const mainStyle = computed((): CSSProperties => {
@@ -115,7 +145,8 @@ const mainStyle = computed((): CSSProperties => {
     (isHeaderFixed.value || (isHeaderScroll.value && scrollY.value <= SCROLL_START_HIDE_THRESHOLD)) &&
     !isFullContent.value;
   return {
-    marginTop: needMarginTop ? `calc(${headerHeight.value})` : '0px',
+    marginTop: needMarginTop ? headerHeight.value : '0px',
+    transitionDuration: isHeaderSwitching.value ? '0ms' : '',
   };
 });
 
@@ -127,22 +158,17 @@ const spinnerStyle = computed((): CSSProperties => {
     };
   }
 
-  const h = `calc(${headerHeight.value})`;
+  const h = headerHeight.value;
+  const isHeaderPinned = isHeaderFixed.value || ((isHeaderAuto.value || isHeaderScroll.value) && !isHeaderHidden.value);
 
-  if (isHeaderFixed.value) {
+  if (isHeaderPinned) {
     return {
       height: `calc(100vh - ${h})`,
-      top: `${h}`,
+      top: h,
     };
   }
 
   if (isHeaderAuto.value || isHeaderScroll.value) {
-    if (headerScrollVisible.value) {
-      return {
-        height: `calc(100vh - ${h})`,
-        top: `${h}`,
-      };
-    }
     return {
       height: '100vh',
       top: '0px',
@@ -179,7 +205,6 @@ const sidebarWidth = computed(() => {
   return `${width}px`;
 });
 
-const transitionEnable = computed(() => general.value.animation.enable);
 const removeBeforeEach = router.beforeEach(() => {
   lockScroll();
 });
@@ -196,15 +221,39 @@ const removeAfterEach = router.afterEach(() => {
   });
 });
 
+const isHeaderSwitching = ref(false);
+let headerSwitchRaf = 0;
+
 const handleMainMouseMove = (e: MouseEvent) => {
   if (!isHeaderAuto.value) return;
-  if (headerScrollVisible.value) {
-    const threshold = headerWrapRef.value?.offsetHeight ?? 0;
-    headerScrollVisible.value = e.clientY <= threshold;
+  const wrapBottom = headerWrapRef.value?.getBoundingClientRect().bottom ?? 0;
+  if (!isHeaderHidden.value) {
+    headerScrollVisible.value = e.clientY <= wrapBottom;
+  } else if (isGlobalHeader.value) {
+    headerScrollVisible.value = e.clientY <= wrapBottom;
   } else {
     headerScrollVisible.value = e.clientY <= SCROLL_SHADOW_THRESHOLD;
   }
 };
+
+watch(
+  () => [layout.value.layout, layout.value.header.mode] as const,
+  ([currentLayout], [previousLayout]) => {
+    headerScrollVisible.value = true;
+
+    if (currentLayout === 'full-content' || previousLayout === 'full-content') return;
+
+    isHeaderSwitching.value = true;
+    cancelAnimationFrame(headerSwitchRaf);
+    headerSwitchRaf = requestAnimationFrame(() => {
+      isHeaderSwitching.value = false;
+    });
+  },
+);
+
+watch(showHeader, () => {
+  headerScrollVisible.value = true;
+});
 
 const SCROLL_DIRECTION_THRESHOLD = 1;
 const END_DEAD_ZONE = 2;
@@ -254,6 +303,7 @@ watch(
 onUnmounted(() => {
   removeBeforeEach();
   removeAfterEach();
+  cancelAnimationFrame(headerSwitchRaf);
 });
 </script>
 

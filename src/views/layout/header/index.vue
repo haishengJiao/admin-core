@@ -3,6 +3,7 @@
     class="bg-header border-border text-text-body flex h-(--header-height) items-center border-b px-2 transition-all duration-300"
     :class="{ dark: darkHeader && isLight }"
   >
+    <MenuLogo v-if="isHeaderSidebarNav" class="-ml-2 shrink-0" :style="{ width: logoWidth }" />
     <Quick />
     <div class="flex-1"></div>
     <div class="flex items-center gap-1">
@@ -20,15 +21,17 @@
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
+import MenuLogo from '../aside/menu-logo/index.vue';
 import Quick from './Quick.vue';
 import Tools from './Tools.vue';
 import User from './User.vue';
 
 import { usePreferencesStore } from '@/store';
 
-const { appearance, isLight, layout } = storeToRefs(usePreferencesStore());
+const { appearance, isLight, layout, isHeaderSidebarNav } = storeToRefs(usePreferencesStore());
 
 const darkHeader = computed(() => appearance.value.theme.darkHeader);
+const logoWidth = computed(() => `${layout.value.sidebar.width}px`);
 const themeToggle = computed(() => layout.value.widget.themeToggle);
 const languageToggle = computed(() => layout.value.widget.languageToggle);
 const fullscreenToggle = computed(() => layout.value.widget.fullscreenToggle);

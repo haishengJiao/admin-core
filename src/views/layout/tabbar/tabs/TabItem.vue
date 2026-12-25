@@ -16,7 +16,7 @@
     </template>
     <span
       v-if="styleType === 'chrome' && !first"
-      class="tab-separator bg-border pointer-events-none absolute top-1/2 -left-px h-4 w-px -translate-y-1/2 transition-opacity duration-200"
+      class="tab-separator bg-border pointer-events-none absolute top-1/2 -left-px h-4 w-px -translate-y-1/2 transition-[opacity,background-color] duration-200"
     ></span>
     <MenuIcon
       v-if="showIcon && tab.icon"

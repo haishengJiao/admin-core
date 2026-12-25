@@ -6,7 +6,7 @@
   >
     <div
       v-if="isSidebarMixedNav"
-      class="bg-bg-inset border-border h-full shrink-0 border-r"
+      class="bg-bg-inset border-border h-full shrink-0 border-r transition-colors duration-300 ease-in-out"
       :class="{ dark: isDarkSidebar }"
       :style="{ width: `${mixedWidth}px` }"
     >
@@ -25,11 +25,11 @@
     </div>
 
     <div
-      class="bg-sidebar absolute inset-y-0 z-30 flex flex-col transition-[width,box-shadow] duration-300 ease-in-out"
+      class="bg-sidebar absolute inset-y-0 z-30 flex flex-col transition-[width,left,box-shadow,background-color,border-color,color] duration-300 ease-in-out"
       :class="panelClass"
       :style="panelStyle"
     >
-      <MenuLogo :variant="logoVariant" />
+      <MenuLogo v-if="!isHeaderSidebarNav" :variant="logoVariant" />
       <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
         <Menu :active-path="activePath" :collapsed="menuCollapsed" :menus="panelMenus" />
       </SidebarScrollArea>
@@ -61,7 +61,7 @@ import { SidebarResizer } from '@/views/preferences/widgets';
 
 const preferences = usePreferencesStore();
 const { setSidebarPinned } = preferences;
-const { appearance, isLight, isSidebarMixedNav, layout, isPlainStyle } = storeToRefs(preferences);
+const { appearance, isLight, isHeaderSidebarNav, isSidebarMixedNav, layout, isPlainStyle } = storeToRefs(preferences);
 const { menus, activePath, activeSubMenus, mixedRootPath } = useMenu();
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);

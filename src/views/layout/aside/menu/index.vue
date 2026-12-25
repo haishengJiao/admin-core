@@ -202,6 +202,10 @@ watch(
   }
 }
 
+.custom-menu .el-sub-menu .el-menu {
+  @apply border-r-0! transition-all! duration-300!;
+}
+
 .el-popper.custom-popper-menu,
 .custom-popper-menu.el-menu--vertical .el-menu {
   @apply rounded-md;

@@ -21,6 +21,7 @@ export const usePreferencesStore = defineStore(
     const {
       isFullContent,
       isSidebarNav,
+      isHeaderSidebarNav,
       isSidebarMixedNav,
       isCompact,
       isHeaderFixed,
@@ -65,6 +66,7 @@ export const usePreferencesStore = defineStore(
       isLight,
       isFullContent,
       isSidebarNav,
+      isHeaderSidebarNav,
       isSidebarMixedNav,
       isCompact,
       isHeaderFixed,

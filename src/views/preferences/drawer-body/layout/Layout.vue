@@ -74,11 +74,11 @@ const PRESET = computed((): PresetItem[] => [
   //   tip: t('preferences.layout.layout.horizontalTip'),
   //   type: 'header-nav',
   // },
-  // {
-  //   name: t('preferences.layout.layout.headerSidebarNav'),
-  //   tip: t('preferences.layout.layout.headerSidebarNavTip'),
-  //   type: 'header-sidebar-nav',
-  // },
+  {
+    name: t('preferences.layout.layout.headerSidebarNav'),
+    tip: t('preferences.layout.layout.headerSidebarNavTip'),
+    type: 'header-sidebar-nav',
+  },
   // {
   //   name: t('preferences.layout.layout.mixedMenu'),
   //   tip: t('preferences.layout.layout.mixedMenuTip'),
