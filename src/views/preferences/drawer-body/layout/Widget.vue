@@ -1,8 +1,16 @@
 <template>
-  <SwitchItem v-model="themeToggle">{{ $t('preferences.layout.widget.themeToggle') }}</SwitchItem>
-  <SwitchItem v-model="languageToggle">{{ $t('preferences.layout.widget.languageToggle') }}</SwitchItem>
-  <SwitchItem v-model="sidebarToggle">{{ $t('preferences.layout.widget.sidebarToggle') }}</SwitchItem>
-  <SwitchItem v-model="fullscreenToggle">{{ $t('preferences.layout.widget.fullscreenToggle') }}</SwitchItem>
+  <SwitchItem v-model="themeToggle" :disabled="isFullContent">
+    {{ $t('preferences.layout.widget.themeToggle') }}
+  </SwitchItem>
+  <SwitchItem v-model="languageToggle" :disabled="isFullContent">
+    {{ $t('preferences.layout.widget.languageToggle') }}
+  </SwitchItem>
+  <SwitchItem v-model="sidebarToggle" :disabled="isFullContent || !isSidebarNav">
+    {{ $t('preferences.layout.widget.sidebarToggle') }}
+  </SwitchItem>
+  <SwitchItem v-model="fullscreenToggle" :disabled="isFullContent">
+    {{ $t('preferences.layout.widget.fullscreenToggle') }}
+  </SwitchItem>
   <SelectItem v-model="preferencesButtonPosition" :items="positionItems">
     {{ $t('preferences.layout.widget.position.title') }}
   </SelectItem>
@@ -20,6 +28,7 @@ import type { SelectOptions } from '@/views/preferences/types';
 
 interface Props {
   isFullContent: boolean;
+  isSidebarNav: boolean;
   showHeader: boolean;
 }
 

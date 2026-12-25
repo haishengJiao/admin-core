@@ -69,11 +69,11 @@ const PRESET = computed((): PresetItem[] => [
     tip: t('preferences.layout.layout.twoColumnTip'),
     type: 'sidebar-mixed-nav',
   },
-  // {
-  //   name: t('preferences.layout.layout.horizontal'),
-  //   tip: t('preferences.layout.layout.horizontalTip'),
-  //   type: 'header-nav',
-  // },
+  {
+    name: t('preferences.layout.layout.horizontal'),
+    tip: t('preferences.layout.layout.horizontalTip'),
+    type: 'header-nav',
+  },
   {
     name: t('preferences.layout.layout.headerSidebarNav'),
     tip: t('preferences.layout.layout.headerSidebarNavTip'),

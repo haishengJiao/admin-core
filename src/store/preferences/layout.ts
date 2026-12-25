@@ -103,12 +103,16 @@ export function createLayoutComputed(layout: LayoutState) {
     return layout.layout === 'sidebar-nav';
   });
 
-  const isHeaderSidebarNav = computed(() => {
-    return layout.layout === 'header-sidebar-nav';
-  });
-
   const isSidebarMixedNav = computed(() => {
     return layout.layout === 'sidebar-mixed-nav';
+  });
+
+  const isHeaderNav = computed(() => {
+    return layout.layout === 'header-nav';
+  });
+
+  const isHeaderSidebarNav = computed(() => {
+    return layout.layout === 'header-sidebar-nav';
   });
 
   const isCompact = computed(() => {
@@ -138,8 +142,9 @@ export function createLayoutComputed(layout: LayoutState) {
   return {
     isFullContent,
     isSidebarNav,
-    isHeaderSidebarNav,
     isSidebarMixedNav,
+    isHeaderNav,
+    isHeaderSidebarNav,
     isCompact,
     isHeaderFixed,
     isHeaderAuto,

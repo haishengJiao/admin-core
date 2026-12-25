@@ -16,7 +16,7 @@
         v-model:expand-on-hover="layout.sidebar.expandOnHover"
         v-model:fixed-button="layout.sidebar.fixedButton"
         v-model:width="layout.sidebar.width"
-        :disabled="isFullContent"
+        :disabled="isFullContent || isHeaderNav"
       />
     </Block>
     <Block :title="$t('preferences.layout.header.title')">
@@ -26,6 +26,7 @@
       <Navigation
         v-model:accordion="layout.navigation.accordion"
         v-model:style-type="layout.navigation.styleType"
+        :accordion-disabled="isHeaderNav"
         :disabled="isFullContent"
       />
     </Block>
@@ -36,7 +37,7 @@
         v-model:show-home="layout.breadcrumb.showHome"
         v-model:show-icon="layout.breadcrumb.showIcon"
         v-model:style-type="layout.breadcrumb.styleType"
-        :disabled="isFullContent"
+        :disabled="isFullContent || isHeaderNav"
       />
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
@@ -63,6 +64,7 @@
         v-model:sidebar-toggle="layout.widget.sidebarToggle"
         v-model:theme-toggle="layout.widget.themeToggle"
         :is-full-content="isFullContent"
+        :is-sidebar-nav="isSidebarNav"
         :show-header="layout.header.enable"
       />
     </Block>
@@ -100,5 +102,5 @@ import Widget from './Widget.vue';
 
 import { usePreferencesStore } from '@/store';
 
-const { layout, isFullContent } = storeToRefs(usePreferencesStore());
+const { layout, isFullContent, isSidebarNav, isHeaderNav } = storeToRefs(usePreferencesStore());
 </script>

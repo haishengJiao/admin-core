@@ -85,26 +85,28 @@ export function useHeaderLayout(options: UseHeaderLayoutOptions) {
       };
     }
 
+    const viewportOffset = isGlobalHeader.value ? ' - var(--header-height)' : '';
+    const viewportHeight = `calc(100vh${viewportOffset})`;
     const h = headerHeight.value;
     const isHeaderPinned =
       isHeaderFixed.value || ((isHeaderAuto.value || isHeaderScroll.value) && !isHeaderHidden.value);
 
     if (isHeaderPinned) {
       return {
-        height: `calc(100vh - ${h})`,
+        height: `calc(100vh${viewportOffset} - ${h})`,
         top: h,
       };
     }
 
     if (isHeaderAuto.value || isHeaderScroll.value) {
       return {
-        height: '100vh',
+        height: viewportHeight,
         top: '0px',
       };
     }
 
     const topOffset = `max(0px, calc(${h} - ${scrollY.value}px))`;
-    const contentHeight = `min(100vh, calc(100vh - ${h} + ${scrollY.value}px))`;
+    const contentHeight = `min(${viewportHeight}, calc(100vh${viewportOffset} - ${h} + ${scrollY.value}px))`;
 
     return {
       top: topOffset,

@@ -2,7 +2,7 @@
   <ToggleItem v-model="styleType" :disabled="disabled" :items="styleTypeItems">
     {{ $t('preferences.layout.navigationMenu.styleType.title') }}
   </ToggleItem>
-  <SwitchItem v-model="accordion" :disabled="disabled">
+  <SwitchItem v-model="accordion" :disabled="disabled || accordionDisabled">
     {{ $t('preferences.layout.navigationMenu.accordion') }}
   </SwitchItem>
 </template>
@@ -19,6 +19,7 @@ import type { SelectOptions } from '@/views/preferences/types';
 
 interface Props {
   disabled?: boolean;
+  accordionDisabled?: boolean;
 }
 
 defineProps<Props>();

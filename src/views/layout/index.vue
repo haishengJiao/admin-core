@@ -70,7 +70,7 @@ import { FixedPreferencesButton } from '@/views/preferences/widgets';
 
 const route = useRoute();
 const router = useRouter();
-const { layout, isFullContent, isCompact, general } = storeToRefs(usePreferencesStore());
+const { layout, isFullContent, isCompact, isHeaderNav, general } = storeToRefs(usePreferencesStore());
 const { fixed } = usePreferencesPosition();
 const { spinning } = useMainSpinner();
 const { activeSubMenus } = useMenu();
@@ -91,7 +91,12 @@ const {
   handleMainMouseMove,
 } = useHeaderLayout({ scrollY, headerWrapRef, mainScrollbar });
 
-const showSidebar = computed(() => layout.value.sidebar.enable && !layout.value.sidebar.hidden);
+const showSidebar = computed(() => {
+  if (isHeaderNav.value) {
+    return false;
+  }
+  return layout.value.sidebar.enable && !layout.value.sidebar.hidden;
+});
 const showFooter = computed(() => layout.value.footer.enable);
 const fixedFooter = computed(() => layout.value.footer.fixed);
 const enableLoading = computed(() => general.value.animation.loading);
