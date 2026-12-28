@@ -1,13 +1,12 @@
 <template>
   <el-menu
     ref="menuRef"
-    class="custom-menu"
+    class="custom-vertical-menu"
     :class="menuRootClass"
     :collapse="collapsed"
     :collapse-transition="false"
     :default-active="route.path"
     :popper-class="popperClass"
-    :popper-offset="16"
     :unique-opened="accordion"
     @select="handleSelect"
   >
@@ -19,8 +18,8 @@
 
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { computed, nextTick, onMounted, useTemplateRef } from 'vue';
+import { useRoute } from 'vue-router';
 
 import SubMenu from './SubMenu.vue';
 
@@ -28,6 +27,7 @@ import type { MenuInstance } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
 import { usePreferencesStore } from '@/store';
+import { useMenuSelect } from '@/views/layout/composables';
 
 interface Props {
   collapsed: boolean;
@@ -38,7 +38,6 @@ interface Props {
 const props = defineProps<Props>();
 
 const route = useRoute();
-const router = useRouter();
 const { layout, isPlainStyle } = storeToRefs(usePreferencesStore());
 
 const accordion = computed(() => layout.value.navigation.accordion);
@@ -54,7 +53,7 @@ const menuRootClass = computed(() => {
 });
 
 const popperClass = computed(() => {
-  const classes = ['custom-popper-menu'];
+  const classes = ['custom-vertical-menu-popper'];
 
   if (isPopperHidden.value) {
     classes.push('hidden');
@@ -67,8 +66,6 @@ const popperClass = computed(() => {
   return classes.join(' ');
 });
 
-const allRoutes = ref(router.getRoutes());
-const active = ref(route.path);
 const menuRef = useTemplateRef<MenuInstance>('menuRef');
 
 const subMenuIndexes = computed(() => {
@@ -102,38 +99,18 @@ onMounted(() => {
   nextTick(expandActiveAncestors);
 });
 
-const handleSelect: MenuInstance['onSelect'] = index => {
-  if (active.value === index) return;
-  const targetRoute = allRoutes.value.find(item => item.path === index);
-  if (!targetRoute) return;
-  const { link, openInNewWindow } = targetRoute.meta;
-  if (link) {
-    menuRef.value?.updateActiveIndex(active.value);
-    window.open(link, '_blank');
-  } else if (openInNewWindow) {
-    menuRef.value?.updateActiveIndex(active.value);
-    window.open(index, '_blank');
-  } else {
-    router.push(index);
-  }
-};
-
-watch(
-  () => route.path,
-  path => {
-    menuRef.value?.updateActiveIndex(path);
-    active.value = path;
-    nextTick(expandActiveAncestors);
-  },
-);
+const { handleSelect } = useMenuSelect({
+  menuRef,
+  onPathChange: () => nextTick(expandActiveAncestors),
+});
 </script>
 
 <style>
 @reference "tailwindcss";
 @reference "@/style/tailwind/theme/index.css";
 
-.custom-menu.el-menu--vertical,
-.custom-popper-menu.el-menu--vertical .el-menu {
+.custom-vertical-menu,
+.custom-vertical-menu-popper .el-menu {
   --el-menu-text-color: var(--text-heading);
   --el-menu-icon-width: calc(var(--spacing) * 4.5);
   --el-menu-item-height: calc(var(--spacing) * 10.5);
@@ -178,12 +155,13 @@ watch(
   .el-menu-item,
   .el-sub-menu__title {
     @apply mb-0.5;
+
+    &:last-child {
+      @apply mb-0;
+    }
   }
 
   &.el-menu--collapse {
-    --el-menu-item-height: calc(var(--spacing) * 10.5);
-    --el-menu-sub-item-height: calc(var(--spacing) * 10.5);
-
     .el-sub-menu.is-active .el-sub-menu__title {
       @apply bg-(--el-color-primary-light-8);
     }
@@ -202,20 +180,27 @@ watch(
   }
 }
 
-.custom-menu .el-sub-menu .el-menu {
+.custom-vertical-menu .el-sub-menu .el-menu {
   @apply border-r-0! transition-all! duration-300!;
 }
 
-.el-popper.custom-popper-menu,
-.custom-popper-menu.el-menu--vertical .el-menu {
+.custom-vertical-menu-popper,
+.custom-vertical-menu-popper .el-menu {
   @apply rounded-md;
 }
 
-.custom-popper-menu.el-menu--vertical .el-menu {
+.custom-vertical-menu-popper .el-menu {
+  --el-menu-item-height: calc(var(--spacing) * 10);
+  --el-menu-sub-item-height: calc(var(--spacing) * 10);
+
   @apply px-2 py-2.5;
 }
 
-.custom-menu.el-menu--vertical.el-menu--collapse.menu-collapse-show-title {
+.custom-vertical-menu.menu-plain.el-menu--collapse {
+  @apply w-full;
+}
+
+.custom-vertical-menu.el-menu--collapse.menu-collapse-show-title {
   --el-menu-item-height: calc(var(--spacing) * 14);
   --el-menu-sub-item-height: calc(var(--spacing) * 14);
 
@@ -224,22 +209,21 @@ watch(
   > .el-menu-item,
   > .el-sub-menu > .el-sub-menu__title {
     @apply flex-col items-center justify-center gap-0.5 px-0!;
-  }
 
-  > .el-menu-item > span,
-  > .el-sub-menu > .el-sub-menu__title > span {
-    @apply visible mt-1 block h-auto w-auto max-w-full overflow-hidden text-center text-xs leading-none text-ellipsis whitespace-nowrap;
+    > span {
+      @apply visible mt-1 block h-auto w-auto max-w-full overflow-hidden text-center text-xs leading-none text-ellipsis whitespace-nowrap;
+    }
   }
 }
 
-.custom-menu.menu-plain .el-menu-item,
-.custom-menu.menu-plain .el-sub-menu__title,
-.custom-popper-menu.menu-plain .el-menu-item,
-.custom-popper-menu.menu-plain .el-sub-menu__title {
+.custom-vertical-menu.menu-plain .el-menu-item,
+.custom-vertical-menu.menu-plain .el-sub-menu__title,
+.custom-vertical-menu-popper.menu-plain .el-menu-item,
+.custom-vertical-menu-popper.menu-plain .el-sub-menu__title {
   @apply rounded-none!;
 }
 
-.custom-popper-menu.menu-plain.el-menu--vertical .el-menu {
+.custom-vertical-menu-popper.menu-plain .el-menu {
   @apply px-0!;
 }
 </style>

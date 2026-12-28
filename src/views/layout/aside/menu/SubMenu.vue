@@ -1,5 +1,5 @@
 <template>
-  <el-sub-menu v-if="menu.children?.length" :index="menu.path">
+  <el-sub-menu v-if="menu.children?.length" :index="menu.path" :popper-offset="12">
     <template #title>
       <MenuIcon class="menu-icon" :icon="icon" />
       <span class="truncate leading-6">{{ menu.meta?.title }}</span>
