@@ -1,6 +1,7 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import type { MenuInstance } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
 import { translateTitle } from '@/locales';
@@ -38,26 +39,6 @@ function translateRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
 
     return newRoute;
   });
-}
-
-export function findFirstNavigablePath(menu: RouteRecordRaw): string | undefined {
-  if (typeof menu.redirect === 'string') {
-    return menu.redirect;
-  }
-
-  if (menu.component || menu.meta?.link) {
-    return menu.path;
-  }
-
-  for (const child of menu.children ?? []) {
-    const childPath = findFirstNavigablePath(child);
-
-    if (childPath) {
-      return childPath;
-    }
-  }
-
-  return undefined;
 }
 
 const mixedRootPath = ref<string>();
@@ -104,33 +85,35 @@ export function useMenu() {
     mixedRootPath.value = path;
   };
 
-  const handleRootSelect = (index: string) => {
+  const handleRootSelect = (index: string, menuInstance?: MenuInstance | null) => {
     const menu = menus.value.find(item => item.path === index);
 
     if (!menu) return;
 
-    setMixedRootPath(menu.path);
+    if (menu.children?.length) {
+      setMixedRootPath(menu.path);
+      return;
+    }
 
-    if (menu.children?.length) return;
-
-    const path = findFirstNavigablePath(menu) ?? menu.path;
-    const targetRoute = router.getRoutes().find(item => item.path === path);
+    const targetRoute = router.getRoutes().find(item => item.path === index);
 
     if (!targetRoute) return;
 
     const { link, openInNewWindow } = targetRoute.meta;
 
     if (link) {
+      menuInstance?.updateActiveIndex(mixedRootPath.value ?? '');
       window.open(link, '_blank');
       return;
     }
 
     if (openInNewWindow) {
-      window.open(path, '_blank');
+      menuInstance?.updateActiveIndex(mixedRootPath.value ?? '');
+      window.open(index, '_blank');
       return;
     }
 
-    router.push(path);
+    router.push(index);
   };
 
   return {
