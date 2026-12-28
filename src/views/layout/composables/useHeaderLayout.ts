@@ -69,7 +69,8 @@ export function useHeaderLayout(options: UseHeaderLayoutOptions) {
 
   const mainStyle = computed((): CSSProperties => {
     const needMarginTop =
-      (isHeaderFixed.value || (isHeaderScroll.value && scrollY.value <= SCROLL_START_HIDE_THRESHOLD)) &&
+      (isHeaderFixed.value ||
+        ((isHeaderScroll.value || isHeaderAuto.value) && scrollY.value <= SCROLL_START_HIDE_THRESHOLD)) &&
       !isFullContent.value;
     return {
       marginTop: needMarginTop ? headerHeight.value : '0px',
@@ -115,7 +116,7 @@ export function useHeaderLayout(options: UseHeaderLayoutOptions) {
   });
 
   const handleMainMouseMove = (e: MouseEvent) => {
-    if (!isHeaderAuto.value) return;
+    if (!isHeaderAuto.value || scrollY.value <= SCROLL_START_HIDE_THRESHOLD) return;
     const wrapBottom = headerWrapRef.value?.getBoundingClientRect().bottom ?? 0;
     if (!isHeaderHidden.value) {
       headerScrollVisible.value = e.clientY <= wrapBottom;
@@ -137,14 +138,21 @@ export function useHeaderLayout(options: UseHeaderLayoutOptions) {
   watch(
     () => scrollY.value,
     currentY => {
-      if (!isHeaderScroll.value) {
+      const prevY = lastScrollY;
+
+      if (currentY <= SCROLL_START_HIDE_THRESHOLD) {
+        if (isHeaderScroll.value || isHeaderAuto.value) {
+          headerScrollVisible.value = true;
+        }
         lastScrollY = currentY;
         accumulated = 0;
         return;
       }
 
-      if (currentY <= SCROLL_START_HIDE_THRESHOLD) {
-        headerScrollVisible.value = true;
+      if (!isHeaderScroll.value) {
+        if (isHeaderAuto.value && prevY <= SCROLL_START_HIDE_THRESHOLD) {
+          headerScrollVisible.value = false;
+        }
         lastScrollY = currentY;
         accumulated = 0;
         return;
