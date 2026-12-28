@@ -43,6 +43,11 @@ declare module 'vue-router' {
     selfScroll?: boolean;
 
     /**
+     * 是否隐藏当前页的回到顶部按钮
+     */
+    hideBackTop?: boolean;
+
+    /**
      * 是否在面包屑中隐藏
      */
     hideInBreadcrumb?: boolean;

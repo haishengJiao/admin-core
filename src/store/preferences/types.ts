@@ -168,6 +168,8 @@ export interface LayoutState {
     sidebarToggle: boolean;
     /** 是否开启快捷全屏切换 */
     fullscreenToggle: boolean;
+    /** 是否显示回到顶部按钮 */
+    showBackTop: boolean;
     /** 偏好设置按钮位置 */
     preferencesButtonPosition: PreferencesButtonPositionType;
   };

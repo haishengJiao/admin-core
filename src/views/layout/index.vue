@@ -48,6 +48,7 @@
     </div>
 
     <FixedPreferencesButton v-if="fixed" />
+    <el-backtop v-if="showBackTop" :bottom="20" :right="24" target=".main-scrollbar-wrap" />
   </div>
 </template>
 
@@ -98,6 +99,7 @@ const showSidebar = computed(() => {
   return layout.value.sidebar.enable && !layout.value.sidebar.hidden;
 });
 const showFooter = computed(() => layout.value.footer.enable);
+const showBackTop = computed(() => layout.value.widget.showBackTop && !route.meta.hideBackTop);
 const fixedFooter = computed(() => layout.value.footer.fixed);
 const enableLoading = computed(() => general.value.animation.loading);
 const transitionEnable = computed(() => general.value.animation.enable);
