@@ -20,14 +20,15 @@ import { storeToRefs } from 'pinia';
 import { computed, h, useTemplateRef } from 'vue';
 import { useRoute } from 'vue-router';
 
+import SubMenu from './SubMenu.vue';
+
 import type { MenuInstance } from 'element-plus';
 
 import CoreSvg from '@/components/CoreSvg/index.vue';
 import { usePreferencesStore } from '@/store';
-import SubMenu from '@/views/layout/aside/menu/SubMenu.vue';
 import { useMenu, useMenuSelect } from '@/views/layout/composables';
 
-defineOptions({ name: 'HeaderMenu' });
+defineOptions({ name: 'HorizontalMenu' });
 
 const route = useRoute();
 const { isPlainStyle } = storeToRefs(usePreferencesStore());

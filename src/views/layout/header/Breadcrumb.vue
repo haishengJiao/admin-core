@@ -51,7 +51,7 @@ import type { RouteRecordNormalized } from 'vue-router';
 import CoreSvg from '@/components/CoreSvg/index.vue';
 import { translateTitle } from '@/locales';
 import { usePreferencesStore } from '@/store';
-import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
+import { MenuIcon } from '@/views/layout/menu';
 
 const route = useRoute();
 

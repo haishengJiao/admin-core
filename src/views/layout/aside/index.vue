@@ -13,7 +13,7 @@
       <div class="flex h-full flex-col">
         <MenuLogo class="justify-center" variant="logo" />
         <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
-          <MixedNav
+          <MixedNavMenu
             :active-root-path="mixedRootPath"
             :is-plain-style="isPlainStyle"
             :menus="menus"
@@ -31,7 +31,7 @@
     >
       <MenuLogo v-if="!isHeaderSidebarNav" :variant="logoVariant" />
       <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
-        <Menu :active-path="activePath" :collapsed="menuCollapsed" :menus="panelMenus" />
+        <VerticalMenu :active-path="activePath" :collapsed="menuCollapsed" :menus="panelMenus" />
       </SidebarScrollArea>
       <SidebarTools
         v-model:collapsed="layout.sidebar.collapsed"
@@ -49,14 +49,12 @@
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
-import Menu from './menu/index.vue';
-import MenuLogo from './menu-logo/index.vue';
-import MixedNav from './mixed-nav/index.vue';
 import SidebarScrollArea from './SidebarScrollArea.vue';
 import SidebarTools from './SidebarTools.vue';
 
 import { usePreferencesStore } from '@/store';
 import { setMixedRootPath, useMenu, useSidebarWidth } from '@/views/layout/composables';
+import { MenuLogo, MixedNavMenu, VerticalMenu } from '@/views/layout/menu';
 import { SidebarResizer } from '@/views/preferences/widgets';
 
 const preferences = usePreferencesStore();

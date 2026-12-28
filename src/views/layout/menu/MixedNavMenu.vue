@@ -23,8 +23,8 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
 
-import { findFirstNavigablePath } from '../../composables/useMenu.ts';
-import MenuIcon from '../menu/MenuIcon.vue';
+import { findFirstNavigablePath } from '../composables/useMenu.ts';
+import MenuIcon from './MenuIcon.vue';
 
 import type { RouteRecordRaw } from 'vue-router';
 

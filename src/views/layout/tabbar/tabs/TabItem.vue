@@ -45,7 +45,7 @@ import { computed } from 'vue';
 import type { TabItem, TabsStyleType } from '@/store';
 
 import { translateTitle } from '@/locales';
-import MenuIcon from '@/views/layout/aside/menu/MenuIcon.vue';
+import { MenuIcon } from '@/views/layout/menu';
 
 interface Props {
   tab: TabItem;

@@ -6,7 +6,7 @@
     <MenuLogo v-if="showLogo" class="-ml-2 shrink-0" :style="{ width: logoWidth }" />
     <Quick />
     <div class="min-w-0 flex-1 overflow-hidden">
-      <HeaderMenu v-if="isHeaderNav" />
+      <HorizontalMenu v-if="isHeaderNav" />
     </div>
     <div class="flex items-center gap-1">
       <Tools
@@ -23,13 +23,12 @@
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
-import MenuLogo from '../aside/menu-logo/index.vue';
-import HeaderMenu from './menu/index.vue';
 import Quick from './Quick.vue';
 import Tools from './Tools.vue';
 import User from './User.vue';
 
 import { usePreferencesStore } from '@/store';
+import { HorizontalMenu, MenuLogo } from '@/views/layout/menu';
 
 const { appearance, isLight, layout, isHeaderNav, isHeaderSidebarNav } = storeToRefs(usePreferencesStore());
 
