@@ -8,6 +8,7 @@
     :default-active="route.path"
     :popper-class="popperClass"
     :unique-opened="accordion"
+    @close="handleSubMenuClose"
     @select="handleSelect"
   >
     <template v-for="item in menus" :key="item.path">
@@ -90,6 +91,18 @@ const expandActiveAncestors = () => {
   activePath.value.slice(0, -1).forEach(path => {
     if (subMenuIndexes.value.has(path)) {
       menuRef.value?.open(path);
+    }
+  });
+};
+
+const handleSubMenuClose = (index: string) => {
+  if (!accordion.value) return;
+
+  const prefix = index.endsWith('/') ? index : `${index}/`;
+
+  subMenuIndexes.value.forEach(path => {
+    if (path.startsWith(prefix)) {
+      menuRef.value?.close(path);
     }
   });
 };
