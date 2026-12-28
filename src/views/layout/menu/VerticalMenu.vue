@@ -27,7 +27,7 @@ import type { MenuInstance } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
 import { usePreferencesStore } from '@/store';
-import { useMenu, useMenuSelect } from '@/views/layout/composables';
+import { useMenu } from '@/views/layout/composables';
 
 interface Props {
   collapsed: boolean;
@@ -36,7 +36,6 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const { activePath } = useMenu();
 const route = useRoute();
 const { layout, isPlainStyle } = storeToRefs(usePreferencesStore());
 
@@ -99,7 +98,7 @@ onMounted(() => {
   nextTick(expandActiveAncestors);
 });
 
-const { handleSelect } = useMenuSelect({
+const { activePath, handleSelect } = useMenu({
   menuRef,
   onPathChange: () => nextTick(expandActiveAncestors),
 });

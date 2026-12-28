@@ -2,9 +2,15 @@ import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import type { MenuInstance } from 'element-plus';
+import type { ShallowRef } from 'vue';
 import type { RouteRecordRaw } from 'vue-router';
 
 import { translateTitle } from '@/locales';
+
+interface UseMenuOptions {
+  menuRef?: Readonly<ShallowRef<MenuInstance | null>>;
+  onPathChange?: (path: string) => void;
+}
 
 function findActivePath(path: string, menuList: RouteRecordRaw[] = []): string[] {
   for (const item of menuList) {
@@ -43,7 +49,8 @@ function translateRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
 
 const mixedRootPath = ref<string>();
 
-export function useMenu() {
+export function useMenu(options: UseMenuOptions = {}) {
+  const { menuRef, onPathChange } = options;
   const route = useRoute();
   const router = useRouter();
 
@@ -69,6 +76,16 @@ export function useMenu() {
     },
   );
 
+  if (menuRef) {
+    watch(
+      () => route.path,
+      path => {
+        menuRef.value?.updateActiveIndex(path);
+        onPathChange?.(path);
+      },
+    );
+  }
+
   if (!mixedRootPath.value) {
     mixedRootPath.value = activePath.value[0];
   }
@@ -85,7 +102,29 @@ export function useMenu() {
     mixedRootPath.value = path;
   };
 
-  const handleRootSelect = (index: string, menuInstance?: MenuInstance | null) => {
+  const openOrPush = (index: string, activeToRestore: string) => {
+    const targetRoute = router.getRoutes().find(item => item.path === index);
+
+    if (!targetRoute) return;
+
+    const { link, openInNewWindow } = targetRoute.meta;
+
+    if (link) {
+      menuRef?.value?.updateActiveIndex(activeToRestore);
+      window.open(link, '_blank');
+      return;
+    }
+
+    if (openInNewWindow) {
+      menuRef?.value?.updateActiveIndex(activeToRestore);
+      window.open(index, '_blank');
+      return;
+    }
+
+    router.push(index);
+  };
+
+  const handleRootSelect = (index: string) => {
     const menu = menus.value.find(item => item.path === index);
 
     if (!menu) return;
@@ -95,25 +134,13 @@ export function useMenu() {
       return;
     }
 
-    const targetRoute = router.getRoutes().find(item => item.path === index);
+    openOrPush(index, mixedRootPath.value ?? '');
+  };
 
-    if (!targetRoute) return;
+  const handleSelect: MenuInstance['onSelect'] = index => {
+    if (route.path === index) return;
 
-    const { link, openInNewWindow } = targetRoute.meta;
-
-    if (link) {
-      menuInstance?.updateActiveIndex(mixedRootPath.value ?? '');
-      window.open(link, '_blank');
-      return;
-    }
-
-    if (openInNewWindow) {
-      menuInstance?.updateActiveIndex(mixedRootPath.value ?? '');
-      window.open(index, '_blank');
-      return;
-    }
-
-    router.push(index);
+    openOrPush(index, route.path);
   };
 
   return {
@@ -125,5 +152,6 @@ export function useMenu() {
     getRootMenuIcon,
     setMixedRootPath,
     handleRootSelect,
+    handleSelect,
   };
 }

@@ -26,18 +26,16 @@ import type { MenuInstance } from 'element-plus';
 
 import CoreSvg from '@/components/CoreSvg/index.vue';
 import { usePreferencesStore } from '@/store';
-import { useMenu, useMenuSelect } from '@/views/layout/composables';
+import { useMenu } from '@/views/layout/composables';
 
 defineOptions({ name: 'HorizontalMenu' });
 
 const route = useRoute();
 const { isPlainStyle } = storeToRefs(usePreferencesStore());
 
-const { menus, activePath } = useMenu();
-
 const menuRef = useTemplateRef<MenuInstance>('menuRef');
 
-const { handleSelect } = useMenuSelect({ menuRef });
+const { menus, activePath, handleSelect } = useMenu({ menuRef });
 
 const ellipsisIcon = () => h(CoreSvg, { name: 'header-ellipsis' });
 

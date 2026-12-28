@@ -7,7 +7,7 @@
     :ellipsis-icon="ellipsisIcon"
     mode="horizontal"
     :popper-class="popperClass"
-    @select="index => handleRootSelect(index, menuRef)"
+    @select="handleRootSelect"
   >
     <MenuItem v-for="item in menus" :key="item.path" :icon="getRootMenuIcon(item)" :menu="item" />
   </el-menu>
@@ -28,8 +28,8 @@ import { useMenu } from '@/views/layout/composables';
 defineOptions({ name: 'HeaderRootMenu' });
 
 const { isPlainStyle } = storeToRefs(usePreferencesStore());
-const { menus, mixedRootPath, getRootMenuIcon, handleRootSelect } = useMenu();
 const menuRef = useTemplateRef<MenuInstance>('menuRef');
+const { menus, mixedRootPath, getRootMenuIcon, handleRootSelect } = useMenu({ menuRef });
 
 const ellipsisIcon = () => h(CoreSvg, { name: 'header-ellipsis' });
 
