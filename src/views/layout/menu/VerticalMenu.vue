@@ -27,16 +27,16 @@ import type { MenuInstance } from 'element-plus';
 import type { RouteRecordRaw } from 'vue-router';
 
 import { usePreferencesStore } from '@/store';
-import { useMenuSelect } from '@/views/layout/composables';
+import { useMenu, useMenuSelect } from '@/views/layout/composables';
 
 interface Props {
   collapsed: boolean;
   menus: RouteRecordRaw[];
-  activePath: string[];
 }
 
 const props = defineProps<Props>();
 
+const { activePath } = useMenu();
 const route = useRoute();
 const { layout, isPlainStyle } = storeToRefs(usePreferencesStore());
 
@@ -88,7 +88,7 @@ const subMenuIndexes = computed(() => {
 const expandActiveAncestors = () => {
   if (collapsed.value) return;
 
-  props.activePath.slice(0, -1).forEach(path => {
+  activePath.value.slice(0, -1).forEach(path => {
     if (subMenuIndexes.value.has(path)) {
       menuRef.value?.open(path);
     }

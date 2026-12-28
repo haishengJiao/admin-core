@@ -116,6 +116,10 @@ export function createLayoutComputed(layout: LayoutState) {
     return layout.layout === 'header-sidebar-nav';
   });
 
+  const isMixedNav = computed(() => {
+    return layout.layout === 'mixed-nav';
+  });
+
   const isCompact = computed(() => {
     return layout.content === 'compact';
   });
@@ -146,6 +150,7 @@ export function createLayoutComputed(layout: LayoutState) {
     isSidebarMixedNav,
     isHeaderNav,
     isHeaderSidebarNav,
+    isMixedNav,
     isCompact,
     isHeaderFixed,
     isHeaderAuto,

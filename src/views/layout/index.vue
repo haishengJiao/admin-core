@@ -58,7 +58,7 @@ import { computed, useTemplateRef, nextTick, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import LayoutAside from './aside/index.vue';
-import { useLayoutScroll, useMenu, useHeaderLayout, useSidebarWidth } from './composables';
+import { useLayoutScroll, useHeaderLayout, useSidebarWidth } from './composables';
 import LayoutFooter from './footer/index.vue';
 import LayoutHeader from './header/index.vue';
 import LayoutMain from './main/index.vue';
@@ -74,8 +74,7 @@ const router = useRouter();
 const { layout, isFullContent, isCompact, isHeaderNav, general } = storeToRefs(usePreferencesStore());
 const { fixed } = usePreferencesPosition();
 const { spinning } = useMainSpinner();
-const { activeSubMenus } = useMenu();
-const { asideWidth } = useSidebarWidth({ activeSubMenus });
+const { asideWidth } = useSidebarWidth();
 const mainScrollbar = useTemplateRef('mainScrollbar');
 const headerWrapRef = useTemplateRef('headerWrapRef');
 const { y: scrollY, handleEndReached, handleScroll, lockScroll, unlockScroll } = useLayoutScroll(mainScrollbar);
@@ -128,3 +127,5 @@ onUnmounted(() => {
   removeAfterEach();
 });
 </script>
+
+<style src="./menu/horizontal-menu.css"></style>

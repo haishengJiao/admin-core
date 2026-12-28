@@ -13,12 +13,7 @@
       <div class="flex h-full flex-col">
         <MenuLogo class="justify-center" variant="logo" />
         <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
-          <MixedNavMenu
-            :active-root-path="mixedRootPath"
-            :is-plain-style="isPlainStyle"
-            :menus="menus"
-            @select="handleMixedSelect"
-          />
+          <SidebarRootMenu />
         </SidebarScrollArea>
         <div class="h-10.5"></div>
       </div>
@@ -29,9 +24,9 @@
       :class="panelClass"
       :style="{ left: panelLeft, width: panelWidth }"
     >
-      <MenuLogo v-if="!isHeaderSidebarNav" :variant="logoVariant" />
+      <MenuLogo v-if="!isHeaderSidebarNav && !isMixedNav" :variant="logoVariant" />
       <SidebarScrollArea :body-class="{ 'px-2': !isPlainStyle }" class="py-2">
-        <VerticalMenu :active-path="activePath" :collapsed="menuCollapsed" :menus="panelMenus" />
+        <VerticalMenu :collapsed="menuCollapsed" :menus="panelMenus" />
       </SidebarScrollArea>
       <SidebarTools
         v-model:collapsed="layout.sidebar.collapsed"
@@ -53,14 +48,15 @@ import SidebarScrollArea from './SidebarScrollArea.vue';
 import SidebarTools from './SidebarTools.vue';
 
 import { usePreferencesStore } from '@/store';
-import { setMixedRootPath, useMenu, useSidebarWidth } from '@/views/layout/composables';
-import { MenuLogo, MixedNavMenu, VerticalMenu } from '@/views/layout/menu';
+import { useMenu, useSidebarWidth } from '@/views/layout/composables';
+import { MenuLogo, SidebarRootMenu, VerticalMenu } from '@/views/layout/menu';
 import { SidebarResizer } from '@/views/preferences/widgets';
 
 const preferences = usePreferencesStore();
 const { setSidebarPinned } = preferences;
-const { appearance, isLight, isHeaderSidebarNav, isSidebarMixedNav, layout, isPlainStyle } = storeToRefs(preferences);
-const { menus, activePath, activeSubMenus, mixedRootPath } = useMenu();
+const { appearance, isLight, isHeaderSidebarNav, isSidebarMixedNav, isMixedNav, layout, isPlainStyle } =
+  storeToRefs(preferences);
+const { menus, activeSubMenus } = useMenu();
 
 const darkSidebar = computed(() => appearance.value.theme.darkSidebar);
 const darkSidebarSub = computed(() => appearance.value.theme.darkSidebarSub);
@@ -73,7 +69,6 @@ const isDarkSidebarSub = computed(() => darkSidebarSub.value && isLight.value);
 const hovering = ref(false);
 const { mixedWidth, panelWidth, panelLeft, isHoverExpanded, isPanelHidden, isEmptyPanel } = useSidebarWidth({
   hovering,
-  activeSubMenus,
 });
 
 const menuCollapsed = computed(() => {
@@ -91,9 +86,9 @@ const showCollapsedButton = computed(() => layout.value.sidebar.collapsedButton)
 const showFixedButton = computed(() => layout.value.sidebar.fixedButton);
 
 const panelMenus = computed(() => {
-  if (!isSidebarMixedNav.value) return menus.value;
+  if (isSidebarMixedNav.value || isMixedNav.value) return activeSubMenus.value;
 
-  return activeSubMenus.value;
+  return menus.value;
 });
 
 const isPanelDark = computed(() => (isSidebarMixedNav.value ? isDarkSidebarSub.value : isDarkSidebar.value));
@@ -103,10 +98,6 @@ const panelClass = computed(() => ({
   'border-border border-r': !isPanelHidden.value,
   'overflow-hidden': collapsed.value || isEmptyPanel.value,
 }));
-
-const handleMixedSelect = (path: string) => {
-  setMixedRootPath(path);
-};
 
 const handleMouseEnter = () => {
   if (hovering.value) return;

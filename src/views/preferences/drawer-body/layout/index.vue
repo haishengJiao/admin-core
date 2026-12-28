@@ -37,7 +37,7 @@
         v-model:show-home="layout.breadcrumb.showHome"
         v-model:show-icon="layout.breadcrumb.showIcon"
         v-model:style-type="layout.breadcrumb.styleType"
-        :disabled="isFullContent || isHeaderNav"
+        :disabled="isFullContent || isHeaderNav || isMixedNav"
       />
     </Block>
     <Block :title="$t('preferences.layout.tabbar.title')">
@@ -102,5 +102,5 @@ import Widget from './Widget.vue';
 
 import { usePreferencesStore } from '@/store';
 
-const { layout, isFullContent, isSidebarNav, isHeaderNav } = storeToRefs(usePreferencesStore());
+const { layout, isFullContent, isSidebarNav, isHeaderNav, isMixedNav } = storeToRefs(usePreferencesStore());
 </script>

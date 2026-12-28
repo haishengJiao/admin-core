@@ -20,12 +20,12 @@ interface UseHeaderLayoutOptions {
 export function useHeaderLayout(options: UseHeaderLayoutOptions) {
   const { scrollY, headerWrapRef, mainScrollbar } = options;
 
-  const { layout, isFullContent, isHeaderSidebarNav, isHeaderFixed, isHeaderAuto, isHeaderScroll } =
+  const { layout, isFullContent, isHeaderSidebarNav, isMixedNav, isHeaderFixed, isHeaderAuto, isHeaderScroll } =
     storeToRefs(usePreferencesStore());
 
   const showHeader = computed(() => layout.value.header.enable && !layout.value.header.hidden);
   const showTabBar = computed(() => layout.value.tabbar.enable);
-  const isGlobalHeader = computed(() => isHeaderSidebarNav.value && showHeader.value);
+  const isGlobalHeader = computed(() => (isHeaderSidebarNav.value || isMixedNav.value) && showHeader.value);
   const isHeaderOverlay = computed(() => layout.value.header.mode !== 'static');
 
   const headerScrollVisible = ref(true);
@@ -36,7 +36,7 @@ export function useHeaderLayout(options: UseHeaderLayoutOptions) {
 
   const headerHeight = computed(() => {
     const parts: string[] = [];
-    if (showHeader.value && !isHeaderSidebarNav.value) parts.push('var(--header-height)');
+    if (showHeader.value && !isHeaderSidebarNav.value && !isMixedNav.value) parts.push('var(--header-height)');
 
     if (showTabBar.value) parts.push('var(--tabbar-height)');
 

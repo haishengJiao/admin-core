@@ -62,10 +62,6 @@ export function findFirstNavigablePath(menu: RouteRecordRaw): string | undefined
 
 const mixedRootPath = ref<string>();
 
-export function setMixedRootPath(path: string | undefined) {
-  mixedRootPath.value = path;
-}
-
 export function useMenu() {
   const route = useRoute();
   const router = useRouter();
@@ -96,5 +92,55 @@ export function useMenu() {
     mixedRootPath.value = activePath.value[0];
   }
 
-  return { menus, activePath, activeSubMenus, mixedRootPath };
+  const isRootActive = (menu: RouteRecordRaw) => menu.path === mixedRootPath.value;
+
+  const getRootMenuIcon = (menu: RouteRecordRaw) => {
+    const { meta } = menu;
+
+    return isRootActive(menu) ? (meta?.activeIcon ?? meta?.icon) : meta?.icon;
+  };
+
+  const setMixedRootPath = (path: string | undefined) => {
+    mixedRootPath.value = path;
+  };
+
+  const handleRootSelect = (index: string) => {
+    const menu = menus.value.find(item => item.path === index);
+
+    if (!menu) return;
+
+    setMixedRootPath(menu.path);
+
+    if (menu.children?.length) return;
+
+    const path = findFirstNavigablePath(menu) ?? menu.path;
+    const targetRoute = router.getRoutes().find(item => item.path === path);
+
+    if (!targetRoute) return;
+
+    const { link, openInNewWindow } = targetRoute.meta;
+
+    if (link) {
+      window.open(link, '_blank');
+      return;
+    }
+
+    if (openInNewWindow) {
+      window.open(path, '_blank');
+      return;
+    }
+
+    router.push(path);
+  };
+
+  return {
+    menus,
+    activePath,
+    activeSubMenus,
+    mixedRootPath,
+    isRootActive,
+    getRootMenuIcon,
+    setMixedRootPath,
+    handleRootSelect,
+  };
 }
